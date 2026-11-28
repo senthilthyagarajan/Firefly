@@ -16,6 +16,7 @@
   --sun:#F4B400;
   --chip:#FFF6E2;
   --shadow:0 2px 0 #1D2A44;
+  --bar:#1D2A44;          /* app bar: navy in both themes */
   /* fixed "printed paper" tokens: same in both themes on purpose */
   --paper:#FFFFFF; --paper-ink:#1D2A44; --bubble:#FFFFFF; --bubble-ink:#16203A; --rule:#9FB4D6;
   --f-display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
@@ -23,8 +24,8 @@
   --f-comic:"Comic Neue","Comic Sans MS","Chalkboard SE",cursive;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121829;--sheet:#1C2440;--ink:#F3EEE4;--muted:#AEB5C8;--line:#334064;--accent:#FF7A52;--teal:#47C2B1;--sun:#FFC83D;--chip:#26305280;--shadow:0 2px 0 #00000080;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121829;--sheet:#1C2440;--ink:#F3EEE4;--muted:#AEB5C8;--line:#334064;--accent:#FF7A52;--teal:#47C2B1;--sun:#FFC83D;--chip:#26305280;--shadow:0 2px 0 #00000080;color-scheme:dark}
+  --bg:#121829;--sheet:#1C2440;--ink:#F3EEE4;--muted:#AEB5C8;--line:#334064;--accent:#FF7A52;--teal:#47C2B1;--sun:#FFC83D;--chip:#26305280;--shadow:0 2px 0 #00000080;--bar:#0B1022;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121829;--sheet:#1C2440;--ink:#F3EEE4;--muted:#AEB5C8;--line:#334064;--accent:#FF7A52;--teal:#47C2B1;--sun:#FFC83D;--chip:#26305280;--shadow:0 2px 0 #00000080;--bar:#0B1022;color-scheme:dark}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -40,8 +41,8 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- top bar ---------- */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
-.top{background:var(--ink);color:var(--bg);position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar)}
+.top{background:var(--bar);color:#FCEFD0;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
 @media (max-width:480px){.logo small{display:none}.nav a{padding:6px 9px}}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:-.5px;color:#FCEFD0}

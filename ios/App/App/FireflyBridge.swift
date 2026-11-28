@@ -3,11 +3,20 @@ import WebKit
 import Capacitor
 
 /// The app's main screen: Capacitor's web view plus Firefly's native plugins.
-/// Main.storyboard points at this class.
+/// SceneDelegate.swift creates it as the root view controller.
 class FireflyViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(FireflyPrintPlugin())
+        // Match the launch screen while the page loads, so there's no white flash.
+        let night = UIColor(red: 20.0/255.0, green: 27.0/255.0, blue: 51.0/255.0, alpha: 1.0)
+        view.backgroundColor = night
+        webView?.isOpaque = false
+        webView?.backgroundColor = night
+        webView?.scrollView.backgroundColor = night
     }
+
+    // The app bar is navy in light and dark mode, so the clock and battery stay white.
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 }
 
 /// `FireflyPrint.print({ jobName })` from the web app opens the iOS print sheet
