@@ -236,6 +236,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pagehead{padding-block:22px 0}
 .pagehead h1{font-size:clamp(32px,5vw,48px);font-weight:800}
 footer{padding-block:20px 40px;color:var(--muted);font-size:13px;text-align:center}
+/* ---------- picture questions (ages 4-6) ---------- */
+.qpics{display:grid;gap:4px}
+.qp{display:grid;gap:8px;padding:10px 0;border-bottom:2px dashed var(--line)}
+.qp:last-child{border-bottom:0}
+.qt{font-size:18px;font-weight:600;display:flex;gap:10px;align-items:center}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sec,#1F8A7E);color:#fff;display:grid;place-items:center;font:800 16px var(--f-display)}
+.picks{display:flex;gap:12px;flex-wrap:wrap}
+.pick{width:84px;height:84px;border:3px solid var(--line);border-radius:20px;display:grid;place-items:center;background:#fff;cursor:pointer;transition:transform .12s}
+.pick svg{width:60px;height:60px}
+.pick b{font:800 22px var(--f-display);color:#1D2A44}
+.pick:active{transform:scale(.94)}
+.pick.yes{border-color:#3BA776;background:#E7F7EC;box-shadow:0 0 0 4px #3BA77633}
+.pick.no{border-color:#E4572E;opacity:.55}
+.show-ans .pick[data-ok="1"]{border-color:#3BA776;box-shadow:0 0 0 4px #3BA77633}
+.faces{display:flex;gap:14px}
+.faces svg{width:64px;height:64px}
+.pg .qt{font-size:21px}
+.pg .pick{width:104px;height:104px;border-color:#C9BFA8}
+.pg .pick svg{width:76px;height:76px}
+.pg .pick b{font-size:28px}
+.pg .qp .ans{display:none}
 /* ---------- phone polish ---------- */
 .seg button i{font-style:normal}
 @media (max-width:560px){
@@ -542,6 +563,11 @@ const ICON = {
   ball:  c=>`<circle cx="12" cy="12" r="9" fill="${c||'#fff'}" stroke="#1D2A44" stroke-width="1.3"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z" fill="#1D2A44"/>`,
   heart: c=>`<path d="M12 20S3 14 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 14 12 20 12 20z" fill="${c||'#E4572E'}" stroke="#1D2A44" stroke-width="1.3"/>`,
   candle:c=>`<rect x="8" y="10" width="8" height="12" rx="1.5" fill="${c||'#F6F1E4'}" stroke="#1D2A44" stroke-width="1.3"/><path d="M8 13h8" stroke="#E4572E" stroke-width="1.5"/><path d="M12 9q-3.5-3 0-7.5q3.5 4.5 0 7.5z" fill="#F4B400" stroke="#1D2A44" stroke-width="1.1"/>`,
+  frog:  c=>`<ellipse cx="12" cy="15.5" rx="8.5" ry="6" fill="${c||'#3BA776'}" stroke="#1D2A44" stroke-width="1.3"/><circle cx="7.5" cy="9.5" r="3.2" fill="${c||'#3BA776'}" stroke="#1D2A44" stroke-width="1.3"/><circle cx="16.5" cy="9.5" r="3.2" fill="${c||'#3BA776'}" stroke="#1D2A44" stroke-width="1.3"/><circle cx="7.5" cy="9.5" r="1.3" fill="#1D2A44"/><circle cx="16.5" cy="9.5" r="1.3" fill="#1D2A44"/><path d="M8 16.5q4 3 8 0" stroke="#1D2A44" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+  stick: c=>`<path d="M12 2.5V21.5" stroke="${c||'#8B5A3C'}" stroke-width="3" stroke-linecap="round"/><path d="M12 9q4-3 6.5 0q-3 2.5-6.5 0zM12 14q-4-3-6.5 0q3 2.5 6.5 0z" fill="#3BA776" stroke="#1D2A44" stroke-width="1"/>`,
+  banana:c=>`<path d="M4 7Q5 19 17 18.5Q20.5 18 21 15.5Q10 17 7 6Z" fill="${c||'#FFD43B'}" stroke="#1D2A44" stroke-width="1.3" stroke-linejoin="round"/><path d="M4 7l2.5-1.2" stroke="#6B4226" stroke-width="2" stroke-linecap="round"/>`,
+  jar:   c=>`<rect x="6" y="6.5" width="12" height="14.5" rx="3" fill="${c||'#CFE8F6'}" stroke="#1D2A44" stroke-width="1.3"/><rect x="5" y="3" width="14" height="3.8" rx="1.2" fill="#E4572E" stroke="#1D2A44" stroke-width="1.2"/><rect x="9.5" y="15" width="5" height="4" rx="1" fill="#F6F1E4" stroke="#1D2A44" stroke-width="1"/><path d="M12 14.5q-2-2.5 0-5q2 2.5 0 5z" fill="#F4B400" stroke="#1D2A44" stroke-width=".8"/>`,
+  wind:  c=>`<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7" fill="none" stroke="${c||'#5DA9E9'}" stroke-width="2.2" stroke-linecap="round"/>`,
   owl:   c=>`<ellipse cx="12" cy="14" rx="7.5" ry="8" fill="${c||'#8B5E3C'}" stroke="#1D2A44" stroke-width="1.3"/><circle cx="9" cy="11" r="2.6" fill="#fff" stroke="#1D2A44"/><circle cx="15" cy="11" r="2.6" fill="#fff" stroke="#1D2A44"/><circle cx="9" cy="11" r="1" fill="#1D2A44"/><circle cx="15" cy="11" r="1" fill="#1D2A44"/><path d="M11 14h2l-1 2z" fill="#F4B400"/>`
 };
 const icon = (name, color, cls='') => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${ICON[name](color)}</svg>`;
@@ -713,7 +739,7 @@ const ISSUES = [
   stories:{
     little:{title:'Tiny Drop’s Trip', art:{bg:'rain', ch:[{w:'gajju',x:200,m:'happy'}], props:[['puddle',110,288,.8]]},
       text:['Tiny Drop lived in a big gray cloud.','One day the cloud got very, very full. Plip! Tiny Drop fell down, down, down.','She landed on a green leaf. Then she slid into a puddle. A frog said, “Hello!”','The sun came out. It was warm. Tiny Drop felt light. Up, up, up she went, back to her cloud.','“What a trip!” she said.'],
-      qs:[['Where did Tiny Drop live?','In a big gray cloud.'],['Who said hello to her?','A frog.'],['What made her go back up?','The warm sun.']]},
+      qs:[['Where did Tiny Drop live?','In a big gray cloud.',['cloud','fish','rocket'],[0]],['Who said hello to her?','A frog.',['owl','frog','heart'],[1]],['What made her go back up?','The warm sun.',['moon','boat','sun'],[2]]]},
     big:{title:'The Boat That Came Back', art:{bg:'rain', ch:[{w:'pari',x:110,m:'happy',a:'hold'}], props:[['puddle',260,288,1.3],['boat',260,280]]},
       text:['Every summer, when the thunderstorms came, Maya folded a paper boat from an old notebook page. This year she wrote her name on the side in red crayon, so the whole world would know whose boat it was.','She set it down in the creek that ran past the school playground. The current grabbed it at once. It spun, drifted, bumped a stone, and then it was gone around the bend.','“Will it reach the ocean?” she asked Grandpa that evening.','Grandpa thought about it. “The creek joins the canal. The canal joins the river. The river runs all the way to the ocean. But your boat is paper, sweetheart. By tomorrow it will be soft and soggy.”','Maya’s face fell.','“The boat won’t reach the ocean,” said Grandpa, “but the water that carried it will. The sun will warm the ocean, the water will rise, and it will ride the clouds back here.”','A week later, rain drummed on the porch roof. Grandpa winked. “Listen. Your boat’s water has come home.”'],
       qs:[['What did Maya write on her boat?','Her name, in red crayon.'],['Name the three things the creek flows into, in order.','The canal, then the river, then the ocean.'],['Why did Grandpa wink when it rained?','He was joking that the same water had traveled to the ocean, risen into clouds and come back as rain.']],
@@ -775,7 +801,7 @@ const ISSUES = [
   stories:{
     little:{title:'Rosa’s Bean', art:{bg:'room', ch:[{w:'pari',x:120,m:'laugh',a:'hold'}], props:[['sprout',250,282,1.1]]},
       text:['Rosa put a bean in a cup of soil.','She gave it water. She put it in the sun.','Day 1: nothing. Day 2: nothing.','Day 3: a tiny green hook poked up!','Day 5: two leaves opened like little hands. “Good morning, bean!” said Rosa.','The bean grew tall. It needed a stick to hold on to. Soon it had beans of its own!'],
-      qs:[['What two things did Rosa give the bean?','Water and sun.'],['On which day did the green hook come up?','Day 3.'],['What did the tall bean need?','A stick to hold on to.']]},
+      qs:[['What did Rosa give the bean? Circle two.','Water and sun.',['drop','ball','sun'],[0,2]],['On which day did the green hook come up?','Day 3.',['T:Day 1','T:Day 3','T:Day 5'],[1]],['What did the tall bean need?','A stick to hold on to.',['fish','stick','star'],[1]]]},
     big:{title:'Grandma’s Apple Tree', art:{bg:'garden', ch:[{w:'bablu',x:120,m:'happy',a:'hold'}], props:[['pot',260,282],['seed',260,232,1.4]]},
       text:['There is an apple tree at the end of our street. It is so big that the mail carrier parks her truck in its shade at lunchtime, and four families pick apples from it every fall.','“I planted that,” Grandma said one evening, as if it were nothing.','I stared at her. “You? When?”','“In 1966. I was nine years old. I ate an apple, saved the seeds and pushed them into the dirt by the fence. Everyone laughed. They said a tree takes too long.”','“How long did it take?”','“Six years before the first apple. It was sour!” She laughed. “An apple from a seed is always a surprise. But it still made a good pie.”','That night I saved the seeds from my apple. In the morning, Grandma and I planted them in a pot by the window. I wrote the date on the pot with a marker.','Grandma patted the soil. “Somebody you haven’t met yet will eat from this,” she said.'],
       qs:[['In which year did Grandma plant the tree? How old is it in 2026?','1966. It is 60 years old.'],['How many years did it take to grow the first apple?','Six years.'],['What do you think Grandma meant by “somebody you haven’t met yet”?','Trees live a long time, so people in the future, maybe the child’s own children, will eat its apples.']],
@@ -837,7 +863,7 @@ const ISSUES = [
   stories:{
     little:{title:'Little Owl and the Moon', art:{bg:'night', moon:'full', ch:[{w:'ullu',x:120,y:146,m:'happy'}], props:[['branch',130,148]]},
       text:['Little Owl woke up at night. The Moon was round and bright.','“Hello, Moon!” said Little Owl.','A week later, the Moon looked like a banana.','“Moon, are you eating yourself?” asked Little Owl.','Mama Owl laughed. “The Moon is always round. We just see a part of it.”','Little Owl looked again. “Goodnight, banana Moon!”'],
-      qs:[['When did Little Owl wake up?','At night.'],['What did the Moon look like a week later?','A banana.'],['Is the Moon really getting smaller?','No. It is always round. We just see part of it.']]},
+      qs:[['When did Little Owl wake up?','At night.',['sun','moon'],[1]],['What did the Moon look like a week later?','A banana.',['ball','star','banana'],[2]],['Is the Moon always round?','Yes. We just see part of it.',['T:Yes','T:No'],[0]]]},
     big:{title:'Starlight Is Old Light', art:{bg:'night', ch:[{w:'pari',x:200,m:'surprised',a:'up'}]},
       text:['The planetarium dome went dark, and three hundred children went quiet at once. Then the stars came out, more than Zoya had ever seen from her balcony in the city.','“Find the brightest one,” said the guide. A red arrow circled a star low in the sky. “That is Sirius. Its light takes more than eight years to reach us.”','Zoya frowned. Eight years? She was nine.','“So when I look at Sirius,” she said slowly, “I’m seeing light that left it when I was a baby?”','“Exactly,” said the guide. “Some stars are so far away that their light left before your great-great-grandparents were born. When you look up at night, you are looking back in time.”','On the bus home, Zoya pressed her face to the window. Above the street lights she found one faint star.','“Hello,” she whispered. “You must have been travelling a long time.”'],
       qs:[['Where did Zoya go?','To a planetarium.'],['How long does light from Sirius take to reach us?','More than eight years.'],['What does “looking back in time” mean here?','We see stars as they were when their light left them, long ago.']],
@@ -899,7 +925,7 @@ const ISSUES = [
   stories:{
     little:{title:'Pip the Little Light', art:{bg:'dusk', ch:[{w:'pari',x:120,m:'happy'}], props:[['candle',250,282,1.4]]},
       text:['Pip was a little tea light in a glass jar.','The tall candles were big and shiny. “I am too small,” said Pip.','At the harvest party, the wind blew. Whoosh! The tall candles went out.','But Pip sat low, safe inside his jar. His little flame kept dancing.','Everyone sat around him. “Small lights shine too,” said Grandma.'],
-      qs:[['Where did Pip sit?','In a glass jar.'],['What happened to the tall candles?','The wind blew them out.'],['Why did Pip’s flame stay lit?','He sat low, safe inside his jar.']]},
+      qs:[['Where did Pip sit?','In a glass jar.',['boat','jar','rocket'],[1]],['What blew out the tall candles?','The wind.',['wind','fish','star'],[0]],['Which light kept dancing?','Pip, the little tea light.',['lamp','sun','candle'],[2]]]},
     big:{title:'The Night the Lights Went Out', art:{bg:'room', dark:1, ch:[{w:'bablu',x:110,m:'laugh',a:'hold'}], props:[['flashlight',140,198]]},
       text:['The power went out at seven o’clock on the night before Thanksgiving, just as Mom took the pumpkin pie out of the oven. The furnace clicked off. The whole street went dark.','“Flashlight,” said Kai’s sister Ivy, already digging in the kitchen drawer.','She switched it on and pointed it at the wall. Then she held up her hand, two fingers bent like ears, and a shadow rabbit hopped across the white paint.','Kai tried a bird, linking his thumbs and flapping his fingers. It was a very strange bird. Ivy laughed so hard she nearly dropped the flashlight.','“Move your hand closer to the flashlight,” she said. Kai did, and the bird grew huge, swallowing half the wall. When he moved it back toward the wall, it shrank and its edges grew sharp.','By the time the lights came back on, three kids from next door were sitting on the living-room floor, and the show had a dragon, two elephants and a dancing pumpkin pie.','“Turn them off again!” said everyone at once.'],
       qs:[['What did Ivy use to make the shadows?','A flashlight and her hands.'],['What happened when Kai moved his hand closer to the flashlight?','The shadow got bigger.'],['Why did everyone want the lights turned off again?','They were enjoying the shadow puppet show.']],
@@ -1071,7 +1097,7 @@ function mandala(issue, age){
   return s;
 }
 function oddOneOut(issue){
-  const r=rng(issue.id+':odd'); const all=Object.keys(ICON).filter(k=>k!=='diya'); const rows=[];
+  const r=rng(issue.id+':odd'); const all=Object.keys(ICON).filter(k=>!['diya','stick','wind','jar'].includes(k)); const rows=[];
   for(let i=0;i<3;i++){ const a=pick(r,all); let b=pick(r,all); while(b===a) b=pick(r,all); const pos=ri(r,0,3);
     rows.push(`<div class="odd">${[0,1,2,3].map(j=>icon(j===pos?b:a,null,j===pos?'x':'')).join('')}</div>`); }
   return rows.join('');
@@ -1164,6 +1190,9 @@ function printEdition(issue, age){
   P({secId:'read', k:'Read', title:'Think about the story', toc:'Think about the story', body:()=>{
     const qs=[...st.qs]; if(age==='big'&&st.challenge) qs.push(st.challenge);
     const nl=age==='little'?1:2;
+    if(age==='little' && qs[0][2]) return `<div class="box"><h3 style="font-size:22px">Circle the right picture</h3>${picQuestions(qs)}</div>
+      <div class="box" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><h3 style="margin:0;font-size:20px">How did you like it? Color a face.</h3>${FACES}</div>
+      <div class="draw grow">Draw your favorite part of the story</div>`;
     return `<div class="row" style="grid-template-columns:1.5fr 1fr"><div class="box"><h3>Think and answer</h3><ol class="qq">${qs.map(([q],i)=>`<li><span>${esc(q)}${age==='big'&&st.challenge&&i===qs.length-1?' <span class="tag">Challenge</span>':''}</span>${'<div class="wl"></div>'.repeat(nl)}</li>`).join('')}</ol></div>
       <div style="display:grid;gap:14px;align-content:start">${st.vocab?`<div class="box"><h3>Word jar</h3>${st.vocab.map(([w,m])=>`<div style="margin-bottom:6px"><b style="font-family:var(--f-display);font-size:17px">${w}</b><br><span class="note" style="font-size:13px">${m}</span></div>`).join('')}</div>`:''}<div class="box"><h3>Rate the story</h3><span class="stars" style="font-size:30px">☆☆☆☆☆</span><p class="note" style="margin:4px 0 0">Color in the stars.</p></div></div></div>
       <div class="draw grow">Draw your favorite part of the story</div>`; }});
@@ -1279,6 +1308,13 @@ function secComic(issue){
   return {title:esc(c.title), html:`<div class="comic-title"><span class="tag">Starring Pia, Ben, Gus &amp; Professor Hoot</span></div><div class="strip ${three?'three':''}">${c.panels.map(panel).join('')}</div>
    ${state.age==='little'?`<div class="grownup"><b>Read it together.</b> Point at each speech bubble as you read. Ask: “What do you think happens next?” before you turn to the last picture.</div>`:''}`};
 }
+function pickTiles(choices, ok){
+  return `<div class="picks">${choices.map((c,i)=>`<span class="pick" role="button" tabindex="0" data-ok="${ok.includes(i)?1:0}">${c.startsWith('T:')?`<b>${esc(c.slice(2))}</b>`:icon(c)}</span>`).join('')}</div>`;
+}
+const FACES = `<div class="faces">${[['M8 15q4 4 8 0','#3BA776'],['M8 15.5h8','#F4B400'],['M8 17q4-4 8 0','#E4572E']].map(([m,c])=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1D2A44" stroke-width="1.5"/><circle cx="8.5" cy="9.5" r="1.3" fill="#1D2A44"/><circle cx="15.5" cy="9.5" r="1.3" fill="#1D2A44"/><path d="${m}" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`).join('')}</div>`;
+function picQuestions(qs){
+  return `<div class="qpics">${qs.map(([q,a,ch,ok],i)=>`<div class="qp"><div class="qt"><span class="qn">${i+1}</span>${esc(q)}</div>${ch?pickTiles(ch,ok):''}<span class="ans blk">${esc(a)}</span></div>`).join('')}</div>`;
+}
 function secRead(issue){
   const st=issue.stories[lvl(state.age)];
   const qs=[...st.qs]; if(state.age==='big'&&st.challenge) qs.push(st.challenge);
@@ -1286,7 +1322,7 @@ function secRead(issue){
     <div class="text ${state.age==='little'?'big':''}">${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>
     <div style="display:grid;gap:14px;align-content:start;min-width:0">
       <div class="panel" style="border-radius:12px">${scene(st.art)}</div>
-      <div class="box"><h3>Think and answer</h3><ol class="q">${qs.map(([q,a],i)=>`<li>${esc(q)}${state.age==='big'&&i===qs.length-1&&st.challenge?' <span class="tag">Challenge</span>':''}<span class="wline"></span>${state.age!=='little'?'<span class="wline"></span>':''}<span class="ans blk">${esc(a)}</span></li>`).join('')}</ol></div>
+      ${state.age==='little'&&qs[0][2]?`<div class="box"><h3>Tap the right picture</h3>${picQuestions(qs)}</div><div class="box"><h3>How did you like it?</h3>${FACES}</div>`:`<div class="box"><h3>Think and answer</h3><ol class="q">${qs.map(([q,a],i)=>`<li>${esc(q)}${state.age==='big'&&i===qs.length-1&&st.challenge?' <span class="tag">Challenge</span>':''}<span class="wline"></span>${state.age!=='little'?'<span class="wline"></span>':''}<span class="ans blk">${esc(a)}</span></li>`).join('')}</ol></div>`}
       ${st.vocab?`<div class="box"><h3>Word jar</h3><dl class="vocab">${st.vocab.map(([w,m])=>`<dt>${w}</dt><dd>${m}</dd>`).join('')}</dl></div>`:''}
     </div></div>`};
 }
@@ -1579,6 +1615,7 @@ if('serviceWorker' in navigator && !NATIVE && !EMBEDDED && /^https?:$/.test(loca
   if(ios && /safari/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent)) setTimeout(()=>{ box.hidden=false; }, 2500);
 })();
 document.addEventListener('click', e=>{ if(e.target.closest('[data-print]')){ e.preventDefault(); doPrint(); } });
+document.addEventListener('click', e=>{ const p=e.target.closest('.pick'); if(!p||p.closest('.pg')) return; p.classList.remove('yes','no'); void p.offsetWidth; p.classList.add(p.dataset.ok==='1'?'yes':'no'); });
 syncChrome();
 route();
 </script>
