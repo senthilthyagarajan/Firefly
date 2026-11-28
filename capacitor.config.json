@@ -1,0 +1,11 @@
+{
+  "appId": "app.fireflymonthly.magazine",
+  "appName": "Firefly",
+  "webDir": "www",
+  "backgroundColor": "#141B33",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

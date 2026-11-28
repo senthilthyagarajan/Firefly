@@ -1,0 +1,1583 @@
+<title>Firefly Monthly</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;500;600&family=Comic+Neue:wght@700&display=swap">
+<style>
+/* Layout: a monthly kids' magazine. Masthead + cover, then each section is a printable "sheet" (US Letter in print), with a sticky section rail. */
+:root{
+  --bg:#FCEFD0;          /* marigold newsprint */
+  --sheet:#FFFFFF;
+  --ink:#1D2A44;         /* deep indigo ink */
+  --muted:#5A6378;
+  --line:#EAD9B4;
+  --accent:#E4572E;      /* tomato */
+  --teal:#1F8A7E;
+  --sun:#F4B400;
+  --chip:#FFF6E2;
+  --shadow:0 2px 0 #1D2A44;
+  /* fixed "printed paper" tokens: same in both themes on purpose */
+  --paper:#FFFFFF; --paper-ink:#1D2A44; --bubble:#FFFFFF; --bubble-ink:#16203A; --rule:#9FB4D6;
+  --f-display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-comic:"Comic Neue","Comic Sans MS","Chalkboard SE",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121829;--sheet:#1C2440;--ink:#F3EEE4;--muted:#AEB5C8;--line:#334064;--accent:#FF7A52;--teal:#47C2B1;--sun:#FFC83D;--chip:#26305280;--shadow:0 2px 0 #00000080;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121829;--sheet:#1C2440;--ink:#F3EEE4;--muted:#AEB5C8;--line:#334064;--accent:#FF7A52;--teal:#47C2B1;--sun:#FFC83D;--chip:#26305280;--shadow:0 2px 0 #00000080;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,.cpage svg,[data-col]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cpage svg{-webkit-user-select:none;user-select:none}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 0);background-size:14px 14px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.top{background:var(--ink);color:var(--bg);position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
+@media (max-width:480px){.logo small{display:none}.nav a{padding:6px 9px}}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:-.5px;color:#FCEFD0}
+.logo .bug{width:30px;height:30px}
+.logo small{font:500 11px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-left:2px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:14px;padding:9px 12px;border-radius:999px;color:#FCEFD0}
+.nav a[aria-current="page"]{background:#F4B400;color:#1D2A44}
+
+/* ---------- age switch ---------- */
+.agebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:14px 4px}
+.agebar .lbl{font-weight:600;font-size:14px;color:var(--muted)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--ink);background:var(--sheet);border-radius:14px;padding:6px 12px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;box-shadow:var(--shadow)}
+.seg button b{font-family:var(--f-display);font-size:18px}
+.seg button span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--sun);color:#1D2A44}
+.seg button[aria-pressed="true"] span{color:#1D2A44}
+
+/* ---------- cover / hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding-block:18px 10px;align-items:start}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.cover{background:var(--c);border:3px solid #1D2A44;border-radius:6px;overflow:hidden;box-shadow:6px 6px 0 #1D2A44;transform:rotate(-1.2deg);color:#fff;max-width:100%}
+.cover .mast{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 12px 4px}
+.cover .mast b{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:.8;letter-spacing:-2px;color:#FFF6D8;text-shadow:3px 3px 0 #1D2A44}
+.cover .mast span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;text-align:right;font-weight:600}
+.cover svg{display:block;width:100%;height:auto;border-block:3px solid #1D2A44}
+.cover .foot{padding:8px 12px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cover .foot strong{font-family:var(--f-display);font-size:22px;line-height:1}
+.cover .price{background:#FFF6D8;color:#1D2A44;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;text-align:center;font:700 10px/1.05 var(--f-body);transform:rotate(8deg);border:2px solid #1D2A44;flex:none}
+.intro h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-1px}
+.intro h1 em{font-style:normal;color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.intro p.lede{font-size:18px;max-width:58ch;margin:.6em 0 1em}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.toc a{display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--sheet);border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font-weight:600;font-size:14px;line-height:1.2}
+.toc a .dot{width:26px;height:26px;border-radius:8px;background:var(--sec);flex:none;display:grid;place-items:center;color:var(--sec-ink);font:800 13px var(--f-display)}
+.toc a small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.toc a.done{border-style:dashed}
+.progress{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.progress .bar{flex:1;max-width:260px;height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--sheet)}
+.progress .bar i{display:block;height:100%;background:var(--teal)}
+
+/* ---------- parents box ---------- */
+.parents{background:var(--sheet);border:2px dashed var(--ink);border-radius:16px;padding:16px 18px;margin:18px 0 6px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+@media (max-width:760px){.parents{grid-template-columns:1fr}}
+.parents h2{font-size:22px}
+.parents ul{margin:.4em 0 0;padding-left:1.1em}
+.parents li{margin:.2em 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:2px solid var(--ink);background:var(--sheet);border-radius:12px;padding:7px 14px;font-weight:600;font-size:14px;box-shadow:var(--shadow)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.on{background:var(--teal);color:#fff;border-color:var(--ink)}
+.note{font-size:13px;color:var(--muted)}
+
+/* ---------- section rail ---------- */
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--toph,52px));z-index:8;background:var(--bg);padding-block:8px;margin-top:10px;border-bottom:2px solid var(--ink)}
+.rail .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rail a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:13px;padding:5px 11px;border-radius:999px;border:2px solid var(--sec);color:var(--ink)}
+.rail a:hover{background:var(--sec);color:var(--sec-ink)}
+
+/* ---------- sheets ---------- */
+.sheet{background:var(--sheet);border:2px solid var(--ink);border-radius:18px;margin:26px 0;overflow:hidden;box-shadow:5px 5px 0 var(--sec);scroll-margin-top:110px}
+.sh-head{background:var(--sec);color:var(--sec-ink);padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sh-head .k{font:800 14px var(--f-display);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.22);padding:2px 10px;border-radius:999px}
+.sh-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;flex:1;min-width:0}
+.sh-head .done-btn{border:2px solid currentColor;background:transparent;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;color:inherit}
+.sh-head .done-btn[aria-pressed="true"]{background:#FFF6D8;color:#1D2A44;border-color:#1D2A44}
+.sh-body{padding:18px;display:grid;gap:18px}
+.sh-foot{display:flex;justify-content:space-between;padding:8px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cols > *{min-width:0}
+.box{border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h3{font-size:20px;margin-bottom:6px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--sec);color:var(--sec-ink);padding:2px 8px;border-radius:6px}
+.ans{display:none;color:var(--teal);font-weight:600}
+.show-ans .ans{display:inline}
+.show-ans .ans.blk{display:block}
+.grownup{display:flex;gap:10px;align-items:flex-start;background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14px;border:1px solid var(--line)}
+.grownup b{font-family:var(--f-display);flex:none}
+
+/* ---------- comics ---------- */
+.comic-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.comic-title h3{font-size:30px;font-weight:800}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#1D2A44;padding:10px;border-radius:8px}
+.strip.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:820px){.strip.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.strip,.strip.three{grid-template-columns:1fr}}
+.panel{position:relative;container-type:inline-size;background:#fff;border:3px solid #fff;outline:2px solid #000;overflow:hidden}
+.panel svg{display:block;width:100%;height:auto}
+.bub{position:absolute;background:var(--bubble);color:var(--bubble-ink);font-family:var(--f-comic);font-weight:700;font-size:13px;font-size:4.1cqw;line-height:1.15;border:2px solid #111;border-radius:18px;padding:.35em .6em;text-align:center}
+.bub::after{content:"";position:absolute;bottom:-11px;left:20%;border:9px solid transparent;border-top:12px solid #111;border-bottom:0}
+.bub::before{content:"";position:absolute;bottom:-7px;left:calc(20% + 2px);border:7px solid transparent;border-top:9px solid #fff;border-bottom:0;z-index:1}
+.bub.tr::after{left:auto;right:20%}.bub.tr::before{left:auto;right:calc(20% + 2px)}
+.bub.tc::after{left:calc(50% - 9px)}.bub.tc::before{left:calc(50% - 7px)}
+.bub.tn::after,.bub.tn::before{display:none}
+.bub.think{border-radius:50%/40%;border-style:dotted;border-width:3px}
+.bub.think::after,.bub.think::before{display:none}
+.bub.shout{background:#FFE14D;border-width:3px;font-size:5.4cqw;transform:rotate(-3deg);border-radius:4px;clip-path:none}
+.bub.shout::before{border-top-color:#FFE14D}
+.cap{position:absolute;left:0;top:0;background:#FFE7A0;color:#1D2A44;font:700 3.4cqw/1.2 var(--f-body);font-size:12px;font-size:3.4cqw;padding:.3em .6em;border-right:2px solid #111;border-bottom:2px solid #111}
+.cap.bot{top:auto;bottom:0;border-bottom:0;border-top:2px solid #111}
+
+/* ---------- reading ---------- */
+.story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+@media (max-width:760px){.story{grid-template-columns:1fr}}
+.story .text{font-size:18px;max-width:62ch}
+.story .text.big{font-size:22px;line-height:1.7}
+.story .text p{margin:0 0 .8em}
+.story .text p:first-child::first-letter{font-family:var(--f-display);font-weight:800;font-size:3.1em;float:left;line-height:.8;margin:.08em .08em 0 0;color:var(--sec)}
+.story h3{font-size:30px;margin-bottom:2px}
+.byline{font-size:13px;color:var(--muted);margin-bottom:12px}
+.q{margin:0;padding-left:1.4em}
+.q li{margin-bottom:10px}
+.wline{display:block;border-bottom:2px dotted var(--rule);height:26px}
+.vocab dt{font-weight:600;font-family:var(--f-display);font-size:18px}
+.vocab dd{margin:0 0 8px;font-size:14px;color:var(--muted)}
+
+/* ---------- writing ---------- */
+.lines{background:var(--paper);color:var(--paper-ink);border:2px solid var(--line);border-radius:10px;padding:10px 14px}
+.hw{height:54px;position:relative;border-bottom:2px solid #5C7CB8}
+.hw::before{content:"";position:absolute;left:0;right:0;top:10px;border-top:1px solid #C3CFE6}
+.hw::after{content:"";position:absolute;left:0;right:0;top:30px;border-top:2px dashed #E88E8E}
+.rl{height:36px;border-bottom:1.5px solid #9FB4D6}
+.trace{width:100%;height:auto;display:block}
+.drawbox{background:var(--paper);border:3px dashed #9FB4D6;border-radius:14px;min-height:240px;display:flex;align-items:flex-end;justify-content:center;padding:8px;color:#8592AA;font-size:13px}
+.wordbank{display:flex;flex-wrap:wrap;gap:6px}
+.wordbank span{border:2px solid var(--sec);border-radius:8px;padding:2px 10px;font-weight:600}
+.check{list-style:none;padding:0;margin:0}
+.check li::before{content:"";display:inline-block;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;margin-right:8px;vertical-align:-3px}
+
+/* ---------- math ---------- */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.mq{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mq .n{font:800 13px var(--f-display);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.mq .big{font:700 28px var(--f-display);font-variant-numeric:tabular-nums}
+.icons{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.icons svg{width:30px;height:30px}
+.choice{display:flex;gap:10px}
+.choice span{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 20px var(--f-display)}
+.vsum{font:700 30px/1.15 var(--f-display);font-variant-numeric:tabular-nums;text-align:right;align-self:flex-start;min-width:110px;letter-spacing:2px}
+.vsum .op{border-bottom:3px solid var(--ink);display:block}
+.blank{display:inline-block;min-width:46px;border-bottom:3px solid var(--ink);text-align:center}
+.magic{border-collapse:collapse}
+.magic td{width:46px;height:46px;border:2px solid var(--ink);text-align:center;font:700 22px var(--f-display);font-variant-numeric:tabular-nums}
+
+/* ---------- puzzles ---------- */
+.ws{border-collapse:collapse;font:700 18px var(--f-display);margin:0 auto;background:var(--paper);color:var(--paper-ink)}
+.ws td{width:32px;height:32px;text-align:center;border:1px solid #D8DFEC}
+.ws.s td{width:46px;height:46px;font-size:26px}
+.ws.l td{width:28px;height:28px;font-size:16px}
+.show-ans .ws td.hit{background:#FFE14D}
+.scroll{overflow-x:auto}
+.wlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+.wlist span{font-weight:600;letter-spacing:.08em;border:1px solid var(--line);border-radius:6px;padding:0 8px}
+.maze{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;background:var(--paper)}
+.maze .sol{display:none}
+.show-ans .maze .sol{display:inline}
+.riddle{border-left:6px solid var(--sec);padding:4px 0 4px 12px;margin-bottom:12px}
+.odd{display:flex;gap:8px;padding:6px;border:2px solid var(--line);border-radius:10px;margin-bottom:8px;width:max-content;max-width:100%;flex-wrap:wrap}
+.odd svg{width:40px;height:40px}
+.show-ans .odd svg.x{outline:3px solid var(--teal);border-radius:8px}
+
+/* ---------- coloring ---------- */
+.color-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:760px){.color-wrap{grid-template-columns:1fr}}
+.cpage{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px}
+.cpage svg{width:100%;height:auto;display:block;cursor:crosshair}
+.cpage svg .c{fill:#fff;stroke:#1D1D1D;stroke-width:2.5;stroke-linejoin:round}
+.cpage svg .o{fill:none;stroke:#1D1D1D;stroke-width:2.5;stroke-linecap:round}
+.cpage svg .c:hover{opacity:.85}
+.palette{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.palette button{width:40px;height:40px;border-radius:50%;border:2px solid #1D2A44;padding:0}
+.palette button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px;transform:scale(1.08)}
+.cpage h4{font-size:16px;color:var(--paper-ink);padding:4px 6px}
+
+/* ---------- archive ---------- */
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px;padding-block:22px 40px}
+.arch .item{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.arch .cover{transform:none;box-shadow:5px 5px 0 #1D2A44;transition:transform .15s}
+.arch .item:hover .cover{transform:rotate(-1.5deg) translateY(-3px)}
+.arch .cover .mast b{font-size:40px}
+.arch .meta b{font-family:var(--f-display);font-size:20px;display:block;line-height:1.1}
+.arch .meta span{font-size:13px;color:var(--muted)}
+.new{background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+.soon{border:3px dashed var(--ink);border-radius:8px;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;gap:8px}
+.soon b{font-family:var(--f-display);font-size:24px;line-height:1.1}
+.days{font:800 56px/1 var(--f-display);color:var(--accent);font-variant-numeric:tabular-nums}
+.pagehead{padding-block:22px 0}
+.pagehead h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+footer{padding-block:20px 40px;color:var(--muted);font-size:13px;text-align:center}
+/* ---------- phone polish ---------- */
+.seg button i{font-style:normal}
+@media (max-width:560px){
+  .agebar{padding-block:10px 0}
+  .agebar .lbl{display:none}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:6px}
+  .seg button{padding:7px 8px;border-radius:12px;align-items:center;text-align:center}
+  .seg button b{font-size:16px}
+  .seg button span{font-size:9.5px;letter-spacing:.03em}
+  .seg button i{display:none}
+  .sh-head{padding:10px 14px;gap:10px}
+  .sh-head h2{font-size:23px}
+  .sh-head .done-btn{width:40px;height:40px;padding:0;font-size:20px;line-height:1;display:grid;place-items:center}
+  .sh-head .dn-t{display:none}
+  .sh-body{padding:14px}
+  .hero{padding-top:12px}
+  .cover{transform:none}
+}
+/* ---------- app tab bar & install prompt ---------- */
+.tabbar{display:none}
+@media (max-width:760px), (display-mode:standalone){
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--sheet) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:600;padding:4px 0;border-radius:12px}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .tabbar a[aria-current="page"]{color:var(--accent)}
+  .tabbar a[aria-current="page"] svg{fill:color-mix(in srgb,var(--accent) 18%,transparent)}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .nav{display:none}
+  .rail{top:calc(env(safe-area-inset-top,0px) + var(--toph,52px))}
+}
+.install{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:21;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:520px;margin:0 auto}
+.install > div{flex:1;display:grid;gap:2px;font-size:14px}
+.install b{font-family:var(--f-display);font-size:17px}
+.install .btn{background:var(--sun);color:#1D2A44;border-color:var(--sun)}
+.install .x{background:none;border:0;color:inherit;font-size:24px;line-height:1;padding:4px 6px}
+.pvbar .btn{background:#FFE14D;color:#1D2A44;border-color:#1D2A44}
+.printmode .tabbar,.printmode .install{display:none!important}
+@media (display-mode:standalone){.top{padding-top:0}}
+
+/* ---------- make it ---------- */
+.craft-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.craft-head h3{font-size:28px;font-weight:800}
+.steps{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.steps li{counter-increment:st;border:2px solid var(--line);border-radius:14px;padding:10px;position:relative;display:grid;gap:6px;align-content:start;min-width:0}
+.steps li::before{content:counter(st);position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:var(--sec);color:var(--sec-ink);font:800 16px/28px var(--f-display);text-align:center;z-index:1}
+.steps p{margin:0;font-size:14px;line-height:1.4}
+.dgbox{background:var(--paper);border-radius:10px}
+.dg{display:block;width:100%;max-width:200px;height:auto;margin:0 auto}
+.sep{border:0;border-top:3px dashed var(--line);margin:4px 0;width:100%}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+@media (max-width:760px){.proj{grid-template-columns:1fr}}
+.proj-art{display:block;width:100%;height:auto}
+.chart{border-collapse:collapse;width:100%;min-width:300px;background:var(--paper);color:var(--paper-ink)}
+.chart th,.chart td{border:1.5px solid #9FB4D6;padding:6px 8px;text-align:left;height:38px;font-size:14px}
+.chart th{background:#E6F6FA;font-family:var(--f-display)}
+.chart td:first-child{width:52px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.smaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.smap{margin:0}.smap svg{width:100%;height:auto;display:block}.smap figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+
+
+/* ---------- books ---------- */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.book{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;border:2px solid var(--line);border-radius:14px;padding:12px}
+.book svg{width:96px;height:auto;display:block}
+.book h4{font-size:19px;line-height:1.15}
+.book .by{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.book p{margin:0;font-size:14px;line-height:1.4}
+.stars{letter-spacing:4px;font-size:20px;color:var(--muted)}
+
+/* ---------- print edition: fixed US Letter pages ---------- */
+.printmode .top,.printmode > footer,.printmode::before{display:none!important}
+.printmode #app{max-width:none;padding:0}
+.printmode{margin:0}
+.printmode{background:#8E97AA;background-image:none}
+.pvbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:14px 16px;color:#fff;font-size:14px}
+.pvbar a{color:#fff;font-weight:600}
+.pvwrap{margin:0 auto;overflow:hidden}
+.pv{display:grid;gap:22px;width:816px;padding:0 0 40px;transform-origin:0 0}
+.pg{--ink:#1D2A44;--muted:#5A6378;--line:#E4D8BC;--sheet:#fff;--chip:#FFF6E2;--teal:#1F8A7E;--sun:#F4B400;--accent:#E4572E;
+  width:816px;height:1056px;background:#fff;color:#1D2A44;position:relative;overflow:hidden;padding:40px 46px 34px;display:flex;flex-direction:column;gap:14px;
+  font-family:var(--f-body);font-size:16px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg [hidden]{display:none!important}
+.pg h2,.pg h3,.pg h4{font-family:var(--f-display);margin:0;line-height:1.1}
+.pg .ph{display:flex;align-items:center;gap:12px;background:var(--sec);color:var(--sec-ink);border-radius:16px;padding:10px 18px;flex:none}
+.pg .ph .k{font:800 13px var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:999px}
+.pg .ph h2{font-size:30px;font-weight:800;flex:1;min-width:0}
+.pg .ph .pn{font:800 22px var(--f-display);opacity:.9}
+.pg .pb{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.pg .pf{flex:none;display:flex;justify-content:space-between;font-size:11px;color:#6B7385;border-top:1.5px solid #E6E1D3;padding-top:6px}
+.pg .row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.pg .row > *{min-width:0}
+.pg .box{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.pg .box h3{font-size:19px;margin-bottom:6px}
+.pg .grow{flex:1;min-height:60px}
+.pg .lined{background:repeating-linear-gradient(to bottom,transparent 0 37px,#A9BCDD 37px 38.5px);border:2px solid var(--line);border-radius:12px}
+.pg .hwl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='72' preserveAspectRatio='none'%3E%3Cpath d='M0 14H800' stroke='%23C3CFE6' stroke-width='2'/%3E%3Cpath d='M0 40H800' stroke='%23E88E8E' stroke-width='2' stroke-dasharray='10 8'/%3E%3Cpath d='M0 66H800' stroke='%235C7CB8' stroke-width='3'/%3E%3C/svg%3E");background-size:100% 72px;border:2px solid var(--line);border-radius:12px}
+.pg .draw{border:3px dashed #A9BCDD;border-radius:16px;display:flex;align-items:flex-end;justify-content:center;padding:8px;color:#8592AA;font-size:13px}
+.pg .note{font-size:12px;color:var(--muted)}
+.pg .tag{font-size:11px}
+.pg ul,.pg ol{margin:0;padding-left:1.25em}
+.pg li{margin-bottom:4px}
+.pg .ans{display:none}
+.pg.key .ans,.pg .key .ans{display:inline}
+/* cover */
+.pg.cv{background:var(--c);padding:0;gap:0;color:#fff}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-end;padding:30px 40px 14px}
+.cv-name{font:800 124px/.78 var(--f-display);letter-spacing:-5px;color:#FFF6D8;text-shadow:5px 5px 0 #1D2A44}
+.cv-meta{text-align:right;font:700 15px/1.35 var(--f-body);text-transform:uppercase;letter-spacing:.08em}
+.cv-art{border-block:4px solid #1D2A44;flex:none}
+.cv-art svg{display:block;width:100%;height:auto}
+.cv-bot{flex:1;padding:18px 40px 30px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.cv-bot .th{font:800 54px/1 var(--f-display);text-shadow:3px 3px 0 #1D2A44}
+.cv-bot .eyb{font:700 13px var(--f-body);letter-spacing:.14em;text-transform:uppercase;opacity:.9;margin-bottom:4px}
+.cv-in{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cv-in span{background:#FFF6D8;color:#1D2A44;border:2px solid #1D2A44;border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px}
+.cv-age{background:#FFE14D;color:#1D2A44;border:3px solid #1D2A44;border-radius:50%;width:150px;height:150px;display:grid;place-content:center;text-align:center;transform:rotate(8deg);font:800 26px/1 var(--f-display)}
+.cv-age small{display:block;font:600 13px/1.3 var(--f-body);margin-top:6px}
+/* hello */
+.toc2{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+.toc2 li{display:flex;align-items:baseline;gap:6px;font-size:15px;margin:0}
+.toc2 li i{flex:1;border-bottom:2px dotted #C9BFA8;transform:translateY(-4px)}
+.toc2 li b{font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.toc2 .sw{width:12px;height:12px;border-radius:3px;background:var(--sec);flex:none;align-self:center}
+.gang{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.gang svg{height:110px;width:100%;display:block}
+.gang b{font-family:var(--f-display);font-size:16px;display:block}
+.gang span{font-size:12px;color:var(--muted);line-height:1.25;display:block}
+/* comic */
+.pg .strip{grid-template-columns:1fr 1fr!important;padding:8px;gap:8px;flex:none}
+.pg .strip.four .panel .bub{font-size:4.6cqw}
+/* story */
+.pg .stext{font-size:19px;line-height:1.62}
+.pg .stext.lg{font-size:28px;line-height:1.6}
+.pg .stext p{margin:0 0 .65em}
+.pg .stext p:first-child::first-letter{font-family:var(--f-display);font-weight:800;font-size:3.2em;float:left;line-height:.8;margin:.06em .08em 0 0;color:var(--sec)}
+.pg .sart{float:right;width:340px;margin:0 0 10px 18px;border:3px solid #1D2A44;border-radius:12px;overflow:hidden}
+.pg .sart svg{display:block;width:100%;height:auto}
+.pg .qq{display:grid;gap:10px;counter-reset:q;list-style:none;padding:0}
+.pg .qq li{counter-increment:q;display:grid;gap:2px;margin:0}
+.pg .qq li > span:first-child::before{content:counter(q) ". ";font-weight:700}
+.pg .wl{height:30px;border-bottom:1.5px solid #A9BCDD}
+/* writing */
+.pg .trace{width:100%;height:auto;display:block}
+/* math */
+.pg .mgrid{grid-template-columns:1fr 1fr;gap:12px}
+.pg .mq{padding:12px 14px}
+.pg .mq .big{font-size:30px}
+.pg .mq .icons svg{width:44px;height:44px}
+.pg .mq .choice span{width:52px;height:52px;font-size:26px}
+.pg .vsum{font-size:34px}
+/* craft */
+.pg .steps{grid-template-columns:repeat(var(--cols),1fr);gap:10px}
+.pg .steps li{padding:10px 10px 12px}
+.pg .steps p{font-size:13.5px}
+.pg .dg{max-width:none}
+/* puzzles */
+.pg .ws{margin:0 auto}
+.pg .scroll{overflow:visible}
+.pg .ws td{border:1.5px solid #C3CDE0}
+.pg .ws td{width:50px;height:50px;font-size:26px}
+.pg .ws.s td{width:66px;height:66px;font-size:38px}
+.pg .ws.l td{width:37px;height:37px;font-size:20px}
+.pg .wlist span{font-size:17px;padding:2px 10px}
+.pg .maze{max-width:640px}
+.pg .odd svg{width:64px;height:64px}
+.pg .odd{gap:14px;padding:10px}
+/* coloring */
+.pg .cbig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.pg .cbig svg{height:100%;max-height:860px;width:auto;max-width:100%}
+.pg .cbig svg .c{fill:#fff;stroke:#1D1D1D;stroke-width:2.5;stroke-linejoin:round}
+.pg .cbig svg .o{fill:none;stroke:#1D1D1D;stroke-width:2.5;stroke-linecap:round}
+/* books */
+.pg .book{grid-template-columns:96px minmax(0,1fr);padding:10px 12px}
+.pg .book svg{width:96px}
+.pg .book h4{font-size:20px}
+.pg .book p{font-size:14.5px}
+.pg .readlog{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:14px;align-items:center}
+.pg .readlog .cb{display:inline-block;width:18px;height:18px;border:2px solid #1D2A44;border-radius:4px;vertical-align:-4px;margin-right:6px}
+.pg .chart th,.pg .chart td{height:28px;padding:3px 8px;font-size:13px}
+.pg .proj-li li{font-size:14px;margin-bottom:3px}
+.pg .mq{gap:6px;padding:10px 14px}
+.pg .vsum{font-size:30px}
+.pg.key .box{font-size:12.5px;padding:10px 12px}
+/* make-your-own comic */
+.mycomic{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:12px}
+.mycomic div{border:3px solid #1D2A44;border-radius:6px;position:relative}
+.mycomic div::after{content:"";position:absolute;left:12px;top:12px;width:44%;height:26%;border:2px dashed #A9BCDD;border-radius:50%}
+/* answer key */
+.pg.key .pb{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.pg.key .box{font-size:13px;line-height:1.35}
+.pg.key .box h3{font-size:16px}
+.pg.key .mini .ws td{width:20px!important;height:20px!important;font-size:11px!important}
+.pg.key .mini .ws td.hit{background:#FFE14D}
+.pg.key .mini .maze{max-width:220px}
+.pg.key .mini .maze .sol{display:inline}
+.pg.key .mini .wlist{display:none}
+.pg.key .mini .magic td{width:30px;height:30px;font-size:15px}
+.pg.key .odd svg{width:28px;height:28px}
+.pg.key .odd svg.x{outline:3px solid #1F8A7E;border-radius:6px}
+/* back cover */
+.pg.bk{background:#1D2A44;color:#FFF6D8;padding:0;gap:0}
+.bk-art svg{display:block;width:100%;height:520px}
+.bk-in{flex:1;padding:30px 46px;display:grid;gap:18px;align-content:start}
+.bk-in h2{font-size:44px}
+.bk-in .own{background:#FFF6D8;color:#1D2A44;border-radius:18px;padding:18px 22px;font-size:18px;display:grid;gap:18px}
+.bk-in .own div{border-bottom:2px solid #1D2A44;padding-bottom:4px}
+@media print{
+  .printmode{background:#fff}
+  .pvbar{display:none!important}
+  .pvwrap{width:auto!important;height:auto!important;overflow:visible}
+  .pv{display:block;padding:0;width:auto;transform:none!important}
+  .pg{box-shadow:none;break-after:page;page-break-after:always}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- print: US Letter magazine pages ---------- */
+@media print{
+  :root{--bg:#fff;--sheet:#fff;--ink:#1D2A44;--muted:#444;--line:#ccc;--chip:#f6f6f6}
+  body{background:#fff;background-image:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12pt}
+  .top,.rail,.agebar,.tools,.done-btn,.palette,.progress,.noprint,footer,body::before{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{display:block}
+  .hero .cover{transform:none;box-shadow:none;width:100%;max-width:7in;margin:0.2in auto 0;break-after:page}
+  .hero .cover .mast b{font-size:80pt}
+  .hero .cover .mast span{font-size:14pt}
+  .hero .cover .foot strong{font-size:30pt}
+  .hero .cover .price{width:1in;height:1in;font-size:11pt}
+  .sh-foot{display:none}
+  .sheet{break-before:page;box-shadow:none;border:none;border-radius:0;margin:0}
+  .sh-head{border-radius:8px}
+  .sh-body{padding:10px 0}
+  .strip{break-inside:avoid}
+  .mq,.box,.riddle,.cpage,.steps li{break-inside:avoid}
+  .color-wrap{grid-template-columns:1fr}
+  .cpage{break-before:page;border:none}
+  .cpage:first-child{break-before:auto}
+}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" id="home"><svg class="bug" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="20" r="10" fill="#F4B400" opacity=".35"/><ellipse cx="16" cy="19" rx="5" ry="7" fill="#F4B400"/><circle cx="16" cy="10" r="4" fill="#FCEFD0"/><ellipse cx="9" cy="14" rx="6" ry="3.4" fill="#FCEFD0" opacity=".8" transform="rotate(-30 9 14)"/><ellipse cx="23" cy="14" rx="6" ry="3.4" fill="#FCEFD0" opacity=".8" transform="rotate(30 23 14)"/></svg><span class="brand-name">firefly</span><small>monthly · ages 4–10</small></a>
+  <nav class="nav" aria-label="Main"><a href="#" id="nav-issue">This month</a><a href="#archive" id="nav-arch">Archive</a></nav>
+</div></header>
+
+<main id="app" class="wrap"></main>
+<nav class="tabbar" aria-label="App"><a href="#" data-tab="issue"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg><span>This month</span></a><a href="#archive" data-tab="arch"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM5 9h14v11H5zM10 12h4"/></svg><span>Archive</span></a><a href="#print" data-tab="print"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span>Print</span></a><a href="#books" data-tab="books"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.5-3.8 1z"/></svg><span>Books</span></a></nav>
+<div class="install" id="install" hidden><div><b>Get the Firefly app</b><span id="install-msg">Tap Share, then “Add to Home Screen.”</span></div><button class="btn" id="install-go" hidden>Install</button><button class="x" id="install-x" aria-label="Dismiss">×</button></div>
+<footer class="wrap"><span class="brand-title">Firefly</span> is a monthly magazine for children aged 4 to 10 (Pre-K to 5th grade) and the grown-ups who read with them. A new issue arrives on the 1st of every month.</footer>
+
+<script>
+/* =====================================================================
+   0. helpers
+   ===================================================================== */
+/* Change the magazine's name here: it updates the logo, covers, page footers and archive. */
+const BRAND = { name:'firefly', title:'Firefly' };
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v) }catch(e){ return d } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+};
+function rng(seed){ let h=1779033703^seed.length; for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h>>>0; return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296} }
+const ri = (r,a,b) => a + Math.floor(r()*(b-a+1));
+const pick = (r,arr) => arr[Math.floor(r()*arr.length)];
+const shuffle = (r,arr) => { const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const AGES = {
+  little:{range:'4–6', name:'Little Sprouts', grade:'Pre-K–1st'},
+  mid:   {range:'7–8', name:'Explorers', grade:'Grades 2–3'},
+  big:   {range:'9–10', name:'Trailblazers', grade:'Grades 4–5'}
+};
+const SECTIONS = [
+  {id:'comic',   k:'Comics',      sec:'#E4572E', ink:'#fff', blurb:'Pia, Ben & Gus'},
+  {id:'read',    k:'Read',        sec:'#1F8A7E', ink:'#fff', blurb:'Story + questions'},
+  {id:'write',   k:'Write',       sec:'#7B5EA7', ink:'#fff', blurb:'Your own words'},
+  {id:'math',    k:'Math',        sec:'#F4B400', ink:'#1D2A44', blurb:'New problems each month'},
+  {id:'science', k:'Science',     sec:'#3BA776', ink:'#fff', blurb:'Try-at-home experiment'},
+  {id:'make',    k:'Make it',     sec:'#12A4C0', ink:'#10233A', blurb:'Origami, planes & projects'},
+  {id:'history', k:'Long Ago',    sec:'#B5651D', ink:'#fff', blurb:'History'},
+  {id:'puzzles', k:'Puzzles',     sec:'#2F6DB5', ink:'#fff', blurb:'Word search, maze, riddles'},
+  {id:'color',  k:'Coloring',   sec:'#D6457A', ink:'#fff', blurb:'Tap to color or print'},
+  {id:'books',   k:'Books',       sec:'#4C5BB8', ink:'#fff', blurb:'3 to borrow or buy'}
+];
+
+/* =====================================================================
+   1. little icon set (24×24) – used in math, puzzles, covers
+   ===================================================================== */
+const ICON = {
+  star:  c=>`<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="${c||'#F4B400'}" stroke="#1D2A44" stroke-width="1.3" stroke-linejoin="round"/>`,
+  moon:  c=>`<path d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z" fill="${c||'#F6E7A6'}" stroke="#1D2A44" stroke-width="1.3"/>`,
+  sun:   c=>`<g stroke="#1D2A44" stroke-width="1.3"><circle cx="12" cy="12" r="5.5" fill="${c||'#F4B400'}"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke-linecap="round"/></g>`,
+  drop:  c=>`<path d="M12 2.5C9 7 6 10.5 6 14a6 6 0 0 0 12 0c0-3.5-3-7-6-11.5z" fill="${c||'#5DA9E9'}" stroke="#1D2A44" stroke-width="1.3"/>`,
+  cloud: c=>`<path d="M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.6 9a4.5 4.5 0 0 1 .1 10z" fill="${c||'#fff'}" stroke="#1D2A44" stroke-width="1.3"/>`,
+  leaf:  c=>`<path d="M4 20C4 9 11 4 20 4c0 9-5 16-16 16z" fill="${c||'#3BA776'}" stroke="#1D2A44" stroke-width="1.3"/><path d="M4 20L14 10" stroke="#1D2A44" stroke-width="1.2"/>`,
+  flower:c=>`<g stroke="#1D2A44" stroke-width="1.2">${[0,72,144,216,288].map(a=>`<ellipse cx="12" cy="6.5" rx="3.3" ry="4.6" fill="${c||'#D6457A'}" transform="rotate(${a} 12 12)"/>`).join('')}<circle cx="12" cy="12" r="3" fill="#F4B400"/></g>`,
+  seed:  c=>`<ellipse cx="12" cy="13" rx="6" ry="8" fill="${c||'#9C6B3C'}" stroke="#1D2A44" stroke-width="1.3" transform="rotate(25 12 13)"/><path d="M10 9q3 3 2 8" fill="none" stroke="#1D2A44" stroke-width="1"/>`,
+  diya:  c=>`<path d="M3 13h18q-2 7-9 7t-9-7z" fill="${c||'#C8643B'}" stroke="#1D2A44" stroke-width="1.3"/><path d="M12 12q-4-4 0-9.5q4 5.5 0 9.5z" fill="#F4B400" stroke="#1D2A44" stroke-width="1.1"/>`,
+  fish:  c=>`<path d="M3 12q6-7 13 0q-7 7-13 0zM16 12l5-4v8z" fill="${c||'#F28C38'}" stroke="#1D2A44" stroke-width="1.3" stroke-linejoin="round"/><circle cx="7" cy="11" r="1" fill="#1D2A44"/>`,
+  boat:  c=>`<path d="M2 14h20l-3 5H5z" fill="${c||'#fff'}" stroke="#1D2A44" stroke-width="1.3"/><path d="M8 14l4-10 4 10z" fill="${c||'#fff'}" stroke="#1D2A44" stroke-width="1.3"/>`,
+  rocket:c=>`<path d="M12 2q5 4 4 13H8Q7 6 12 2z" fill="${c||'#E4572E'}" stroke="#1D2A44" stroke-width="1.3"/><circle cx="12" cy="9" r="2" fill="#BDE4FF" stroke="#1D2A44"/><path d="M8 12l-3 5h3zM16 12l3 5h-3z" fill="#F4B400" stroke="#1D2A44"/><path d="M10 15q2 6 4 0" fill="#F4B400" stroke="#1D2A44"/>`,
+  lamp:  c=>`<path d="M12 2v3M8 5h8l-2 3h-4z" stroke="#1D2A44" stroke-width="1.3" fill="#B5651D"/><path d="M7 8h10l2 10H5z" fill="${c||'#FFE14D'}" stroke="#1D2A44" stroke-width="1.3"/><path d="M9 18v3M15 18v3" stroke="#1D2A44" stroke-width="1.3"/>`,
+  ball:  c=>`<circle cx="12" cy="12" r="9" fill="${c||'#fff'}" stroke="#1D2A44" stroke-width="1.3"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z" fill="#1D2A44"/>`,
+  heart: c=>`<path d="M12 20S3 14 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 14 12 20 12 20z" fill="${c||'#E4572E'}" stroke="#1D2A44" stroke-width="1.3"/>`,
+  candle:c=>`<rect x="8" y="10" width="8" height="12" rx="1.5" fill="${c||'#F6F1E4'}" stroke="#1D2A44" stroke-width="1.3"/><path d="M8 13h8" stroke="#E4572E" stroke-width="1.5"/><path d="M12 9q-3.5-3 0-7.5q3.5 4.5 0 7.5z" fill="#F4B400" stroke="#1D2A44" stroke-width="1.1"/>`,
+  owl:   c=>`<ellipse cx="12" cy="14" rx="7.5" ry="8" fill="${c||'#8B5E3C'}" stroke="#1D2A44" stroke-width="1.3"/><circle cx="9" cy="11" r="2.6" fill="#fff" stroke="#1D2A44"/><circle cx="15" cy="11" r="2.6" fill="#fff" stroke="#1D2A44"/><circle cx="9" cy="11" r="1" fill="#1D2A44"/><circle cx="15" cy="11" r="1" fill="#1D2A44"/><path d="M11 14h2l-1 2z" fill="#F4B400"/>`
+};
+const icon = (name, color, cls='') => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${ICON[name](color)}</svg>`;
+
+/* =====================================================================
+   2. comic engine – characters, props, backgrounds (SVG 400×300)
+   ===================================================================== */
+const K='#1D1D1D';
+function eyes(cx,cy,m,sp){
+  const a=cx-sp,b=cx+sp;
+  if(m==='surprised'||m==='shout') return `<g stroke="${K}" stroke-width="1.5"><circle cx="${a}" cy="${cy}" r="4.6" fill="#fff"/><circle cx="${b}" cy="${cy}" r="4.6" fill="#fff"/></g><circle cx="${a}" cy="${cy}" r="2" fill="${K}"/><circle cx="${b}" cy="${cy}" r="2" fill="${K}"/>`;
+  if(m==='laugh') return `<path d="M${a-4} ${cy+1}q4-6 8 0M${b-4} ${cy+1}q4-6 8 0" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  let s=`<circle cx="${a}" cy="${cy+(m==='think'?-1.5:0)}" r="2.6" fill="${K}"/><circle cx="${b}" cy="${cy+(m==='think'?-1.5:0)}" r="2.6" fill="${K}"/>`;
+  if(m==='sad') s+=`<path d="M${a-5} ${cy-5}l8 -3M${b+5} ${cy-5}l-8 -3" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/>`;
+  if(m==='think') s+=`<path d="M${b-4} ${cy-8}q4-3 8 0" stroke="${K}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  return s;
+}
+function mouth(cx,cy,m){
+  if(m==='laugh') return `<path d="M${cx-7} ${cy}q7 11 14 0z" fill="#8A2E2E" stroke="${K}" stroke-width="1.5"/>`;
+  if(m==='surprised') return `<ellipse cx="${cx}" cy="${cy+2}" rx="3.5" ry="4.5" fill="#8A2E2E" stroke="${K}" stroke-width="1.3"/>`;
+  if(m==='shout') return `<ellipse cx="${cx}" cy="${cy+3}" rx="6" ry="7" fill="#8A2E2E" stroke="${K}" stroke-width="1.5"/>`;
+  if(m==='sad') return `<path d="M${cx-6} ${cy+5}q6-6 12 0" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(m==='think') return `<path d="M${cx-4} ${cy+2}h7" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`;
+  return `<path d="M${cx-6} ${cy}q6 7 12 0" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+}
+function arms(a,col,sy,sx){
+  const H={down:[[-24,sy+32],[24,sy+32]], up:[[-30,sy-34],[30,sy-34]], wave:[[-24,sy+32],[30,sy-34]], point:[[-24,sy+32],[46,sy+2]], hold:[[-24,sy+32],[30,sy+14]]}[a||'down'];
+  return [[-sx,H[0]],[sx,H[1]]].map(([x,[hx,hy]])=>`<path d="M${x} ${sy}L${hx} ${hy}" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M${x} ${sy}L${hx} ${hy}" stroke="${col}" stroke-width="7.5" stroke-linecap="round"/>`).join('');
+}
+const CH = {
+  pari(m,a){ const sk='#F4CFAE',hr='#A2461F';
+    return `<rect x="-12" y="-42" width="9" height="40" rx="4" fill="${sk}" stroke="${K}" stroke-width="1.5"/><rect x="3" y="-42" width="9" height="40" rx="4" fill="${sk}" stroke="${K}" stroke-width="1.5"/>
+    <ellipse cx="-9" cy="-2" rx="9" ry="4.5" fill="#C0392B" stroke="${K}" stroke-width="1.5"/><ellipse cx="9" cy="-2" rx="9" ry="4.5" fill="#C0392B" stroke="${K}" stroke-width="1.5"/>
+    <path d="M-15 -94L15 -94L27 -38L-27 -38Z" fill="#F4B400" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M-24 -48H24" stroke="#E4572E" stroke-width="5"/><path d="M-6 -94l6 8 6-8" fill="none" stroke="${K}" stroke-width="1.5"/>
+    ${arms(a,sk,-88,13)}
+    <circle cx="-25" cy="-112" r="9" fill="${hr}"/><circle cx="25" cy="-112" r="9" fill="${hr}"/>
+    <path d="M-30 -104l-7 7 10 1zM30 -104l7 7-10 1z" fill="#E4572E" stroke="${K}" stroke-width="1.2"/>
+    <circle cx="0" cy="-118" r="25" fill="${hr}"/><circle cx="0" cy="-112" r="21" fill="${sk}" stroke="${K}" stroke-width="2"/>
+    <path d="M-21 -116Q0 -142 21 -116Q12 -124 2 -121Q-10 -126 -21 -116Z" fill="${hr}"/>
+    <circle cx="-13" cy="-104" r="3.2" fill="#E98A8A" opacity=".55"/><circle cx="13" cy="-104" r="3.2" fill="#E98A8A" opacity=".55"/>
+    <g fill="#C7804F" opacity=".7"><circle cx="-11" cy="-107" r=".9"/><circle cx="-14" cy="-108.5" r=".9"/><circle cx="-12" cy="-110" r=".8"/><circle cx="11" cy="-107" r=".9"/><circle cx="14" cy="-108.5" r=".9"/><circle cx="12" cy="-110" r=".8"/></g>
+    ${eyes(0,-112,m,8)}${mouth(0,-101,m)}`; },
+  bablu(m,a){ const sk='#8A5536';
+    return `<rect x="-12" y="-40" width="9" height="37" rx="4" fill="${sk}" stroke="${K}" stroke-width="1.5"/><rect x="3" y="-40" width="9" height="37" rx="4" fill="${sk}" stroke="${K}" stroke-width="1.5"/>
+    <ellipse cx="-9" cy="-2" rx="10" ry="5" fill="#fff" stroke="${K}" stroke-width="1.5"/><ellipse cx="9" cy="-2" rx="10" ry="5" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <rect x="-18" y="-58" width="36" height="22" rx="4" fill="#2F6DB5" stroke="${K}" stroke-width="2"/>
+    <path d="M-19 -97L19 -97L22 -54L-22 -54Z" fill="#3BA776" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><circle cx="0" cy="-76" r="7" fill="#F4B400" stroke="${K}" stroke-width="1.3"/>
+    ${arms(a,sk,-90,14)}
+    <circle cx="-22" cy="-115" r="5" fill="${sk}" stroke="${K}" stroke-width="1.5"/><circle cx="22" cy="-115" r="5" fill="${sk}" stroke="${K}" stroke-width="1.5"/>
+    <circle cx="0" cy="-116" r="22" fill="${sk}" stroke="${K}" stroke-width="2"/>
+    <path d="M-23 -118L-19 -140L-10 -132L-4 -146L3 -134L11 -145L14 -132L23 -137L22 -118Q2 -128 -23 -118Z" fill="#1A1412" stroke="${K}" stroke-width="1"/>
+    ${eyes(0,-115,m,9)}
+    <g fill="rgba(255,255,255,.25)" stroke="${K}" stroke-width="2"><circle cx="-9" cy="-115" r="7.5"/><circle cx="9" cy="-115" r="7.5"/></g><path d="M-1.5 -116h3" stroke="${K}" stroke-width="2"/>
+    ${mouth(0,-103,m)}`; },
+  gajju(m,a){ const g='#A9B4C4';
+    const trunk = a==='up' ? 'M44 -64Q66 -78 62 -104' : 'M44 -58Q62 -50 58 -30Q57 -22 64 -24';
+    return `<rect x="-30" y="-32" width="14" height="32" rx="5" fill="${g}" stroke="${K}" stroke-width="2"/><rect x="12" y="-32" width="14" height="32" rx="5" fill="${g}" stroke="${K}" stroke-width="2"/>
+    <path d="M-38 -44q-12 4-9 16" fill="none" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="-4" cy="-42" rx="37" ry="27" fill="${g}" stroke="${K}" stroke-width="2"/>
+    <rect x="-20" y="-28" width="14" height="28" rx="5" fill="${g}" stroke="${K}" stroke-width="2"/><rect x="2" y="-28" width="14" height="28" rx="5" fill="${g}" stroke="${K}" stroke-width="2"/>
+    <ellipse cx="7" cy="-66" rx="17" ry="23" fill="#C9D2DD" stroke="${K}" stroke-width="2"/><ellipse cx="7" cy="-66" rx="10" ry="15" fill="#F2B8C6"/>
+    <path d="${trunk}" fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round"/><path d="${trunk}" fill="none" stroke="${g}" stroke-width="10.5" stroke-linecap="round"/>
+    <circle cx="28" cy="-66" r="24" fill="${g}" stroke="${K}" stroke-width="2"/><path d="M44 -58Q48 -64 44 -70" fill="${g}"/>
+    ${eyes(29,-72,m,7)}<g transform="translate(36 -51) scale(.7)">${mouth(0,0,m)}</g>
+    <path d="M6 -82Q28 -106 50 -82Z" fill="#E4572E" stroke="${K}" stroke-width="2"/><circle cx="28" cy="-96" r="5" fill="#F4B400" stroke="${K}" stroke-width="1.5"/>`; },
+  ullu(m){ const open = m==='shout'||m==='surprised'||m==='laugh';
+    return `<path d="M-10 0l-4 4M-10 0v5M-10 0l4 4M10 0l-4 4M10 0v5M10 0l4 4" stroke="#E08A1E" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-36" rx="27" ry="35" fill="#8B5E3C" stroke="${K}" stroke-width="2"/><ellipse cx="0" cy="-26" rx="17" ry="22" fill="#E2C29A"/>
+    <path d="M-8 -30q2 2 4 0M4 -30q2 2 4 0M-4 -20q2 2 4 0M-8 -12q2 2 4 0M4 -12q2 2 4 0" stroke="#A47A50" stroke-width="1.4" fill="none"/>
+    <ellipse cx="-25" cy="-34" rx="8" ry="19" fill="#6F4A2E" stroke="${K}" stroke-width="1.5"/><ellipse cx="25" cy="-34" rx="8" ry="19" fill="#6F4A2E" stroke="${K}" stroke-width="1.5"/>
+    <path d="M-20 -62L-27 -80L-9 -67ZM20 -62L27 -80L9 -67Z" fill="#6F4A2E" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="-11" cy="-50" r="10" fill="#fff" stroke="${K}" stroke-width="1.5"/><circle cx="11" cy="-50" r="10" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    ${m==='laugh'?`<path d="M-15 -49q4-6 8 0M7 -49q4-6 8 0" stroke="${K}" stroke-width="2.2" fill="none"/>`:`<circle cx="-10" cy="${m==='think'?-53:-50}" r="${open?3:4}" fill="${K}"/><circle cx="12" cy="${m==='think'?-53:-50}" r="${open?3:4}" fill="${K}"/>`}
+    <g fill="none" stroke="${K}" stroke-width="2.2"><circle cx="-11" cy="-50" r="12"/><circle cx="11" cy="-50" r="12"/></g>
+    <path d="${open?'M-5 -40L5 -40L0 -32ZM-4 -38h8':'M-5 -40L5 -40L0 -31Z'}" fill="#F4B400" stroke="${K}" stroke-width="1.3"/>`; }
+};
+function char(c){
+  const s=c.s||1, y=c.y==null?285:c.y, fl=c.f?-1:1;
+  const body = CH[c.w](c.m||'happy', c.a);
+  const sh = c.w==='ullu'?'':`<ellipse cx="${c.x}" cy="${y+2}" rx="${32*s}" ry="${5*s}" fill="rgba(0,0,0,.15)"/>`;
+  if(c.shadow) return `<g transform="translate(${c.x} ${y}) scale(${s*fl} ${s*0.45}) skewX(-35)" opacity=".42" style="filter:brightness(0)">${body}</g>`;
+  return `${sh}<g transform="translate(${c.x} ${y}) scale(${s*fl} ${s})">${body}</g>`;
+}
+const PROP = {
+  puddle:()=>`<ellipse cx="0" cy="0" rx="58" ry="12" fill="#5DA9E9" stroke="${K}" stroke-width="2" opacity=".9"/><path d="M-30 -2q10-4 20 0M10 2q10-4 20 0" stroke="#fff" stroke-width="2" fill="none"/>`,
+  splash:()=>[-50,-30,-10,10,30,50].map((x,i)=>`<path d="M${x} ${-20-(i%2)*14}q-5 9 0 12q5-3 0-12z" fill="#5DA9E9" stroke="${K}" stroke-width="1.3" transform="rotate(${x/2} ${x} -14)"/>`).join('')+`<ellipse cx="0" cy="0" rx="60" ry="11" fill="#5DA9E9" stroke="${K}" stroke-width="2"/>`,
+  drops:()=>[[-20,-10],[0,-30],[20,-5],[-8,15],[14,22]].map(([x,y])=>`<path d="M${x} ${y}q-4 7 0 10q4-3 0-10z" fill="#5DA9E9" stroke="${K}" stroke-width="1.2"/>`).join(''),
+  boat:()=>`<path d="M-32 0H32L22 15H-22Z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M-12 0L0 -28L12 0Z" fill="#fff" stroke="${K}" stroke-width="2"/><text x="-14" y="11" font-size="8" font-family="Comic Neue,sans-serif" font-weight="700" fill="#E4572E">MAYA</text>`,
+  umbrella:()=>`<path d="M0 0V64q0 10-10 10t-8-8" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M-55 0A55 55 0 0 1 55 0Q41 -9 28 0Q14 -9 0 0Q-14 -9 -28 0Q-41 -9 -55 0Z" fill="#E4572E" stroke="${K}" stroke-width="2"/><path d="M0 -55Q-14 -30 -28 0M0 -55Q14 -30 28 0" stroke="${K}" stroke-width="1.3" fill="none"/>`,
+  jar:(o)=>`<rect x="-22" y="-60" width="44" height="60" rx="8" fill="rgba(190,225,245,.55)" stroke="${K}" stroke-width="2"/><rect x="-19" y="-26" width="38" height="23" rx="5" fill="#5DA9E9" opacity=".8"/><rect x="-25" y="-68" width="50" height="9" rx="3" fill="#E4572E" stroke="${K}" stroke-width="2"/>${o==='mist'?[-14,-6,2,10,16].map((x,i)=>`<circle cx="${x}" cy="${-54+(i%2)*4}" r="2.2" fill="#5DA9E9"/>`).join(''):''}`,
+  pot:()=>`<path d="M-26 -40H26L20 0H-20Z" fill="#C8643B" stroke="${K}" stroke-width="2"/><rect x="-31" y="-48" width="62" height="10" rx="3" fill="#D97A4E" stroke="${K}" stroke-width="2"/>`,
+  sprout:()=>PROP.pot()+`<path d="M0 -48V-80" stroke="#2E8B47" stroke-width="4" stroke-linecap="round"/><path d="M0 -76q-20-14-26 0q12 10 26 0zM0 -80q20-14 26 0q-12 10-26 0z" fill="#3BA776" stroke="${K}" stroke-width="1.5"/>`,
+  smallSprout:()=>PROP.pot()+`<path d="M0 -48q-2-8 3-12" stroke="#2E8B47" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  seed:()=>`<ellipse cx="0" cy="0" rx="7" ry="5" fill="#9C6B3C" stroke="${K}" stroke-width="1.5"/>`,
+  potBean:()=>`<path d="M-34 -50H34L26 0H-26Z" fill="#C8643B" stroke="${K}" stroke-width="2"/><path d="M-28 -42H28L22 -6H-22Z" fill="#6B4226"/><ellipse cx="0" cy="-30" rx="8" ry="6" fill="#E8D29B" stroke="${K}" stroke-width="1.3"/><path d="M-3 -26q-8 8-4 18M2 -25q6 8 2 16M0 -25q0 10 -2 18" stroke="#F3E6C8" stroke-width="2" fill="none"/><path d="M2 -35q-8-14 2-30q6-10 0-24" stroke="#2E8B47" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M2 -88q-18-12-22 2q12 8 22-2z" fill="#3BA776" stroke="${K}" stroke-width="1.3"/><rect x="-38" y="-58" width="76" height="10" rx="3" fill="#D97A4E" stroke="${K}" stroke-width="2"/>`,
+  flashlight:()=>`<path d="M14 -7L150 -50L150 50L14 7Z" fill="rgba(255,236,140,.55)"/><rect x="-18" y="-7" width="34" height="14" rx="3" fill="#555" stroke="${K}" stroke-width="2"/><rect x="12" y="-9" width="6" height="18" fill="#888" stroke="${K}" stroke-width="1.5"/>`,
+  ballLit:()=>`<circle r="24" fill="#3B4255" stroke="${K}" stroke-width="2"/><path d="M0 -24A24 24 0 0 1 0 24Z" fill="#F7D774" transform="rotate(180)"/><circle r="24" fill="none" stroke="${K}" stroke-width="2"/>`,
+  football:()=>`<circle r="17" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M0 -7l6.6 4.8-2.5 7.8h-8.2l-2.5-7.8z" fill="${K}"/>`,
+  diya:(o)=>{ const fl = o==='out' ? `<path d="M0 -4q-6-8 0-14q6-6 0-14" stroke="#9AA3B5" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+      : o==='low' ? `<path d="M0 -3q-4-5 0-10q4 5 0 10z" fill="#F4B400" stroke="${K}" stroke-width="1"/>`
+      : `<circle cy="-12" r="24" fill="rgba(255,205,90,.32)"/><path d="M0 -3Q-8 -12 0 -28Q8 -12 0 -3Z" fill="#F4B400" stroke="${K}" stroke-width="1.3"/><path d="M0 -5Q-3 -10 0 -17Q3 -10 0 -5Z" fill="#E4572E"/>`;
+    return `${fl}<path d="M-18 -4H18Q16 12 0 12Q-16 12 -18 -4Z" fill="#C8643B" stroke="${K}" stroke-width="2"/><path d="M-12 2h24" stroke="#F4B400" stroke-width="2" stroke-dasharray="3 3"/>`; },
+  candle:(o)=>{ const fl = o==='out' ? `<path d="M0 -4q-6-8 0-14q6-6 0-14" stroke="#9AA3B5" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+      : `<circle cy="-12" r="24" fill="rgba(255,205,90,.32)"/><path d="M0 -3Q-8 -12 0 -28Q8 -12 0 -3Z" fill="#F4B400" stroke="${K}" stroke-width="1.3"/><path d="M0 -5Q-3 -10 0 -17Q3 -10 0 -5Z" fill="#E4572E"/>`;
+    return `<rect x="-10" y="-38" width="20" height="38" rx="3" fill="#F6F1E4" stroke="${K}" stroke-width="2"/><path d="M-10 -28h20" stroke="#E4572E" stroke-width="3"/><path d="M0 -38v-4" stroke="${K}" stroke-width="2"/><g transform="translate(0 -40)">${fl}</g>`; },
+  glass:()=>`<path d="M-22 -46H22L19 2H-19Z" fill="rgba(200,230,255,.38)" stroke="#5E7FA3" stroke-width="2.5"/><path d="M-14 -38v28" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`,
+  branch:()=>`<path d="M-120 0Q-40 -6 70 4" stroke="#6B4226" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M40 2q10-18 30-16" stroke="#6B4226" stroke-width="6" fill="none" stroke-linecap="round"/>${[[-100,-8],[-60,-12],[50,-18],[78,-12]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="7" fill="#3BA776" stroke="${K}" stroke-width="1.3" transform="rotate(-20 ${x} ${y})"/>`).join('')}`,
+  can:()=>`<path d="M-18 -30H16V0H-18Z" fill="#2F6DB5" stroke="${K}" stroke-width="2"/><path d="M16 -24L40 -40" stroke="#2F6DB5" stroke-width="7" stroke-linecap="round"/><path d="M-18 -24q-14 2-12 14" stroke="${K}" stroke-width="3" fill="none"/>`,
+  bricks:()=>[0,1,2].map(i=>`<rect x="${-36+i*24}" y="-16" width="22" height="14" fill="#B5502E" stroke="${K}" stroke-width="1.5"/>`).join('')+[0,1].map(i=>`<rect x="${-24+i*24}" y="-30" width="22" height="14" fill="#C9603A" stroke="${K}" stroke-width="1.5"/>`).join('')
+};
+function prop(p){ const [n,x,y,s=1,o] = p; return `<g transform="translate(${x} ${y}) scale(${s})">${PROP[n](o)}</g>`; }
+const STARS=[[30,30],[80,60],[120,20],[170,45],[210,18],[260,50],[300,25],[370,110],[20,110],[140,95],[240,100],[60,150],[340,150],[190,130],[100,180],[280,170]];
+function starShape(x,y,r){ return `<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="#FFE98A"/>`; }
+function bg(p){
+  const W=`width="400" height="300"`;
+  switch(p.bg){
+    case 'night': { let s=`<rect ${W} fill="#1B2550"/>`;
+      s += STARS.map(([x,y],i)=>starShape(x,y,i%3?4:6)).join('');
+      if(p.many){ const r=rng('many'); for(let i=0;i<70;i++) s+=starShape(ri(r,5,395),ri(r,5,220),ri(r,2,5)); }
+      if(p.moon==='full') s+=`<circle cx="330" cy="62" r="28" fill="#F6E7A6"/><circle cx="320" cy="55" r="5" fill="#E6D48A"/><circle cx="340" cy="72" r="4" fill="#E6D48A"/>`;
+      if(p.moon==='crescent') s+=`<circle cx="330" cy="62" r="28" fill="#F6E7A6"/><circle cx="344" cy="56" r="26" fill="#1B2550"/>`;
+      s+=`<path d="M0 245Q100 225 200 244T400 236V300H0Z" fill="#26364F"/>`; return s; }
+    case 'park': return `<rect ${W} fill="#BDE4FF"/>${p.noSun?'':`<circle cx="56" cy="52" r="24" fill="#F4B400"/>`}<path d="M150 60a18 18 0 0 1 30-12a22 22 0 0 1 40 6a14 14 0 0 1 0 26h-66a12 12 0 0 1-4-20z" fill="#fff" opacity=".9"/><rect y="228" width="400" height="72" fill="#8CCB6A"/><path d="M0 228Q200 214 400 228" fill="#9ED77B"/><rect x="342" y="120" width="18" height="110" fill="#7A4B2A" stroke="${K}" stroke-width="2"/><circle cx="350" cy="110" r="44" fill="#3BA776" stroke="${K}" stroke-width="2"/><circle cx="322" cy="128" r="26" fill="#3BA776" stroke="${K}" stroke-width="2"/><circle cx="376" cy="128" r="24" fill="#3BA776" stroke="${K}" stroke-width="2"/>`;
+    case 'room': return `<rect ${W} fill="#F6DFC0"/><path d="M0 0h400v14H0z" fill="#E8C9A0"/><rect x="262" y="38" width="104" height="88" fill="${p.dark?'#1B2550':'#BDE4FF'}" stroke="#7A4B2A" stroke-width="6"/><path d="M314 38v88M262 82h104" stroke="#7A4B2A" stroke-width="4"/><rect y="238" width="400" height="62" fill="#D49A5F"/><path d="M0 238h400" stroke="#9C6B3C" stroke-width="4"/>${[40,120,200,280,360].map(x=>`<path d="M${x} 240v60" stroke="#C0884F" stroke-width="2"/>`).join('')}<rect x="28" y="60" width="70" height="52" fill="#fff" stroke="#7A4B2A" stroke-width="4"/><path d="M36 100l16-20 12 12 10-8 16 16z" fill="#3BA776"/><circle cx="80" cy="74" r="6" fill="#F4B400"/>${p.dark?`<rect ${W} fill="rgba(8,12,36,.62)"/>`:''}`;
+    case 'garden': return `<rect ${W} fill="#CDEBFF"/>${p.noSun?'':`<circle cx="345" cy="48" r="24" fill="#F4B400"/>`}${[20,60,100,140,180,220,260,300,340,380].map(x=>`<rect x="${x-6}" y="150" width="12" height="84" rx="3" fill="#F2E3C6" stroke="${K}" stroke-width="1.5"/>`).join('')}<path d="M0 172h400M0 210h400" stroke="#E3CFA6" stroke-width="6"/><rect y="232" width="400" height="68" fill="#7CC06A"/><ellipse cx="200" cy="262" rx="170" ry="18" fill="#8B5A3C"/>`;
+    case 'rain': { let s=`<rect ${W} fill="#9DB2C6"/><path d="M30 70a22 22 0 0 1 36-14a28 28 0 0 1 52 6a18 18 0 0 1 2 34H40a16 16 0 0 1-10-26z" fill="#6E7F93"/><path d="M240 60a22 22 0 0 1 36-14a28 28 0 0 1 52 6a18 18 0 0 1 2 34H250a16 16 0 0 1-10-26z" fill="#6E7F93"/><rect y="240" width="400" height="60" fill="#78A867"/>`;
+      const r=rng('rain'); for(let i=0;i<46;i++){const x=ri(r,0,400),y=ri(r,95,235); s+=`<path d="M${x} ${y}l-5 14" stroke="#EAF3FB" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;} return s; }
+    case 'dusk': return `<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2459"/><stop offset=".7" stop-color="#C2577A"/><stop offset="1" stop-color="#F0A35E"/></linearGradient></defs><rect ${W} fill="url(#gd)"/>${STARS.slice(0,8).map(([x,y])=>starShape(x,y,3)).join('')}<path d="M20 120h60v120H20zM300 90h70v150h-70z" fill="#2A1F45"/><path d="M30 135h12v14H30zM55 160h12v14H55zM312 110h12v14h-12zM345 140h12v14h-12zM312 180h12v14h-12z" fill="#FFD36B"/><rect y="240" width="400" height="60" fill="#6B3E2E"/><path d="M0 240h400" stroke="#3E2219" stroke-width="5"/>`;
+  }
+  return '';
+}
+function scene(p){
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="${esc(p.alt||'comic panel')}">${bg(p)}${(p.props||[]).map(prop).join('')}${(p.ch||[]).map(char).join('')}${(p.top||[]).map(prop).join('')}</svg>`;
+}
+function panel(p){
+  const b=(p.b||[]).map(([t,x,y,tail='l',k='say',w])=>`<div class="bub ${k} t${tail}" style="left:${x}%;top:${y}%;${w?`width:${w}%`:'max-width:52%'}">${esc(t)}</div>`).join('');
+  const cap = p.cap ? `<div class="cap${p.capBot?' bot':''}">${esc(p.cap)}</div>` : '';
+  return `<div class="panel">${scene(p)}${b}${cap}</div>`;
+}
+
+/* =====================================================================
+   3. THE ISSUES — add one object per month. Newest last.
+   ===================================================================== */
+const ISSUES = [
+/* ---------------------------------------------------------------- AUG */
+{
+  id:'2026-08', no:1, month:'August 2026', date:'2026-08-01', theme:'Rain & Rivers', color:'#3E84C7', icon:'drop',
+  cover:{bg:'rain', ch:[{w:'pari',x:150,m:'laugh',a:'hold'},{w:'gajju',x:280,m:'happy',f:0}], props:[['puddle',230,288,1.2],['boat',235,280,.9]], top:[['umbrella',165,140,1]]},
+  parents:{note:'This month follows water: from cloud to puddle to river and back again. The science page is a five-minute kitchen experiment, and the history page takes a ride on the Erie Canal.',
+    talk:['Where do you think the rain goes after it lands on our roof?','Have you ever seen a puddle disappear? Where did it go?','How do you think people moved heavy things before there were trucks and trains?']},
+  words:['RAIN','CLOUD','RIVER','BOAT','FROG','DROP','PUDDLE','STORM','THUNDER','OCEAN','STREAM','SPLASH'],
+  littleWords:['RAIN','BOAT','FROG','DROP'],
+  comics:{
+    little:{title:'Puddle Jump', panels:[
+      {bg:'rain', ch:[{w:'gajju',x:130,m:'surprised'}], props:[['puddle',280,285]], b:[['A puddle!',48,8,'l']]},
+      {bg:'rain', ch:[{w:'gajju',x:190,y:230,m:'laugh',a:'up'},{w:'pari',x:330,m:'surprised'}], props:[['splash',190,288]], b:[['SPLASH!',8,8,'r','shout']]},
+      {bg:'rain', ch:[{w:'pari',x:250,m:'sad'},{w:'gajju',x:110,m:'surprised'}], top:[['drops',250,150,1.4]], b:[['Gus! I’m all wet!',40,6,'r']]},
+      {bg:'rain', ch:[{w:'pari',x:130,y:240,m:'laugh',a:'up'},{w:'gajju',x:280,y:250,m:'laugh',a:'up'}], props:[['splash',200,288,1.4]], b:[['My turn! SPLOOSH!',6,8,'l']], cap:'Best. Rainy. Day.', capBot:1}
+    ]},
+    big:{title:'Where Did the Puddle Go?', panels:[
+      {bg:'park', ch:[{w:'bablu',x:90,m:'surprised',a:'point'},{w:'pari',x:200,m:'think'},{w:'gajju',x:330,m:'shout',f:1}], props:[['puddle',150,292,.6]], b:[['My big puddle from yesterday is half gone!',2,4,'l','say',40],['Maybe Gus drank it.',42,8,'c'],['Not me!',74,22,'r']]},
+      {bg:'park', noSun:1, ch:[{w:'ullu',x:90,y:96,m:'happy'},{w:'pari',x:290,m:'happy'}], props:[['branch',110,98]], b:[['Hoo! The Sun warmed the water. It turned into an invisible gas called water vapour and floated up.',36,4,'l','say',60]]},
+      {bg:'park', noSun:1, ch:[{w:'ullu',x:90,y:96,m:'think'}], props:[['branch',110,98]], b:[['High in the sky the vapour cools down. Tiny drops join together and make clouds.',38,6,'l','say',58]], cap:'Evaporation, then condensation', capBot:1},
+      {bg:'rain', ch:[{w:'pari',x:110,m:'happy',a:'up'},{w:'bablu',x:270,m:'laugh',a:'up'}], b:[['And when the cloud gets too heavy…',2,6,'l','say',42],['…it RAINS! The puddle comes back!',50,26,'r','say',46]]},
+      {bg:'room', ch:[{w:'bablu',x:130,m:'happy',a:'hold'}], props:[['jar',230,250]], b:[['I’ll keep my puddle in a jar with a lid. Then it can NEVER leave!',36,6,'l','say',56]], cap:'Next morning'},
+      {bg:'room', ch:[{w:'gajju',x:110,m:'surprised'},{w:'bablu',x:320,m:'shout',f:1}], props:[['jar',220,250,1.1,'mist']], b:[['Ben, your puddle is making tiny clouds on the lid!',2,6,'l','say',48],['A water cycle in a jar!',56,24,'r']]}
+    ]}
+  },
+  stories:{
+    little:{title:'Tiny Drop’s Trip', art:{bg:'rain', ch:[{w:'gajju',x:200,m:'happy'}], props:[['puddle',110,288,.8]]},
+      text:['Tiny Drop lived in a big gray cloud.','One day the cloud got very, very full. Plip! Tiny Drop fell down, down, down.','She landed on a green leaf. Then she slid into a puddle. A frog said, “Hello!”','The sun came out. It was warm. Tiny Drop felt light. Up, up, up she went, back to her cloud.','“What a trip!” she said.'],
+      qs:[['Where did Tiny Drop live?','In a big gray cloud.'],['Who said hello to her?','A frog.'],['What made her go back up?','The warm sun.']]},
+    big:{title:'The Boat That Came Back', art:{bg:'rain', ch:[{w:'pari',x:110,m:'happy',a:'hold'}], props:[['puddle',260,288,1.3],['boat',260,280]]},
+      text:['Every summer, when the thunderstorms came, Maya folded a paper boat from an old notebook page. This year she wrote her name on the side in red crayon, so the whole world would know whose boat it was.','She set it down in the creek that ran past the school playground. The current grabbed it at once. It spun, drifted, bumped a stone, and then it was gone around the bend.','“Will it reach the ocean?” she asked Grandpa that evening.','Grandpa thought about it. “The creek joins the canal. The canal joins the river. The river runs all the way to the ocean. But your boat is paper, sweetheart. By tomorrow it will be soft and soggy.”','Maya’s face fell.','“The boat won’t reach the ocean,” said Grandpa, “but the water that carried it will. The sun will warm the ocean, the water will rise, and it will ride the clouds back here.”','A week later, rain drummed on the porch roof. Grandpa winked. “Listen. Your boat’s water has come home.”'],
+      qs:[['What did Maya write on her boat?','Her name, in red crayon.'],['Name the three things the creek flows into, in order.','The canal, then the river, then the ocean.'],['Why did Grandpa wink when it rained?','He was joking that the same water had traveled to the ocean, risen into clouds and come back as rain.']],
+      challenge:['Draw the water’s journey as a circle with four labelled arrows.','Creek → river → ocean → clouds (evaporation) → rain, and back again.'],
+      vocab:[['current','the push of moving water'],['drift','to float slowly along'],['soggy','soft and full of water']]}
+  },
+  write:{
+    little:{trace:'RAIN', draw:'Draw yourself splashing in a puddle.', word:'Write one word: how does the rain sound?'},
+    mid:{prompt:'If I were a raindrop, I would land on…', starters:['First I would fall on…','Then I would roll into…','At the end I would…'], bank:['splash','trickle','roof','leaf','river','sparkle']},
+    big:{prompt:'Write a diary for a paper boat on its journey from your hands to the ocean. Give it three entries: Day 1, Day 2 and Day 3.', bank:['current','drift','soggy','ripple','horizon','bend'], check:['I wrote three diary entries with days.','I used at least three words from the bank.','I wrote how the boat felt, not only what happened.']}
+  },
+  science:{title:'A Rain Cloud in a Jar',
+    need:['A clear glass jar or tall glass','Water','Shaving cream','Blue food coloring (or watercolor paint)','A spoon or eyedropper'],
+    steps:['Fill the jar about three-quarters with water.','Squirt shaving cream on top to make a fat “cloud.”','Drip the blue coloring onto the cream, a little at a time.','Watch closely. Count how many drips it takes before blue “rain” falls through.'],
+    why:'The shaving cream is like a cloud. A real cloud holds millions of tiny water drops. When too many drops join together, they get heavy and fall as rain, just like the blue coloring falls once the cream is full.',
+    little:'A grown-up fills the jar. You squeeze the dropper and count the drips out loud.',
+    deeper:'Dark gray clouds usually bring rain, and white fluffy ones usually don’t. Why might a cloud full of water look darker?',
+    deeperA:'Thick clouds packed with water stop more sunlight getting through, so from below they look dark.',
+    facts:['A single cumulus cloud can weigh as much as 100 elephants.','Mount Waialeale on Kauai, Hawaii, is one of the rainiest places on Earth.','The water you drink today may once have been drunk by a dinosaur.']},
+  history:{title:'The Erie Canal', place:'New York State, from Albany to Buffalo',
+    timeline:[['1817','Digging begins'],['1825','The canal opens'],['1918','Made wider and deeper'],['Today','Boats, bikes and hikers']],
+    text:['Two hundred years ago, moving heavy things across America was slow and expensive. Roads were muddy, and there were no trains or trucks. A wagon of flour could take weeks to cross New York State.','So in 1817, workers started digging a river of their own: the Erie Canal. They dug mostly by hand, with shovels, picks and horses, for eight years. When it opened in 1825, it stretched 363 miles, from the Hudson River at Albany to Lake Erie at Buffalo.','Mules walked along a path beside the water, pulling the boats with long ropes. Where the land went uphill, the canal used locks: boxes of water with gates at each end that lift a boat up or lower it down, like a water elevator.'],
+    more:'The canal made shipping much cheaper and faster, and New York City grew into the busiest port in the country. Towns sprang up all along the route. People even sang songs about it, like “Low Bridge, Everybody Down,” because some bridges were so low that passengers riding on the boat roof had to duck!',
+    know:'At first, some people laughed at the plan and called it “Clinton’s Ditch,” after Governor DeWitt Clinton, who pushed to build it.',
+    q:['How does a canal lock help a boat go uphill?','The lock fills with water and lifts the boat up to the higher level, like an elevator.']},
+  riddles:[['I fall from the sky but I never get hurt. What am I?','Rain'],['I have a mouth but never eat. I run but never walk. What am I?','A river'],['What gets wetter the more it dries?','A towel']],
+  wp:{
+    mid:[r=>{const a=ri(r,14,32),b=ri(r,3,12);return [`Pia counted ${a} paper boats on the stream. ${b} boats sank. How many are still floating?`, a-b]},
+         r=>{const k=ri(r,3,9);return [`Each umbrella has 8 spokes. How many spokes do ${k} umbrellas have?`, 8*k]}],
+    big:[r=>{let a=ri(r,3,18),b=ri(r,3,18),c=ri(r,3,18); while((a+b+c)%3) c++; const f=v=>(v/10).toFixed(1); return [`It rained ${f(a)} inches on Monday, ${f(b)} inches on Tuesday and ${f(c)} inches on Wednesday. What was the total, and the average per day?`, `${f(a+b+c)} inches in total, ${f((a+b+c)/3)} inches a day`]},
+         r=>{const u=ri(r,12,25),t=u*ri(r,3,8)+ri(r,1,u-1);return [`A rain barrel holds ${t} gallons. The Garcia family uses ${u} gallons a day to water their garden. For how many full days will the barrel last?`, `${Math.floor(t/u)} full days (${t%u} gallons left over)`]}]
+  },
+  art:'rain'
+},
+/* ---------------------------------------------------------------- SEP */
+{
+  id:'2026-09', no:2, month:'September 2026', date:'2026-09-01', theme:'Seeds & Sprouts', color:'#3E9B54', icon:'leaf',
+  cover:{bg:'garden', ch:[{w:'bablu',x:110,m:'happy',a:'wave'},{w:'gajju',x:290,m:'laugh',a:'up',f:1}], props:[['sprout',200,290,1.1]]},
+  parents:{note:'September is about patience. Start the bean-in-a-bag experiment early in the month so your child can watch roots appear over two weeks. The math page uses rows and groups, an easy step toward multiplication.',
+    talk:['What do you think is inside a seed before it starts to grow?','Which fruit in our kitchen has the most seeds?','If you planted a tree today, how old would you be when it gave fruit?']},
+  words:['SEED','ROOT','LEAF','STEM','SOIL','BEAN','FLOWER','SPROUT','WATER','GARDEN','PETAL','APPLE'],
+  littleWords:['SEED','ROOT','LEAF','SOIL'],
+  comics:{
+    little:{title:'Gus’s Seed', panels:[
+      {bg:'garden', ch:[{w:'gajju',x:130,m:'happy',a:'up'}], props:[['pot',270,282],['seed',270,232,1.4]], b:[['Grow, seed!',44,8,'l']]},
+      {bg:'garden', ch:[{w:'gajju',x:130,m:'think'}], props:[['pot',270,282]], b:[['Hurry up…',42,10,'l','think']], cap:'One day later'},
+      {bg:'garden', ch:[{w:'gajju',x:100,m:'sad'},{w:'pari',x:320,m:'happy',f:1}], props:[['pot',210,282]], b:[['Seeds need time, water and sun.',42,6,'r','say',50]]},
+      {bg:'garden', ch:[{w:'gajju',x:120,m:'laugh',a:'up'}], props:[['sprout',270,282,1.2]], b:[['Hello, tiny leaf!',46,6,'l']], cap:'Seven days later'}
+    ]},
+    big:{title:'The Upside-Down Bean', panels:[
+      {bg:'room', ch:[{w:'bablu',x:120,m:'laugh',a:'hold'},{w:'pari',x:320,m:'think',f:1}], props:[['pot',200,282,.9]], b:[['I planted my bean upside down. Its roots will grow into the SKY!',2,4,'l','say',50],['Hmm. Are you sure?',58,26,'r']]},
+      {bg:'room', ch:[{w:'bablu',x:120,m:'surprised'}], props:[['potBean',270,286,1.3]], b:[['The root turned round and went DOWN anyway!',2,6,'l','say',46]], cap:'One week later', capBot:1},
+      {bg:'garden', ch:[{w:'ullu',x:90,y:96,m:'happy'}], props:[['branch',110,98]], b:[['Hoo! Roots can feel gravity, the pull of the Earth. They always grow toward it, down into the soil.',36,4,'l','say',60]]},
+      {bg:'garden', ch:[{w:'ullu',x:90,y:96,m:'laugh'},{w:'pari',x:300,m:'happy'}], props:[['branch',110,98],['sprout',210,286]], b:[['And shoots grow up, toward the light. Plants always know which way is up.',36,4,'l','say',60]]},
+      {bg:'room', ch:[{w:'bablu',x:120,m:'think'}], props:[['pot',260,282]], b:[['What if I lay the pot on its side?',2,6,'l','say',44],['Try it and see! That’s how scientists work.',50,26,'r','say',46]]},
+      {bg:'garden', ch:[{w:'gajju',x:150,m:'laugh'},{w:'pari',x:320,m:'laugh',f:1}], props:[['can',290,210,1]], top:[['smallSprout',176,212,.8]], b:[['Look, I’m growing UP too!',2,6,'l'],['Then you need watering!',54,26,'r']]}
+    ]}
+  },
+  stories:{
+    little:{title:'Rosa’s Bean', art:{bg:'room', ch:[{w:'pari',x:120,m:'laugh',a:'hold'}], props:[['sprout',250,282,1.1]]},
+      text:['Rosa put a bean in a cup of soil.','She gave it water. She put it in the sun.','Day 1: nothing. Day 2: nothing.','Day 3: a tiny green hook poked up!','Day 5: two leaves opened like little hands. “Good morning, bean!” said Rosa.','The bean grew tall. It needed a stick to hold on to. Soon it had beans of its own!'],
+      qs:[['What two things did Rosa give the bean?','Water and sun.'],['On which day did the green hook come up?','Day 3.'],['What did the tall bean need?','A stick to hold on to.']]},
+    big:{title:'Grandma’s Apple Tree', art:{bg:'garden', ch:[{w:'bablu',x:120,m:'happy',a:'hold'}], props:[['pot',260,282],['seed',260,232,1.4]]},
+      text:['There is an apple tree at the end of our street. It is so big that the mail carrier parks her truck in its shade at lunchtime, and four families pick apples from it every fall.','“I planted that,” Grandma said one evening, as if it were nothing.','I stared at her. “You? When?”','“In 1966. I was nine years old. I ate an apple, saved the seeds and pushed them into the dirt by the fence. Everyone laughed. They said a tree takes too long.”','“How long did it take?”','“Six years before the first apple. It was sour!” She laughed. “An apple from a seed is always a surprise. But it still made a good pie.”','That night I saved the seeds from my apple. In the morning, Grandma and I planted them in a pot by the window. I wrote the date on the pot with a marker.','Grandma patted the soil. “Somebody you haven’t met yet will eat from this,” she said.'],
+      qs:[['In which year did Grandma plant the tree? How old is it in 2026?','1966. It is 60 years old.'],['How many years did it take to grow the first apple?','Six years.'],['What do you think Grandma meant by “somebody you haven’t met yet”?','Trees live a long time, so people in the future, maybe the child’s own children, will eat its apples.']],
+      challenge:['If the new tree gives its first apple after six years, in which year will that be?','2032.'],
+      vocab:[['shade','a cool, dark spot out of the sun'],['sour','sharp-tasting, like a lemon'],['fence','a wall of wood or wire around a yard']]}
+  },
+  write:{
+    little:{trace:'SEED', draw:'Draw what your magic seed will grow into.', word:'Write one word: what color is it?'},
+    mid:{prompt:'My magic seed grew into a…', starters:['When I planted it…','The next morning…','Now it gives me…'], bank:['sprout','giant','root','petal','sunshine','surprise']},
+    big:{prompt:'Write instructions for a friend who has never grown a plant. Number your steps and say what they will need.', bank:['first','next','then','after that','finally','gently'], check:['I wrote a list of things they need.','My steps are in order and numbered.','I started steps with action words like “fill” or “press”.']}
+  },
+  science:{title:'Grow a Bean in a Bag',
+    need:['A zip-top plastic bag','Cotton balls or a paper towel','2 or 3 dried beans (pinto or lima)','Water','Tape'],
+    steps:['Wet the cotton so it is damp but not dripping.','Put it inside the bag and press the beans against it, where you can see them.','Close the bag and tape it to a sunny window.','Check every day for two weeks and draw what you see in a little chart.'],
+    why:'A seed is a baby plant packed with its own lunch box of food. Water wakes it up. The root comes out first and grows down, then the shoot grows up toward the light.',
+    little:'Ask a grown-up to wet the cotton. You place the beans and pick the window.',
+    deeper:'After a week, turn the bag upside down. What do the roots do over the next few days?',
+    deeperA:'The roots bend and start growing downwards again, because they follow gravity.',
+    facts:['The tallest tree in the world is a coast redwood in California, about 380 feet tall.','A sunflower head can hold more than 1,000 seeds.','Some lotus seeds have sprouted after more than 1,000 years.']},
+  history:{title:'Johnny Appleseed', place:'Pennsylvania, Ohio and Indiana',
+    timeline:[['1774','John Chapman is born'],['1800s','Plants apple nurseries'],['1845','Dies in Indiana'],['Sept 26','Johnny Appleseed Day']],
+    text:['John Chapman was born in Leominster, Massachusetts, on September 26, 1774. As a young man he walked west, to the frontier lands that would become Ohio and Indiana.','He collected apple seeds from cider mills, planted them in fenced plots called nurseries, and sold the young trees to families who were starting new farms. People began calling him Johnny Appleseed.','For almost fifty years he planted nurseries across Pennsylvania, Ohio and Indiana. Many of the apples were small and sour, so families pressed them into cider or dried them to eat in winter.'],
+    more:'Lots of tall tales grew up around Johnny Appleseed. Some say he walked barefoot and wore a cooking pot as a hat. Historians aren’t sure which stories are true, but they know he was a real person, a careful businessman, and very kind to animals. He also traveled as a missionary, sharing his religious beliefs along the way.',
+    know:'An apple grown from a seed never tastes quite like its parent. To get the same apple again, farmers copy a favorite tree by grafting a twig onto another tree.',
+    q:['Why do you think families on new farms wanted apple trees?','Apples could be dried or made into cider and stored, so families had food and drink through the winter.']},
+  riddles:[['I start small and brown. You plant me in the ground. Give me water and sun and I’ll grow for everyone. What am I?','A seed'],['What has ears but cannot hear?','Corn (a corn cob)'],['What has a trunk but no wheels and no luggage?','A tree (or Gus!)']],
+  wp:{
+    mid:[r=>{const a=ri(r,3,6),b=ri(r,4,9);return [`Rosa planted ${a} rows of beans with ${b} seeds in each row. How many seeds did she plant?`, a*b]},
+         r=>{const a=ri(r,25,58),b=ri(r,12,29);return [`A sunflower was ${a} inches tall. It grew ${b} inches more. How tall is it now?`, `${a+b} inches`]}],
+    big:[r=>{const a=4*ri(r,30,75);return [`Grandma’s tree gave ${a} apples this fall. She shared one quarter with the neighbors. How many did she keep?`, a-a/4]},
+         r=>{const p=ri(r,5,12)*25,n=ri(r,3,6);return [`Seed packets cost $${(p/100).toFixed(2)} each. Alex buys ${n} packets and pays with a $20 bill. How much change should Alex get?`, `$${((2000-p*n)/100).toFixed(2)}`]}]
+  },
+  art:'sunflower'
+},
+/* ---------------------------------------------------------------- OCT */
+{
+  id:'2026-10', no:3, month:'October 2026', date:'2026-10-01', theme:'Moon & Stars', color:'#3B3F93', icon:'star',
+  cover:{bg:'night', moon:'crescent', ch:[{w:'ullu',x:90,y:116,m:'happy'},{w:'pari',x:270,m:'happy',a:'point',f:1}], props:[['branch',100,118]]},
+  parents:{note:'Clear October nights are perfect for this issue. Try to step outside together once this month and find the Moon. Notice whether it looks fatter or thinner than the week before. The history page introduces Katherine Johnson, the NASA mathematician who helped send astronauts into space.',
+    talk:['Why can we see the Moon in the daytime sometimes?','If you could name a star, what would you call it?','What would you pack for a trip to the Moon?']},
+  words:['MOON','STAR','ORBIT','COMET','PLANET','ROCKET','CRATER','GALAXY','NIGHT','SATURN','TELESCOPE','SKY'],
+  littleWords:['MOON','STAR','SKY','OWL'],
+  comics:{
+    little:{title:'Gus Counts the Stars', panels:[
+      {bg:'night', ch:[{w:'gajju',x:150,m:'happy',a:'up'}], b:[['One star!',50,30,'l']]},
+      {bg:'night', ch:[{w:'gajju',x:150,m:'think',a:'up'}], b:[['Two… three… four…',48,34,'l']]},
+      {bg:'night', many:1, ch:[{w:'gajju',x:180,m:'shout'}], b:[['TOO MANY!',30,30,'c','shout']]},
+      {bg:'night', moon:'full', ch:[{w:'pari',x:110,m:'happy',a:'wave'},{w:'gajju',x:270,m:'laugh'}], b:[['Nobody can count them all. Let’s say goodnight!',2,4,'l','say',52],['Goodnight, stars!',56,40,'r']]}
+    ]},
+    big:{title:'The Missing Moon', panels:[
+      {bg:'night', ch:[{w:'bablu',x:110,m:'shout',a:'up'},{w:'pari',x:300,m:'think',f:1}], b:[['PIA! Somebody has stolen the Moon!',2,4,'l','shout',50]]},
+      {bg:'night', ch:[{w:'ullu',x:90,y:116,m:'laugh'},{w:'bablu',x:300,m:'surprised',f:1}], props:[['branch',100,118]], b:[['Hoo hoo! Nobody stole it. Tonight is a new moon.',36,6,'l','say',56]]},
+      {bg:'room', dark:1, ch:[{w:'pari',x:90,m:'happy',a:'hold'}], props:[['flashlight',122,198],['ballLit',300,190]], b:[['The Sun always lights up half of the Moon, the way this flashlight lights half the ball.',30,4,'l','say',66]]},
+      {bg:'room', dark:1, ch:[{w:'bablu',x:300,m:'think',f:1},{w:'pari',x:90,m:'happy'}], props:[['ballLit',200,180]], b:[['So when the lit half faces away from us…',46,4,'r','say',50],['…we only see the dark half. A new moon!',2,30,'l','say',44]]},
+      {bg:'night', moon:'crescent', ch:[{w:'bablu',x:150,m:'laugh',a:'up'}], b:[['It’s back! A thin, smiley moon!',6,26,'l','say',50]], cap:'Three nights later'},
+      {bg:'room', ch:[{w:'gajju',x:130,m:'sad'},{w:'bablu',x:300,m:'laugh',f:1}], props:[['football',220,268]], b:[['Great. Now can I have my soccer ball back?',2,6,'l','say',50],['Sorry, Gus!',62,28,'r']]}
+    ]}
+  },
+  stories:{
+    little:{title:'Little Owl and the Moon', art:{bg:'night', moon:'full', ch:[{w:'ullu',x:120,y:146,m:'happy'}], props:[['branch',130,148]]},
+      text:['Little Owl woke up at night. The Moon was round and bright.','“Hello, Moon!” said Little Owl.','A week later, the Moon looked like a banana.','“Moon, are you eating yourself?” asked Little Owl.','Mama Owl laughed. “The Moon is always round. We just see a part of it.”','Little Owl looked again. “Goodnight, banana Moon!”'],
+      qs:[['When did Little Owl wake up?','At night.'],['What did the Moon look like a week later?','A banana.'],['Is the Moon really getting smaller?','No. It is always round. We just see part of it.']]},
+    big:{title:'Starlight Is Old Light', art:{bg:'night', ch:[{w:'pari',x:200,m:'surprised',a:'up'}]},
+      text:['The planetarium dome went dark, and three hundred children went quiet at once. Then the stars came out, more than Zoya had ever seen from her balcony in the city.','“Find the brightest one,” said the guide. A red arrow circled a star low in the sky. “That is Sirius. Its light takes more than eight years to reach us.”','Zoya frowned. Eight years? She was nine.','“So when I look at Sirius,” she said slowly, “I’m seeing light that left it when I was a baby?”','“Exactly,” said the guide. “Some stars are so far away that their light left before your great-great-grandparents were born. When you look up at night, you are looking back in time.”','On the bus home, Zoya pressed her face to the window. Above the street lights she found one faint star.','“Hello,” she whispered. “You must have been travelling a long time.”'],
+      qs:[['Where did Zoya go?','To a planetarium.'],['How long does light from Sirius take to reach us?','More than eight years.'],['What does “looking back in time” mean here?','We see stars as they were when their light left them, long ago.']],
+      challenge:['A star is 50 light-years away. If its light reached Earth this year, in which year did it leave the star?','1976.'],
+      vocab:[['planetarium','a building with a dome where the night sky is shown'],['faint','hard to see, not bright'],['light-year','how far light travels in one year']]}
+  },
+  write:{
+    little:{trace:'MOON', draw:'Draw the Moon tonight. Is it round, or like a banana?', word:'Write one word: what color is the night sky?'},
+    mid:{prompt:'If I could visit the Moon, I would pack…', starters:['The first thing in my bag is…','I would also take…','When I land, I will…'], bank:['rocket','crater','helmet','float','dusty','Earth']},
+    big:{prompt:'Write a letter to an astronaut living on the International Space Station. Tell them about your life and ask them three questions.', bank:['orbit','gravity','float','sunrise','experiment','planet'], check:['I started with “Dear…” and ended with my name.','I asked three real questions with question marks.','I told the astronaut something about my own day.']}
+  },
+  science:{title:'Make the Moon’s Phases',
+    need:['A lamp with no shade (or a flashlight)','A ball on a stick, or an orange on a fork','A dark room','A friend or grown-up'],
+    steps:['Put the lamp on a table at one side of the room. This is the Sun.','Stand in the middle of the room. Your head is the Earth.','Hold the ball out in front of you, a little above your head. This is the Moon.','Turn slowly on the spot, all the way round. Watch how much of the lit side of the ball you can see.'],
+    why:'The Sun always lights half of the Moon. As the Moon travels around the Earth, we see different amounts of that lit half. That is why it seems to grow from a thin sliver to a full circle and back again, in about a month.',
+    little:'A grown-up holds the lamp steady. You turn round and shout out when you see a “banana moon”.',
+    deeper:'When the ball is between you and the lamp, what do you see? Which phase is that?',
+    deeperA:'You see the dark side of the ball. That is a new moon.',
+    facts:['Saturn is so light for its size that it would float in a big enough bathtub.','Footprints left on the Moon in 1969 are still there, because there is no wind.','The Moon drifts about 1½ inches farther away from Earth every year.']},
+  history:{title:'Katherine Johnson', place:'NASA Langley Research Center, Hampton, Virginia',
+    timeline:[['1918','Born in West Virginia'],['1953','Starts as a human “computer”'],['1962','Checks John Glenn’s orbit'],['1969','Apollo 11 lands on the Moon']],
+    text:['Katherine Johnson loved to count everything: steps to the road, dishes in the sink, stars in the sky. She was so good at math that she started high school when she was just ten.','In 1953 she began working at a research center that later became part of NASA. Back then, a “computer” was a person who did hard math by hand, and Katherine was one of the best.','In 1962, astronaut John Glenn was getting ready to orbit the Earth. NASA had new electronic computers, but Glenn asked for Katherine to check their numbers by hand first. “If she says they’re good,” he said, “then I’m ready to go.”'],
+    more:'Katherine was a Black woman working at a time when unfair laws in Virginia kept Black and white people apart. At first she had to work in a separate office, but her skill could not be ignored. She also helped work out the path for Apollo 11, which landed astronauts on the Moon in 1969. In 2015 she received the Presidential Medal of Freedom.',
+    know:'The book and movie Hidden Figures tell the story of Katherine Johnson and other women who did math for NASA.',
+    q:['Why do you think John Glenn trusted Katherine to check the new machine?','The machines were new and could make mistakes, and Katherine was known for being very accurate.']},
+  riddles:[['I come out at night without being called, and hide in the day without being stolen. What am I?','The stars'],['I get bigger and smaller every month, but I never eat a thing. What am I?','The Moon'],['Which planet could float in a giant bathtub?','Saturn']],
+  wp:{
+    mid:[r=>{const a=ri(r,30,60),b=ri(r,8,25);return [`A rocket countdown starts at ${a}. It has counted down ${b} numbers. Which number is it at now?`, a-b]},
+         r=>{const k=ri(r,3,9);return [`Professor Hoot hoots ${k} times every hour. How many times does he hoot in 5 hours?`, 5*k]}],
+    big:[r=>{const y=ri(r,2,4);return [`The Moon goes around the Earth about once every 27 days. How many full trips does it make in ${y} years? (Use 365 days in a year.)`, `${Math.floor(365*y/27)} full trips`]},
+         r=>{const d=ri(r,6,14);return [`The space station goes around the Earth 16 times a day. How many times does it go around in ${d} days?`, 16*d]}]
+  },
+  art:'space'
+},
+/* ---------------------------------------------------------------- NOV */
+{
+  id:'2026-11', no:4, month:'November 2026', date:'2026-11-01', theme:'Lights & Shadows', color:'#D96A2B', icon:'candle',
+  cover:{bg:'dusk', ch:[{w:'pari',x:110,m:'laugh',a:'up'},{w:'bablu',x:300,m:'happy',a:'wave',f:1}], props:[['candle',205,280,1.3]]},
+  parents:{note:'Daylight saving time ended on November 1, so evenings are darker. This issue is about light: where it comes from, why shadows form, and how homes first got electric light. The science page uses a flashlight and a mirror. Please stay nearby whenever real candles are lit.',
+    talk:['Why is your shadow long in the evening and short at lunchtime?','What would we do at night if there were no electric lights?','What’s your favorite kind of light: a candle, a flashlight, string lights or the Moon? Why?']},
+  words:['BULB','LAMP','LIGHT','FLAME','SHADOW','CANDLE','FLASHLIGHT','MIRROR','GLOW','SPARK','LANTERN','RAINBOW'],
+  littleWords:['BULB','LAMP','GLOW','SUN'],
+  comics:{
+    little:{title:'Shadow Friend', panels:[
+      {bg:'park', ch:[{w:'gajju',x:220,m:'surprised',f:1},{w:'gajju',x:262,y:292,shadow:1,f:1}], b:[['Who is THAT?',6,8,'r']]},
+      {bg:'park', ch:[{w:'gajju',x:120,m:'shout'},{w:'gajju',x:162,y:292,shadow:1}], b:[['It’s following me!',44,8,'l','shout']]},
+      {bg:'park', ch:[{w:'pari',x:300,m:'laugh',f:1},{w:'gajju',x:100,m:'think'}], b:[['That’s your shadow, silly! The Sun is behind you.',34,4,'r','say',54]]},
+      {bg:'park', ch:[{w:'gajju',x:180,m:'laugh',a:'up'},{w:'gajju',x:222,y:292,shadow:1,a:'up'}], b:[['Hello, shadow friend!',4,8,'l']]}
+    ]},
+    big:{title:'The Candle Detective', panels:[
+      {bg:'dusk', ch:[{w:'bablu',x:110,m:'happy',a:'hold'}], props:[['candle',250,278,1.2],['glass',320,282,1]], b:[['I’ll protect my candle from the wind with this glass!',34,4,'l','say',58]]},
+      {bg:'dusk', ch:[{w:'bablu',x:110,m:'surprised'}], props:[['candle',260,278,1.2,'out']], top:[['glass',260,286,1.25]], b:[['It went out! But there was no wind!',36,6,'l','say',54]], cap:'One minute later', capBot:1},
+      {bg:'dusk', ch:[{w:'ullu',x:90,y:116,m:'happy'}], props:[['branch',100,118]], b:[['Hoo! A flame needs oxygen from the air. Under the glass it used up the oxygen, so it went out.',36,6,'l','say',60]]},
+      {bg:'dusk', ch:[{w:'pari',x:110,m:'happy',a:'point'},{w:'bablu',x:310,m:'laugh',f:1}], props:[['bricks',220,282],['candle',220,252,1]], b:[['Let’s block the wind with bricks instead. Air can still get in!',2,4,'l','say',50],['Case closed!',64,30,'r']]},
+      {bg:'dusk', ch:[{w:'pari',x:80,m:'laugh'},{w:'bablu',x:320,m:'laugh',f:1}], props:[['candle',150,282],['candle',200,282],['candle',250,282]], b:[['So pretty!',30,10,'c']], cap:'Harvest party night'},
+      {bg:'dusk', ch:[{w:'gajju',x:110,m:'shout'},{w:'pari',x:330,m:'shout',f:1}], props:[['candle',200,282,1,'out'],['candle',250,282,1,'out']], b:[['AAAA-CHOO!',4,6,'r','shout'],['GUS!!',62,22,'r','shout']]}
+    ]}
+  },
+  stories:{
+    little:{title:'Pip the Little Light', art:{bg:'dusk', ch:[{w:'pari',x:120,m:'happy'}], props:[['candle',250,282,1.4]]},
+      text:['Pip was a little tea light in a glass jar.','The tall candles were big and shiny. “I am too small,” said Pip.','At the harvest party, the wind blew. Whoosh! The tall candles went out.','But Pip sat low, safe inside his jar. His little flame kept dancing.','Everyone sat around him. “Small lights shine too,” said Grandma.'],
+      qs:[['Where did Pip sit?','In a glass jar.'],['What happened to the tall candles?','The wind blew them out.'],['Why did Pip’s flame stay lit?','He sat low, safe inside his jar.']]},
+    big:{title:'The Night the Lights Went Out', art:{bg:'room', dark:1, ch:[{w:'bablu',x:110,m:'laugh',a:'hold'}], props:[['flashlight',140,198]]},
+      text:['The power went out at seven o’clock on the night before Thanksgiving, just as Mom took the pumpkin pie out of the oven. The furnace clicked off. The whole street went dark.','“Flashlight,” said Kai’s sister Ivy, already digging in the kitchen drawer.','She switched it on and pointed it at the wall. Then she held up her hand, two fingers bent like ears, and a shadow rabbit hopped across the white paint.','Kai tried a bird, linking his thumbs and flapping his fingers. It was a very strange bird. Ivy laughed so hard she nearly dropped the flashlight.','“Move your hand closer to the flashlight,” she said. Kai did, and the bird grew huge, swallowing half the wall. When he moved it back toward the wall, it shrank and its edges grew sharp.','By the time the lights came back on, three kids from next door were sitting on the living-room floor, and the show had a dragon, two elephants and a dancing pumpkin pie.','“Turn them off again!” said everyone at once.'],
+      qs:[['What did Ivy use to make the shadows?','A flashlight and her hands.'],['What happened when Kai moved his hand closer to the flashlight?','The shadow got bigger.'],['Why did everyone want the lights turned off again?','They were enjoying the shadow puppet show.']],
+      challenge:['Explain in your own words why a hand close to the flashlight makes a bigger shadow.','The hand blocks more of the spreading light, so a bigger patch of the wall is left dark.'],
+      vocab:[['shadow','a dark shape made when something blocks light'],['linking','joining together'],['sharp','with clear, crisp edges']]}
+  },
+  write:{
+    little:{trace:'GLOW', draw:'Draw your home at night with all its lights on.', word:'Write one word: what color is a flame?'},
+    mid:{prompt:'The best thing about cozy fall evenings is…', starters:['When the lights come on…','My favorite light is…','It makes me feel…'], bank:['glow','sparkle','lantern','pumpkin','bright','warm']},
+    big:{prompt:'Write an acrostic poem using the word FLAMES. Each line starts with the next letter, and the whole poem should be about one small flame.', bank:['flicker','golden','dancing','shadow','whisper','glow'], check:['My lines start with F, L, A, M, E and S.','Every line is about the flame.','I used at least one word that describes a sound or a movement.']}
+  },
+  science:{title:'Catch a Rainbow',
+    need:['A shallow bowl of water','A small mirror','A flashlight, or bright sunlight','A sheet of white paper or a white wall'],
+    steps:['Put the mirror in the water, leaning against the side of the bowl.','Shine the flashlight onto the part of the mirror that is under the water.','Hold the white paper above the bowl and tilt it slowly.','Look for a small rainbow on the paper. Name the colors you can see.'],
+    why:'White light is really a mix of all the colors. When light goes into water and out again, it bends, and each color bends a slightly different amount. So the colors spread out, and you see a rainbow.',
+    little:'A grown-up holds the mirror still. You hold the paper and name each color you see.',
+    deeper:'Which color is always at the top of the rainbow, and which is at the bottom?',
+    deeperA:'Red is on the outside (top) and violet is on the inside (bottom).',
+    facts:['Light from the Sun takes about 8 minutes to reach Earth.','Fireflies make their own cold light, called bioluminescence.','Your shadow is shortest at noon, when the Sun is highest in the sky.']},
+  history:{title:'Lighting Up America', place:'Menlo Park, New Jersey, and New York City',
+    timeline:[['1879','Edison’s bulb glows'],['1882','Latimer’s better filament'],['Sept 1882','NYC power station opens'],['Today','LED lights everywhere']],
+    text:['For most of history, people lit their homes with candles, oil lamps and, later, gas lamps. They were smoky, they could start fires, and they were never very bright.','In 1879, Thomas Edison and his team in Menlo Park, New Jersey, made a light bulb that glowed for more than 13 hours. The secret was a thin thread inside, called a filament, made of carbon.','In 1882, Edison opened the Pearl Street Station in New York City. It sent electricity through wires under the street to light homes and offices nearby.'],
+    more:'Lewis Latimer, the son of parents who had escaped slavery, taught himself mechanical drawing and became an inventor. In 1882 he patented a better way to make carbon filaments, so bulbs lasted longer and cost less. He later worked for Edison’s company and wrote one of the first books about electric lighting. Today most homes use LED bulbs, which use far less electricity.',
+    know:'Daylight saving time ended on Sunday, November 1, so it gets dark an hour earlier this month. That makes it a great month for flashlight games!',
+    q:['Why were electric bulbs safer than candles and gas lamps?','They had no open flame, so they were less likely to start fires, and they made no smoke.']},
+  riddles:[['The more of me there is, the less you can see. What am I?','Darkness'],['I follow you all day in the sun, but I disappear when it’s dark. What am I?','Your shadow'],['I’m tall when I’m young and short when I’m old. What am I?','A candle']],
+  wp:{
+    mid:[r=>{const a=ri(r,12,36),b=ri(r,8,27);return [`Kai put ${a} candles on the table and ${b} lanterns on the porch. How many lights is that in all?`, a+b]},
+         r=>{const k=ri(r,3,8);return [`A box of cookies has ${k} rows with 6 cookies in each row. How many cookies are in the box?`, 6*k]}],
+    big:[r=>{const n=ri(r,80,150),k=ri(r,4,9);return [`A string of holiday lights has ${n} bulbs. Every ${k}th bulb is red. How many red bulbs are there?`, Math.floor(n/k)]},
+         r=>{const p=ri(r,4,9),d=12*ri(r,2,6);return [`Tea lights cost $${p} for a dozen. How much do ${d} tea lights cost?`, `$${p*d/12}`]}]
+  },
+  art:'diya'
+}
+];
+/* The next issue is announced in the archive until its content is added above. */
+const NEXT = {id:'2026-12', month:'December 2026', date:'2026-12-01', theme:'Ice, Snow & Mountains'};
+
+/* =====================================================================
+   4. generated content: math, word search, maze, mandala
+   ===================================================================== */
+function mathFor(issue, age){
+  const r = rng(issue.id+':math:'+age); const out=[];
+  if(age==='little'){
+    const ic = issue.icon;
+    for(let i=0;i<2;i++){ const n=ri(r,3,9); const ch=shuffle(r,[n,n+1,Math.max(1,n-1)===n?n+2:n-1]);
+      out.push({n:'Count', q:`How many? Circle the number.`, html:`<div class="icons">${Array.from({length:n},()=>icon(ic)).join('')}</div><div class="choice">${ch.map(c=>`<span>${c}</span>`).join('')}</div>`, a:n}); }
+    for(let i=0;i<2;i++){ const a=ri(r,1,5),b=ri(r,1,4);
+      out.push({n:'Add', q:'Count them all.', html:`<div class="icons">${Array.from({length:a},()=>icon(ic)).join('')}<b style="font:800 26px var(--f-display);margin:0 6px">+</b>${Array.from({length:b},()=>icon(ic)).join('')}</div><div class="big">${a} + ${b} = <span class="blank"></span></div>`, a:a+b}); }
+    let p=ri(r,2,7), q=ri(r,2,7); if(p===q) q=p+2;
+    out.push({n:'More', q:'Which side has MORE? Put a check under it.', html:`<div style="display:flex;gap:16px;flex-wrap:wrap"><div class="icons" style="border:2px dashed var(--line);border-radius:10px;padding:6px;max-width:150px">${Array.from({length:p},()=>icon('fish')).join('')}</div><div class="icons" style="border:2px dashed var(--line);border-radius:10px;padding:6px;max-width:150px">${Array.from({length:q},()=>icon('fish')).join('')}</div></div>`, a:p>q?'The left side':'The right side'});
+    const A=ic, B=pick(r,['heart','ball','leaf','sun'].filter(x=>x!==ic)); const pat=pick(r,[[A,B],[A,A,B],[A,B,B]]); const seq=[]; for(let i=0;i<7;i++) seq.push(pat[i%pat.length]);
+    out.push({n:'Pattern', q:'What comes next? Draw it.', html:`<div class="icons">${seq.slice(0,6).map(x=>icon(x)).join('')}<span class="blank" style="height:30px;min-width:34px;border:2px dashed var(--ink);border-radius:6px"></span></div>`, a:`A ${seq[6]}`});
+    return out;
+  }
+  if(age==='mid'){
+    let a=ri(r,15,69),b=ri(r,12,29); out.push({n:'Add', html:vsum(a,b,'+'), a:a+b});
+    a=ri(r,40,99); b=ri(r,11,a-10); out.push({n:'Subtract', html:vsum(a,b,'−'), a:a-b});
+    const t=pick(r,[2,3,4,5,10]), k=ri(r,2,10); out.push({n:'Times', html:`<div class="big">${t} × ${k} = <span class="blank"></span></div>`, a:t*k});
+    a=ri(r,10,40); b=ri(r,10,40); out.push({n:'Missing number', html:`<div class="big">${a} + <span class="blank"></span> = ${a+b}</div>`, a:b});
+    const st=pick(r,[2,5,10]), s0=st*ri(r,2,9); out.push({n:'Skip count', q:`Count on in ${st}s.`, html:`<div class="big">${s0}, ${s0+st}, ${s0+2*st}, <span class="blank"></span>, <span class="blank"></span></div>`, a:`${s0+3*st}, ${s0+4*st}`});
+    issue.wp.mid.forEach(f=>{const [q,an]=f(r); out.push({n:'Word problem', q, html:'<span class="wline"></span>', a:an});});
+    return out;
+  }
+  // big
+  let a=ri(r,23,89),b=ri(r,12,39); out.push({n:'Multiply', html:vsum(a,b,'×'), a:a*b});
+  const d=ri(r,3,9),qq=ri(r,12,40),rem=ri(r,0,d-1),n=d*qq+rem; out.push({n:'Divide', html:`<div class="big">${n} ÷ ${d} = <span class="blank"></span></div>`, q:'Give the remainder too.', a:`${qq} remainder ${rem}`});
+  const den=pick(r,[2,3,4,5]), num=ri(r,1,den-1), tot=den*ri(r,4,15); out.push({n:'Fractions', html:`<div class="big"><sup>${num}</sup>⁄<sub>${den}</sub> of ${tot} = <span class="blank"></span></div>`, a:tot/den*num});
+  const x=ri(r,11,79)/10, y=ri(r,11,79)/10; out.push({n:'Decimals', html:vsum(x.toFixed(1),y.toFixed(1),'+'), a:(x+y).toFixed(1)});
+  issue.wp.big.forEach(f=>{const [q,an]=f(r); out.push({n:'Word problem', q, html:'<span class="wline"></span><span class="wline"></span>', a:an});});
+  // magic square
+  let sq=[[2,7,6],[9,5,1],[4,3,8]]; const rot=ri(r,0,3); for(let i=0;i<rot;i++) sq=sq[0].map((_,c)=>sq.map(row=>row[c]).reverse()); if(r()<.5) sq=sq.map(row=>row.slice().reverse());
+  const hide=shuffle(r,[0,1,2,3,4,5,6,7,8]).slice(0,4);
+  out.push({n:'Magic square', q:'Every row, column and diagonal adds up to 15. Fill in the gaps.', html:`<table class="magic">${sq.map((row,i)=>`<tr>${row.map((v,j)=>`<td>${hide.includes(i*3+j)?`<span class="ans">${v}</span>`:v}</td>`).join('')}</tr>`).join('')}</table>`, a:'See the square'});
+  return out;
+}
+function vsum(a,b,op){ return `<div class="vsum">${a}<span class="op">${op} ${b}</span><span class="blank" style="border:none"></span></div>`; }
+
+function wordSearch(issue, age){
+  const r=rng(issue.id+':ws:'+age);
+  const cfg={little:{n:6,k:4,dirs:[[0,1]]}, mid:{n:9,k:7,dirs:[[0,1],[1,0]]}, big:{n:12,k:10,dirs:[[0,1],[1,0],[1,1],[0,-1],[-1,1]]}}[age];
+  const pool = age==='little' ? issue.littleWords : shuffle(r,issue.words.filter(w=>w.length<=cfg.n)).slice(0,cfg.k);
+  const g=Array.from({length:cfg.n},()=>Array(cfg.n).fill('')); const hit=new Set(); const placed=[];
+  for(const w of pool){
+    let ok=false;
+    for(let t=0;t<300&&!ok;t++){
+      const [dr,dc]=pick(r,cfg.dirs); const r0=ri(r,0,cfg.n-1), c0=ri(r,0,cfg.n-1);
+      const cells=[]; let fits=true;
+      for(let i=0;i<w.length;i++){const rr=r0+dr*i, cc=c0+dc*i; if(rr<0||cc<0||rr>=cfg.n||cc>=cfg.n||(g[rr][cc]&&g[rr][cc]!==w[i])){fits=false;break} cells.push([rr,cc]);}
+      if(fits){cells.forEach(([rr,cc],i)=>{g[rr][cc]=w[i];hit.add(rr+','+cc)}); ok=true; placed.push(w);}
+    }
+  }
+  const AZ='ABCDEFGHIJKLMNOPRSTUVWY';
+  for(let i=0;i<cfg.n;i++)for(let j=0;j<cfg.n;j++) if(!g[i][j]) g[i][j]=AZ[Math.floor(r()*AZ.length)];
+  const cls = age==='little'?'s':age==='big'?'l':'';
+  return `<div class="scroll"><table class="ws ${cls}" aria-label="Word search grid">${g.map((row,i)=>`<tr>${row.map((ch,j)=>`<td class="${hit.has(i+','+j)?'hit':''}">${ch}</td>`).join('')}</tr>`).join('')}</table></div><div class="wlist">${placed.map(w=>`<span>${w}</span>`).join('')}</div>`;
+}
+
+function maze(issue, age){
+  const r=rng(issue.id+':maze:'+age);
+  const N={little:6,mid:10,big:14}[age], S=400/N;
+  const vis=Array.from({length:N},()=>Array(N).fill(false));
+  const walls={}; // key "r,c,d" d in N E S W
+  const W=(a,b,c)=>walls[a+','+b+','+c]!==false;
+  const open=(a,b,c)=>{walls[a+','+b+','+c]=false; const o={N:[-1,0,'S'],S:[1,0,'N'],E:[0,1,'W'],W:[0,-1,'E']}[c]; walls[(a+o[0])+','+(b+o[1])+','+o[2]]=false;};
+  const stack=[[0,0]]; vis[0][0]=true; const parent={};
+  while(stack.length){
+    const [a,b]=stack[stack.length-1];
+    const nb=[['N',a-1,b],['S',a+1,b],['E',a,b+1],['W',a,b-1]].filter(([d,x,y])=>x>=0&&y>=0&&x<N&&y<N&&!vis[x][y]);
+    if(!nb.length){stack.pop();continue}
+    const [d,x,y]=pick(r,nb); open(a,b,d); vis[x][y]=true; stack.push([x,y]);
+  }
+  // solve BFS
+  const q=[[0,0]], prev={'0,0':null};
+  while(q.length){const [a,b]=q.shift(); if(a===N-1&&b===N-1)break;
+    for(const [d,x,y] of [['N',a-1,b],['S',a+1,b],['E',a,b+1],['W',a,b-1]]) if(x>=0&&y>=0&&x<N&&y<N&&!W(a,b,d)&&!((x+','+y) in prev)){prev[x+','+y]=[a,b];q.push([x,y]);}}
+  let path=[], cur=[N-1,N-1]; while(cur){path.push(cur); cur=prev[cur[0]+','+cur[1]];} path.reverse();
+  let lines='';
+  for(let a=0;a<N;a++)for(let b=0;b<N;b++){const x=b*S,y=a*S;
+    if(W(a,b,'N')&&!(a===0&&b===0)) lines+=`M${x} ${y}h${S}`;
+    if(W(a,b,'W')) lines+=`M${x} ${y}v${S}`;
+    if(a===N-1&&!(b===N-1)) lines+=`M${x} ${y+S}h${S}`;
+    if(b===N-1&&!(a===N-1&&false)) lines+=`M${x+S} ${y}v${S}`;
+  }
+  const sw=age==='little'?6:age==='mid'?4:3;
+  const sol=path.map(([a,b],i)=>`${i?'L':'M'}${b*S+S/2} ${a*S+S/2}`).join('');
+  const goal={drop:'boat',leaf:'seed',star:'moon',candle:'candle'}[issue.icon]||'star';
+  return `<svg class="maze" viewBox="-24 -24 448 448" role="img" aria-label="Maze"><path class="sol" d="${sol}" fill="none" stroke="#F4B400" stroke-width="${S/3}" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="${lines}" stroke="#1D2A44" stroke-width="${sw}" stroke-linecap="square" fill="none"/><g transform="translate(${S/2-12} ${-22})">${ICON.owl()}</g><g transform="translate(${400-S/2-12} ${403})">${ICON[goal]()}</g></svg>`;
+}
+
+/* coloring pages (400×400, every .c region is tappable) */
+function starPts(cx,cy,R,r0){ let p=''; for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r0:R; p+=`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)} `;} return p; }
+const COLOR = {
+  rain:()=>`<rect class="c" x="2" y="2" width="396" height="396"/><circle class="c" cx="335" cy="62" r="34"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path class="o" d="M${335+44*Math.cos(a)} ${62+44*Math.sin(a)}L${335+56*Math.cos(a)} ${62+56*Math.sin(a)}"/>`}).join('')}
+    <path class="c" d="M50 130a34 34 0 0 1 38-44a44 44 0 0 1 84 4a30 30 0 0 1 28 40z"/>${[[80,160],[120,185],[160,158],[100,215],[150,225]].map(([x,y])=>`<path class="c" d="M${x} ${y}q-10 18 0 24q10-6 0-24z"/>`).join('')}
+    ${[[160,200,186.4,136.4],[186.4,136.4,250,110],[250,110,313.6,136.4],[313.6,136.4,340,200]].map(([x1,y1,x2,y2])=>`<path class="c" d="M250 200L${x1} ${y1}A90 90 0 0 1 ${x2} ${y2}Z"/>`).join('')}<path class="o" d="M250 200v100q0 16-16 16t-14-14"/>
+    <path class="c" d="M0 352q25-14 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V398H0Z"/><path class="c" d="M50 330H190L172 356H68Z"/><path class="c" d="M118 330V262L176 326Z"/><path class="c" d="M110 330V276L72 326Z"/>`,
+  sunflower:()=>`<rect class="c" x="2" y="2" width="396" height="396"/><circle class="c" cx="60" cy="60" r="30"/><rect class="c" x="2" y="350" width="396" height="48"/>
+    <path class="c" d="M196 140h8v140h-8z"/><path class="c" d="M200 235q-50-34-78 0q38 26 78 0z"/><path class="c" d="M200 200q50-34 78 0q-38 26-78 0z"/>
+    ${Array.from({length:12},(_,i)=>`<ellipse class="c" cx="200" cy="58" rx="15" ry="34" transform="rotate(${i*30} 200 110)"/>`).join('')}<circle class="c" cx="200" cy="110" r="30"/>${[[190,100],[210,104],[198,120],[214,120],[186,118]].map(([x,y])=>`<circle class="o" cx="${x}" cy="${y}" r="2"/>`).join('')}
+    <path class="c" d="M140 300H260L245 372H155Z"/><rect class="c" x="128" y="280" width="144" height="22" rx="4"/>
+    <ellipse class="c" cx="318" cy="96" rx="14" ry="20" transform="rotate(-30 318 96)"/><ellipse class="c" cx="338" cy="92" rx="14" ry="20" transform="rotate(30 338 92)"/><ellipse class="c" cx="328" cy="122" rx="24" ry="15"/><circle class="c" cx="352" cy="120" r="9"/><path class="o" d="M320 109v26M332 108v28"/>`,
+  space:()=>`<rect class="c" x="2" y="2" width="396" height="396"/><circle class="c" cx="110" cy="110" r="72"/><circle class="c" cx="85" cy="90" r="14"/><circle class="c" cx="130" cy="140" r="18"/><circle class="c" cx="140" cy="80" r="9"/>
+    <ellipse class="c" cx="315" cy="90" rx="62" ry="15" transform="rotate(-15 315 90)"/><circle class="c" cx="315" cy="90" r="34"/>
+    ${[[40,250,16],[110,320,12],[360,220,14],[200,40,10],[180,230,10],[350,330,12]].map(([x,y,R])=>`<polygon class="c" points="${starPts(x,y,R,R*.45)}"/>`).join('')}
+    <path class="c" d="M240 330V215Q270 145 300 215V330Z"/><circle class="c" cx="270" cy="235" r="15"/><path class="c" d="M240 280L214 336H240Z"/><path class="c" d="M300 280L326 336H300Z"/><path class="c" d="M248 330Q270 395 292 330Z"/><path class="c" d="M258 330Q270 368 282 330Z"/>`,
+  diya:()=>`<rect class="c" x="2" y="2" width="396" height="396"/>${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<circle class="c" cx="${200+150*Math.cos(a)}" cy="${255+110*Math.sin(a)}" r="10"/>`}).join('')}
+    ${Array.from({length:8},(_,i)=>`<ellipse class="c" cx="200" cy="175" rx="22" ry="46" transform="rotate(${i*45} 200 255)"/>`).join('')}${Array.from({length:8},(_,i)=>`<ellipse class="c" cx="200" cy="205" rx="12" ry="22" transform="rotate(${i*45+22.5} 200 255)"/>`).join('')}<circle class="c" cx="200" cy="255" r="44"/>
+    <path class="c" d="M178 248H222V300H178Z"/><path class="c" d="M178 262H222V270H178Z"/><path class="c" d="M200 246Q176 212 200 176Q224 212 200 246Z"/><path class="c" d="M200 242Q190 224 200 204Q210 224 200 242Z"/>
+    ${[70,330].map(x=>`<path class="o" d="M${x} 0V40"/><path class="c" d="M${x} 40L${x+34} 84L${x} 128L${x-34} 84Z"/><path class="c" d="M${x-34} 84H${x+34}L${x} 128Z"/><path class="o" d="M${x-12} 128v26M${x} 128v32M${x+12} 128v26"/>`).join('')}`
+};
+function mandala(issue, age){
+  const r=rng(issue.id+':mandala:'+age); const rings={little:2,mid:3,big:4}[age];
+  const radii=[]; const step=170/(rings+1); for(let k=rings;k>=1;k--) radii.push(step*(k+1)); // outer to inner
+  let s=`<rect class="c" x="2" y="2" width="396" height="396"/>`;
+  radii.forEach((R,idx)=>{
+    const inner=R-step, n=pick(r,[6,8,10,12,16]), kind=pick(r,['petal','circle','arch','tri']);
+    s+=`<circle class="c" cx="200" cy="200" r="${R}"/>`;
+    for(let i=0;i<n;i++){ const a=i*360/n;
+      if(kind==='petal') s+=`<path class="c" d="M200 ${200-inner}Q${200+Math.PI*R/n} ${200-(inner+R)/2} 200 ${200-R+4}Q${200-Math.PI*R/n} ${200-(inner+R)/2} 200 ${200-inner}Z" transform="rotate(${a} 200 200)"/>`;
+      if(kind==='circle') s+=`<circle class="c" cx="200" cy="${200-(inner+R)/2}" r="${Math.min(step/2.4, Math.PI*R/n*.8)}" transform="rotate(${a} 200 200)"/>`;
+      if(kind==='arch'){ const w=Math.PI*inner/n; s+=`<path class="c" d="M${200-w} ${200-inner}A${w} ${w} 0 0 1 ${200+w} ${200-inner}Z" transform="rotate(${a} 200 200)"/>`; }
+      if(kind==='tri'){ const w=Math.PI*inner/n; s+=`<path class="c" d="M${200-w} ${200-inner-1}L200 ${200-R+6}L${200+w} ${200-inner-1}Z" transform="rotate(${a} 200 200)"/>`; }
+    }
+  });
+  s+=`<circle class="c" cx="200" cy="200" r="${step}"/>`;
+  const n=pick(r,[5,6,8]); for(let i=0;i<n;i++) s+=`<ellipse class="c" cx="200" cy="${200-step/2}" rx="${step/4}" ry="${step/2.3}" transform="rotate(${i*360/n} 200 200)"/>`;
+  s+=`<circle class="c" cx="200" cy="200" r="${step/4}"/>`;
+  return s;
+}
+function oddOneOut(issue){
+  const r=rng(issue.id+':odd'); const all=Object.keys(ICON).filter(k=>k!=='diya'); const rows=[];
+  for(let i=0;i<3;i++){ const a=pick(r,all); let b=pick(r,all); while(b===a) b=pick(r,all); const pos=ri(r,0,3);
+    rows.push(`<div class="odd">${[0,1,2,3].map(j=>icon(j===pos?b:a,null,j===pos?'x':'')).join('')}</div>`); }
+  return rows.join('');
+}
+
+/* =====================================================================
+   5b. BOOKS TO READ — three per age group, per issue
+   [title, author, year, kind, why]
+   ===================================================================== */
+const BOOKS = {
+  '2026-08':{
+    little:[['Rain!','Linda Ashman, illustrated by Christian Robinson',2013,'Picture book','A grumpy man and a cheerful boy see the same rainy day very differently.'],
+            ['Come On, Rain!','Karen Hesse, illustrated by Jon J Muth',1999,'Picture book','A hot city summer, and the joy of the first big rain.'],
+            ['Little Cloud','Eric Carle',1996,'Picture book','A little cloud turns into a sheep, a plane and a shark, then joins the rain.']],
+    mid:[['Water Is Water','Miranda Paul, illustrated by Jason Chin',2015,'Picture book','A rhyming trip around the water cycle, season by season.'],
+         ['The Magic School Bus Wet All Over','Pat Relf',1996,'Early chapter book','Ms. Frizzle’s class shrinks into water drops and rides the water cycle.'],
+         ['Paddle-to-the-Sea','Holling Clancy Holling',1941,'Read-together classic','A carved toy canoe travels from Lake Superior all the way to the ocean.']],
+    big:[['Paddle-to-the-Sea','Holling Clancy Holling',1941,'Classic','A carved canoe’s journey through the Great Lakes to the Atlantic, with maps and diagrams.'],
+         ['A River Ran Wild','Lynne Cherry',1992,'Picture book history','The true story of how a polluted New England river was brought back to life.'],
+         ['The Erie Canal','Peter Spier',1970,'Song picture book','The old song “Low Bridge, Everybody Down,” illustrated in rich detail.']]},
+  '2026-09':{
+    little:[['The Tiny Seed','Eric Carle',1970,'Picture book','One tiny seed travels far and grows into a giant flower.'],
+            ['The Carrot Seed','Ruth Krauss, illustrated by Crockett Johnson',1945,'Picture book','Everyone says it won’t come up. A little boy keeps watering anyway.'],
+            ['Planting a Rainbow','Lois Ehlert',1988,'Picture book','A mother and child plant a garden with flowers of every color.']],
+    mid:[['A Seed Is Sleepy','Dianna Hutts Aston, illustrated by Sylvia Long',2007,'Nonfiction picture book','Paintings of real seeds and how they travel, wait and grow.'],
+         ['Frog and Toad Together','Arnold Lobel',1972,'Early reader','Read “The Garden,” where Toad shouts at his seeds to make them grow faster.'],
+         ['Johnny Appleseed','Steven Kellogg',1988,'Picture book','The life and tall tales of John Chapman, with lively pictures.']],
+    big:[['Miss Rumphius','Barbara Cooney',1982,'Picture book','A woman sets out to make the world more beautiful, one lupine seed at a time.'],
+         ['Seedfolks','Paul Fleischman',1997,'Short novel','Neighbors in Cleveland turn an empty lot into a garden, one voice per chapter.'],
+         ['The Secret Garden','Frances Hodgson Burnett',1911,'Classic novel','Mary finds a locked, forgotten garden and brings it back to life.']]},
+  '2026-10':{
+    little:[['Kitten’s First Full Moon','Kevin Henkes',2004,'Picture book','A kitten thinks the full moon is a bowl of milk. A Caldecott Medal winner.'],
+            ['Papa, Please Get the Moon for Me','Eric Carle',1986,'Picture book','Fold-out pages show the Moon growing and shrinking.'],
+            ['Goodnight Moon','Margaret Wise Brown, illustrated by Clement Hurd',1947,'Picture book','The classic bedtime goodnight to everything in the great green room.']],
+    mid:[['Mae Among the Stars','Roda Ahmed, illustrated by Stasia Burrington',2018,'Picture book biography','Young Mae Jemison dreams of space and grows up to be an astronaut.'],
+         ['Moonshot: The Flight of Apollo 11','Brian Floca',2009,'Picture book','The 1969 trip to the Moon, step by step.'],
+         ['Hidden Figures: The True Story of Four Black Women and the Space Race','Margot Lee Shetterly, illustrated by Laura Freeman',2018,'Picture book biography','Katherine Johnson and three other NASA mathematicians.']],
+    big:[['Counting on Katherine','Helaine Becker, illustrated by Dow Phumiruk',2018,'Picture book biography','How Katherine Johnson’s math helped bring the Apollo 13 astronauts home.'],
+         ['George’s Secret Key to the Universe','Lucy and Stephen Hawking',2007,'Chapter book','George rides a comet through space and learns real astronomy on the way.'],
+         ['Moonshot: The Flight of Apollo 11','Brian Floca',2009,'Picture book','Rich detail on how the rocket and the lunar lander worked.']]},
+  '2026-11':{
+    little:[['Shadow','Suzy Lee',2010,'Wordless picture book','A girl’s shadow play in the attic comes to life.'],
+            ['The Dark','Lemony Snicket, illustrated by Jon Klassen',2013,'Picture book','Laszlo is afraid of the dark, until the dark talks to him.'],
+            ['Moonbear’s Shadow','Frank Asch',1985,'Picture book','Bear tries everything to get away from his own shadow.']],
+    mid:[['Hello Lighthouse','Sophie Blackall',2018,'Picture book','Life inside a lighthouse as its light keeps ships safe. A Caldecott Medal winner.'],
+         ['What Makes a Shadow?','Clyde Robert Bulla',1962,'Let’s-Read-and-Find-Out science','Easy shadow experiments to try at home.'],
+         ['Who Was Thomas Alva Edison?','Margaret Frith',2005,'Chapter book biography','The inventor of the long-lasting light bulb, in short chapters.']],
+    big:[['Who Was Thomas Alva Edison?','Margaret Frith',2005,'Biography','Edison’s life, his lab at Menlo Park and his many inventions.'],
+         ['The Boy Who Harnessed the Wind','William Kamkwamba and Bryan Mealer, illustrated by Elizabeth Zunon',2012,'Picture book','A boy in Malawi builds a windmill from scraps to bring electric light home.'],
+         ['Electric Ben','Robert Byrd',2012,'Illustrated biography','Benjamin Franklin’s experiments with electricity and lightning.']]}
+};
+const BOOK_COLORS=['#E4572E','#1F8A7E','#2F6DB5','#7B5EA7','#D6457A','#3BA776'];
+function bookArt(title,i){ const c=BOOK_COLORS[i%BOOK_COLORS.length]; const words=title.split(' '); const lines=[]; let l='';
+  words.forEach(w=>{ if((l+' '+w).trim().length>11){ if(l) lines.push(l); l=w; } else l=(l+' '+w).trim(); }); if(l) lines.push(l);
+  const L=lines.slice(0,5);
+  return `<svg viewBox="0 0 96 130" aria-hidden="true"><rect x="6" y="4" width="86" height="122" rx="4" fill="#1D2A44"/><rect x="2" y="2" width="86" height="122" rx="4" fill="${c}" stroke="#1D2A44" stroke-width="2"/><rect x="2" y="2" width="9" height="122" fill="rgba(0,0,0,.18)"/>${L.map((t,k)=>`<text x="50" y="${30+k*15}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12.5" fill="#fff">${esc(t)}</text>`).join('')}<g transform="translate(38 96) scale(1)">${ICON.star('#FFE14D')}</g></svg>`; }
+function bookCards(issue, age, withLog){
+  const list=(BOOKS[issue.id]||{})[age]||[];
+  return list.map(([t,a,y,k,w],i)=>`<div class="book">${bookArt(t,i)}<div><span class="tag">${esc(k)}</span><h4 style="margin-top:6px">${esc(t)}</h4><div class="by">${esc(a)} · ${y}</div><p>${esc(w)}</p>${withLog?`<div class="readlog"><span><span class="cb"></span>We read it!</span><span>My rating: <span class="stars">☆☆☆☆☆</span></span></div>`:''}</div></div>`).join('');
+}
+const LIBRARY_TIP = 'Every book here is free to borrow with a public library card. If your branch doesn’t have it, ask a librarian to place a hold or an interlibrary loan. Many libraries also lend e-books and audiobooks through apps like Libby. You can also find these at bookstores and online.';
+function secBooks(issue){
+  const a=state.age;
+  return {title:'Books to read this month', html:`<p style="margin:0;max-width:65ch">Three books that go with <b>${esc(issue.theme)}</b>, picked for ${AGES[a].name.toLowerCase()} (ages ${AGES[a].range}). ${a==='little'?'These are made for reading aloud together.':a==='mid'?'Read them together or take turns reading pages.':'Most kids this age can read these on their own.'}</p>
+    <div class="books">${bookCards(issue,a,true)}</div>
+    <div class="grownup"><b>Library tip:</b> ${esc(LIBRARY_TIP)}</div>`};
+}
+
+function scrambleFor(issue,a){ const r=rng(issue.id+':scr:'+a); const ws2=shuffle(r,issue.words).slice(0,a==='mid'?4:6);
+  return ws2.map(w=>{let s=w; let t=0; while(s===w&&t<20){s=shuffle(r,w.split('')).join('');t++} return [s,w]}); }
+
+/* =====================================================================
+   6. PRINT EDITION — fixed US Letter pages, view at #print-<issue>-<age>
+   ===================================================================== */
+function portrait(w){ const vb={pari:'-46 -150 92 156',bablu:'-46 -150 92 156',gajju:'-55 -112 130 118',ullu:'-40 -86 80 96'}[w];
+  return `<svg viewBox="${vb}" aria-hidden="true"><g>${CH[w]('happy', w==='gajju'?'up':'wave')}</g></svg>`; }
+function printEdition(issue, age){
+  const keepAge=state.age; state.age=age;
+  const A=AGES[age], L=lvl(age), sec=id=>SECTIONS.find(s=>s.id===id)||{sec:'#1D2A44',ink:'#fff',k:''};
+  const pages=[];  // {id,title,k,secId,body,cls,toc}
+  const P=(o)=>pages.push(o);
+  const foot=n=>`<div class="pf"><span>${BRAND.name} · ${issue.month} · ${A.name}, ages ${A.range} (${A.grade})</span><span>${n}</span></div>`;
+
+  // --- page list ---
+  P({kind:'cover'});
+  P({kind:'hello', secId:'hello', k:'Welcome', title:'Hello, readers!'});
+  const cm=issue.comics[L]; P({secId:'comic', title:cm.title, toc:'Comic: '+cm.title, body:()=>`<div class="strip ${cm.panels.length===4?'four':''}">${cm.panels.map(panel).join('')}</div>${cm.panels.length===4?`<div class="draw grow">What happens next? Draw it here!</div>`:`<div class="row" style="grid-template-columns:1fr auto;align-items:center"><p style="margin:0">${age==='big'?'Make your own comic on page {mycomic}.':'Read it aloud together. Do all the voices!'}</p><span class="note">Starring Pia, Ben, Gus &amp; Professor Hoot</span></div>`}`});
+  const st=issue.stories[L];
+  P({secId:'read', title:st.title, toc:'Story: '+st.title, body:()=>`<div class="note">A ${BRAND.title} story · about ${st.text.join(' ').split(/\s+/).length} words · ${age==='little'?'read aloud together':'read on your own or together'}</div><div class="stext ${age==='little'?'lg':''}"><div class="sart">${scene(st.art)}</div>${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="draw grow autofill" style="min-height:0">${age==='little'?'Draw your favorite part of the story':'Draw a picture to go with the story'}</div>`});
+  P({secId:'read', k:'Read', title:'Think about the story', toc:'Think about the story', body:()=>{
+    const qs=[...st.qs]; if(age==='big'&&st.challenge) qs.push(st.challenge);
+    const nl=age==='little'?1:2;
+    return `<div class="row" style="grid-template-columns:1.5fr 1fr"><div class="box"><h3>Think and answer</h3><ol class="qq">${qs.map(([q],i)=>`<li><span>${esc(q)}${age==='big'&&st.challenge&&i===qs.length-1?' <span class="tag">Challenge</span>':''}</span>${'<div class="wl"></div>'.repeat(nl)}</li>`).join('')}</ol></div>
+      <div style="display:grid;gap:14px;align-content:start">${st.vocab?`<div class="box"><h3>Word jar</h3>${st.vocab.map(([w,m])=>`<div style="margin-bottom:6px"><b style="font-family:var(--f-display);font-size:17px">${w}</b><br><span class="note" style="font-size:13px">${m}</span></div>`).join('')}</div>`:''}<div class="box"><h3>Rate the story</h3><span class="stars" style="font-size:30px">☆☆☆☆☆</span><p class="note" style="margin:4px 0 0">Color in the stars.</p></div></div></div>
+      <div class="draw grow">Draw your favorite part of the story</div>`; }});
+  const w=issue.write[age];
+  P({secId:'write', title: age==='little'?'Trace, draw and write':age==='mid'?esc(w.prompt):'Writer’s desk', toc:'Write', body:()=>{
+    if(age==='little') return `<div class="box"><h3>Trace the word</h3>${[0,1].map(()=>`<svg class="trace" viewBox="0 0 400 74"><path d="M0 12H400M0 62H400" stroke="#5C7CB8" stroke-width="2"/><path d="M0 37H400" stroke="#E88E8E" stroke-width="1.5" stroke-dasharray="6 5"/><text x="20" y="61" font-family="Baloo 2, sans-serif" font-weight="700" font-size="66" letter-spacing="14" fill="none" stroke="#9AA6BE" stroke-width="2" stroke-dasharray="4 4">${w.trace}</text></svg>`).join('')}</div>
+      <div><b>${esc(w.word)}</b></div><div class="hwl" style="height:150px"></div><div><b>${esc(w.draw)}</b></div><div class="draw grow">my picture</div>`;
+    if(age==='mid') return `<div class="row"><div class="box"><h3>Help me start</h3><ul>${w.starters.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div><div class="box"><h3>Word bank</h3><div class="wordbank">${w.bank.map(b=>`<span>${b}</span>`).join('')}</div></div></div><div class="hwl grow"></div><div class="draw" style="height:190px">draw a picture to go with your writing</div>`;
+    return `<p style="margin:0;font-size:17px"><b>Your task:</b> ${esc(w.prompt)}</p><div class="row"><div class="box"><h3>Word bank</h3><div class="wordbank">${w.bank.map(b=>`<span>${b}</span>`).join('')}</div></div><div class="box"><h3>Check your work</h3><ul class="check">${w.check.map(c=>`<li>${esc(c)}</li>`).join('')}<li>I used capital letters and periods.</li></ul></div></div><div class="lined grow"></div>`; }});
+  const mq=mathFor(issue,age);
+  P({secId:'math', title:{little:'Count, add and spot patterns', mid:'Add, subtract and solve', big:'Multiply, divide and puzzle it out'}[age], toc:'Math', body:()=>`<div class="mgrid">${mq.map((q,i)=>`<div class="mq"><div class="n">${i+1} · ${q.n}</div>${q.q?`<div>${esc(q.q)}</div>`:''}${q.html}</div>`).join('')}</div><div class="${age==='little'?'draw':'box'} autofill" style="flex:1 1 0;min-height:0;overflow:hidden">${age==='little'?'Draw 5 things you can count at home':'<h3 style="font-size:16px">Work space</h3>'}</div>`});
+  const sc=issue.science;
+  P({secId:'science', title:sc.title, toc:'Science: '+sc.title, body:()=>`<div class="row" style="grid-template-columns:1fr 1.6fr"><div class="box"><h3>You need</h3><ul class="check">${sc.need.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div><div class="box"><h3>What to do</h3><ol>${sc.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>
+    ${age==='little'?`<div class="grownup"><b>Grown-up job:</b> ${esc(sc.little)}</div>`:''}
+    <div class="box"><h3>What’s happening?</h3><p style="margin:0">${esc(sc.why)}</p></div>
+    <div class="row"><div class="box"><h3>My observations</h3><p style="margin:0 0 4px">I think it will…</p><div class="wl"></div><p style="margin:8px 0 4px">What I saw…</p><div class="wl"></div>${age!=='little'?`<p style="margin:8px 0 4px"><b>Think deeper:</b> ${esc(sc.deeper)}</p><div class="wl"></div><div class="wl"></div>`:''}</div><div class="box"><h3>Wow facts</h3><ul>${sc.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></div>
+    <div class="draw grow">Draw what happened</div>`});
+  const mk=MAKE[issue.id];
+  if(mk){ const c=CRAFTS[mk.craft], pj=mk.project;
+    P({secId:'make', k:c.kind, title:c.title, toc:'Make: '+c.title, body:()=>`<div class="note" style="font-size:14px">${c.time} · ${esc(c.paper)}</div><ol class="steps" style="--cols:${c.steps.length>6?4:3}">${c.steps.map(([t,svg])=>`<li><div class="dgbox">${svg}</div><p>${esc(t)}</p></li>`).join('')}</ol><div class="grownup"><b>${age==='little'?'Grown-up help:':age==='big'?'Level up:':'Try this:'}</b> ${esc(age==='little'?c.little:age==='big'?c.levelup:'Make two and decorate each one differently. Give them names!')}</div>`});
+    P({secId:'make', k:'Project', title:pj.title, toc:'Project: '+pj.title, body:()=>`<div class="row" style="grid-template-columns:1fr 1.3fr"><div style="display:grid;gap:12px;align-content:start"><div style="border:3px solid #1D2A44;border-radius:12px;overflow:hidden">${PROJ_ART[pj.art].replace('<svg ','<svg style="max-height:220px;width:100%" preserveAspectRatio="xMidYMid slice" ')}</div><div class="box"><h3>You need</h3><ul class="check">${pj.need.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="note">${esc(pj.time)}</div><div class="box"><h3>How to make it</h3><ol class="proj-li">${pj.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>${age==='little'?`<div class="grownup"><b>Your job:</b> ${esc(pj.little)}</div>`:age==='big'?`<div class="grownup"><b>Level up:</b> ${esc(pj.levelup)}</div>`:''}</div></div>
+      ${pj.maps?`<div class="box"><h3>Star maps</h3><div class="smaps" style="grid-template-columns:repeat(3,1fr)">${pj.maps.map(starMap).join('')}</div></div>`:''}
+      ${pj.chart?`<div class="box"><h3>${esc(pj.chart.label)}</h3><table class="chart"><thead><tr>${pj.chart.cols.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${Array.from({length:pj.chart.rows},(_,i)=>`<tr><td>${i+1}</td>${pj.chart.cols.slice(1).map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table></div>`:''}
+      <p class="note" style="margin:0">Safety: a grown-up should handle scissors, pins and anything sharp.</p>`}); }
+  const h=issue.history;
+  P({secId:'history', title:h.title, toc:'Long ago: '+h.title, body:()=>{ const paras= age==='little'?h.text.slice(0,2): age==='big'?[...h.text,h.more]:h.text;
+    return `<div class="eyebrow">${esc(h.place)}</div><svg viewBox="0 0 640 86" style="width:100%;height:auto;display:block;color:#1D2A44" aria-hidden="true"><path d="M20 30H620" stroke="currentColor" stroke-width="3"/><path d="M612 22l12 8-12 8" fill="none" stroke="currentColor" stroke-width="3"/>${h.timeline.map(([y,t],i)=>{const x=60+i*170;return `<circle cx="${x}" cy="30" r="9" fill="#B5651D" stroke="currentColor" stroke-width="2"/><text x="${x}" y="15" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" fill="currentColor">${y}</text><text x="${x}" y="56" text-anchor="middle" font-family="Lexend,sans-serif" font-size="13" fill="currentColor">${wrap2(t).map((ln,k)=>`<tspan x="${x}" dy="${k?16:0}">${esc(ln)}</tspan>`).join('')}</text>`}).join('')}</svg>
+      <div class="row" style="grid-template-columns:1.55fr 1fr"><div class="stext ${age==='little'?'lg':''}" style="font-size:${age==='little'?20:15.5}px">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="box"><h3>Did you know?</h3><p style="margin:0">${esc(h.know)}</p></div><div class="box"><h3>${age==='little'?'Talk about it':'Your turn'}</h3><p style="margin:0">${esc(h.q[0])}</p>${age!=='little'?'<div class="wl"></div><div class="wl"></div><div class="wl"></div>':''}</div></div></div>
+      <div class="draw grow">${age==='little'?'Draw what it looked like long ago':'Draw or write something you learned'}</div>`; }});
+  const wsHTML=wordSearch(issue,age), mzHTML=maze(issue,age);
+  P({secId:'puzzles', title:'Word search', toc:'Puzzles', body:()=>`<p style="margin:0">${age==='little'?'Find the words. They all go across.':age==='mid'?'Words go across and down.':'Words go across, down, diagonally and even backwards.'}</p>${wsHTML}
+    ${age==='little'?`<div class="box"><h3>Odd one out</h3><p class="note" style="margin:0 0 6px">Circle the picture that is different in each row.</p>${oddOneOut(issue)}</div>`:`<div class="box"><h3>Riddles</h3>${issue.riddles.map(([q])=>`<div class="riddle">${esc(q)}<div class="wl" style="height:24px"></div></div>`).join('')}</div>`}`});
+  P({secId:'puzzles', title:'Maze', body:()=>`<p style="margin:0">Help Professor Hoot find the way from the top to the bottom.</p>${mzHTML}
+    ${age!=='little'?`<div class="box"><h3>Unscramble</h3><p class="note" style="margin:0 0 6px">All these words are in this issue.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px">${scrambleFor(issue,age).map(([s])=>`<div style="display:flex;gap:10px;align-items:baseline"><b style="font:800 20px var(--f-display);letter-spacing:.2em">${s}</b><span class="blank" style="flex:1"></span></div>`).join('')}</div></div>`:`<div class="draw grow">Draw Professor Hoot’s new friend</div>`}`});
+  P({secId:'color', title:'Color me in', toc:'Coloring pages', body:()=>`<div class="cbig"><svg viewBox="0 0 400 400" aria-hidden="true">${COLOR[issue.art]()}</svg></div>`});
+  P({secId:'color', title:'Mandala', body:()=>`<div class="cbig"><svg viewBox="0 0 400 400" aria-hidden="true">${mandala(issue,age)}</svg></div>`});
+  P({secId:'books', title:'Books to read', toc:'Books to read', body:()=>`<p style="margin:0;font-size:16px">Three books that go with <b>${esc(issue.theme)}</b>. ${age==='little'?'They are made for reading aloud together.':age==='mid'?'Read them together, or take turns reading pages.':'Most kids your age can read these on their own.'}</p><div style="display:grid;gap:12px">${bookCards(issue,age,true)}</div><div class="grownup"><b>Library tip:</b> ${esc(LIBRARY_TIP)}</div><div class="box" style="flex:1 1 0;min-height:0;overflow:hidden"><h3>Other books I read this month</h3><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>`});
+  P({id:'mycomic', secId:'comic', k:'Your turn', title:'Make your own comic', toc:'Make your own comic', body:()=>`<div style="display:flex;gap:10px;align-items:baseline"><b>Title:</b><div class="wl" style="flex:1"></div></div><div class="mycomic">${'<div></div>'.repeat(6)}</div>`});
+  P({secId:'hello', k:'Sketch', title:'My sketch page', toc:'Sketch page', body:()=>`<p style="margin:0;font-size:16px">Draw anything you like. Need an idea? Draw ${esc({little:'Gus on a rainy day',mid:'what Pia and Ben might do next month',big:'a machine that would help Professor Hoot'}[age])}.</p><div class="draw grow"></div>`});
+  P({kind:'key', secId:'hello', k:'Grown-ups', title:'Answer key', toc:'Answers'});
+  P({kind:'back'});
+
+  // page numbers & contents
+  pages.forEach((p,i)=>p.n=i+1);
+  const num=id=>{const p=pages.find(q=>q.id===id); return p?p.n:'';};
+  const html = pages.map(p=>{
+    if(p.kind==='cover'){
+      const ins=[cm.title, mk?CRAFTS[mk.craft].title:'', h.title].filter(Boolean);
+      return `<section class="pg cv" style="--c:${issue.color}"><div class="cv-top"><div class="cv-name">${BRAND.name}</div><div class="cv-meta">Issue ${issue.no}<br>${issue.month}</div></div><div class="cv-art">${scene(issue.cover)}</div>
+        <div class="cv-bot"><div><div class="eyb">This month</div><div class="th">${esc(issue.theme)}</div><div class="cv-in">${ins.map(t=>`<span>${esc(t)}</span>`).join('')}<span>Puzzles &amp; coloring</span><span>3 books to read</span></div></div><div class="cv-age">Ages ${A.range}<small>${A.grade}</small></div></div></section>`;
+    }
+    if(p.kind==='back'){
+      return `<section class="pg bk"><div class="bk-art">${scene({bg:'night',moon:'crescent',ch:[{w:'pari',x:90,m:'laugh',a:'wave'},{w:'bablu',x:200,m:'happy',a:'wave'},{w:'gajju',x:300,m:'laugh',a:'up'}],props:[['branch',330,90]],top:[]}).replace('<svg ','<svg preserveAspectRatio="xMidYMax slice" ')}</div>
+        <div class="bk-in"><div class="eyebrow" style="color:#FFE14D">Coming next month</div><h2>${esc(NEXT.theme)}</h2><p style="margin:0;font-size:17px;max-width:52ch">A new ${BRAND.title} arrives on the first of every month, with a new comic, story, experiment, craft, puzzles and books to read.</p>
+        <div class="own"><div>This magazine belongs to:</div><div>My favorite page was:</div><div>Pages I finished:</div></div>
+        <div style="font:800 48px var(--f-display);color:#FFE14D;letter-spacing:-1px">${BRAND.name}</div></div></section>`;
+    }
+    const s=sec(p.secId==='hello'?'':p.secId);
+    const head=`<div class="ph"><span class="k">${esc(p.k||s.k||'')}</span><h2>${p.title}</h2><span class="pn">${p.n}</span></div>`;
+    let body='';
+    if(p.kind==='hello'){
+      const toc=pages.filter(q=>q.toc);
+      body=`<div class="row" style="grid-template-columns:1.05fr 1fr"><div style="display:grid;gap:14px;align-content:start">
+          <p style="margin:0;font-size:17px">This month’s theme is <b>${esc(issue.theme)}</b>. Grab a pencil, some crayons and a grown-up. Every page has something to read, solve, make or color.</p>
+          <div class="box"><h3>Inside this issue</h3><ul class="toc2">${toc.map(q=>{const qs=sec(q.secId);return `<li style="--sec:${qs.sec}"><span class="sw"></span><span>${esc(q.toc)}</span><i></i><b>${q.n}</b></li>`}).join('')}</ul></div></div>
+        <div style="display:grid;gap:14px;align-content:start"><div class="box" style="border-style:dashed;border-color:#1D2A44"><h3>For grown-ups</h3><p style="margin:0 0 8px;font-size:14px">${esc(issue.parents.note)}</p><p style="margin:0 0 6px;font-size:14px"><b>Talk about it at dinner</b></p><ul style="font-size:14px">${issue.parents.talk.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="note" style="margin:8px 0 0">Try one or two pages a day. Answers are on page ${pages.find(q=>q.kind==='key').n}.</p></div></div></div>
+        <div class="box"><h3>Meet the gang</h3><div class="gang">${[['pari','Pia','Curious and brave. Always asking why.'],['bablu','Ben','Loves building things, even when they go wrong.'],['gajju','Gus','A little elephant with a big sneeze.'],['ullu','Professor Hoot','A wise owl who explains how things work.']].map(([k,n,d])=>`<div>${portrait(k)}<b>${n}</b><span>${d}</span></div>`).join('')}</div></div>`;
+    } else if(p.kind==='key'){
+      const kq=st.qs.concat(age==='big'&&st.challenge?[st.challenge]:[]);
+      body=`<div class="box"><h3>Story: ${esc(st.title)}</h3><ol>${kq.map(([q,a])=>`<li>${esc(a)}</li>`).join('')}</ol></div>
+        <div class="box"><h3>Math</h3><ol>${mq.map(q=>`<li>${q.n==='Magic square'?`<div class="mini key" style="margin-top:4px">${q.html}</div>`:esc(q.a)}</li>`).join('')}</ol></div>
+        ${age!=='little'?`<div class="box"><h3>Science: think deeper</h3><p style="margin:0">${esc(sc.deeperA)}</p></div><div class="box"><h3>Long ago: your turn</h3><p style="margin:0">${esc(h.q[1])}</p></div>`:''}
+        ${age!=='little'?`<div class="box"><h3>Riddles</h3><ol>${issue.riddles.map(([q,a])=>`<li>${esc(a)}</li>`).join('')}</ol></div><div class="box"><h3>Unscramble</h3><p style="margin:0">${scrambleFor(issue,age).map(([s,w])=>`${s} = <b>${w}</b>`).join('<br>')}</p></div>`:`<div class="box"><h3>Odd one out</h3><div class="key">${oddOneOut(issue)}</div></div>`}
+        <div class="box mini"><h3>Word search</h3>${wsHTML}</div><div class="box mini"><h3>Maze</h3>${mzHTML}</div>`;
+    } else body=p.body().replace('{mycomic}', num('mycomic'));
+    const s2=p.secId==='hello'?{sec:'#1D2A44',ink:'#FFF6D8'}:s;
+    return `<section class="pg ${p.kind==='key'?'key':''}" style="--sec:${s2.sec};--sec-ink:${s2.ink}">${head}<div class="pb">${body}</div>${foot(p.n)}</section>`;
+  }).join('');
+  state.age=keepAge;
+  return {html, count:pages.length};
+}
+
+/* =====================================================================
+   5. render
+   ===================================================================== */
+const state = { age: store.get('firefly:age','mid'), ans:false, color:'#E4572E' };
+function published(){ const today=new Date(); return ISSUES.filter(i=>new Date(i.date+'T00:00:00')<=today); }
+function current(){ const p=published(); return p[p.length-1] || ISSUES[ISSUES.length-1]; }
+function doneKey(issue){ return `firefly:done:${issue.id}:${state.age}`; }
+
+function coverHTML(issue){
+  return `<div class="cover" style="--c:${issue.color}">
+    <div class="mast"><b>${BRAND.name}</b><span>Issue ${issue.no}<br>${issue.month}</span></div>
+    ${scene({...issue.cover, alt:issue.theme+' cover'})}
+    <div class="foot"><div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:600">This month</div><strong>${esc(issue.theme)}</strong></div><div class="price">COMICS<br>PUZZLES<br>+ MORE</div></div>
+  </div>`;
+}
+function sheet(issue, s, page, body){
+  const done = store.get(doneKey(issue),[]).includes(s.id);
+  return `<section class="sheet" id="${s.id}" style="--sec:${s.sec};--sec-ink:${s.ink}">
+    <div class="sh-head"><span class="k">${s.k}</span><h2>${body.title}</h2><button class="done-btn" data-done="${s.id}" aria-pressed="${done}" aria-label="${done?'Finished':'Mark as finished'}"><span class="dn-i">${done?'★':'☆'}</span><span class="dn-t">${done?' Finished!':' Mark as finished'}</span></button></div>
+    <div class="sh-body">${body.html}</div>
+    <div class="sh-foot"><span>${BRAND.name} · ${issue.month} · ${AGES[state.age].name}, ages ${AGES[state.age].range} (${AGES[state.age].grade})</span><span>Page ${page}</span></div>
+  </section>`;
+}
+const lvl = a => a==='little' ? 'little' : 'big';
+
+function secComic(issue){
+  const c=issue.comics[lvl(state.age)];
+  const three = c.panels.length===6;
+  return {title:esc(c.title), html:`<div class="comic-title"><span class="tag">Starring Pia, Ben, Gus &amp; Professor Hoot</span></div><div class="strip ${three?'three':''}">${c.panels.map(panel).join('')}</div>
+   ${state.age==='little'?`<div class="grownup"><b>Read it together.</b> Point at each speech bubble as you read. Ask: “What do you think happens next?” before you turn to the last picture.</div>`:''}`};
+}
+function secRead(issue){
+  const st=issue.stories[lvl(state.age)];
+  const qs=[...st.qs]; if(state.age==='big'&&st.challenge) qs.push(st.challenge);
+  return {title:esc(st.title), html:`<div class="story"><div><div class="byline">A ${BRAND.title} story · about ${st.text.join(' ').split(/\s+/).length} words · ${state.age==='little'?'read aloud together':'read on your own'}</div>
+    <div class="text ${state.age==='little'?'big':''}">${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>
+    <div style="display:grid;gap:14px;align-content:start;min-width:0">
+      <div class="panel" style="border-radius:12px">${scene(st.art)}</div>
+      <div class="box"><h3>Think and answer</h3><ol class="q">${qs.map(([q,a],i)=>`<li>${esc(q)}${state.age==='big'&&i===qs.length-1&&st.challenge?' <span class="tag">Challenge</span>':''}<span class="wline"></span>${state.age!=='little'?'<span class="wline"></span>':''}<span class="ans blk">${esc(a)}</span></li>`).join('')}</ol></div>
+      ${st.vocab?`<div class="box"><h3>Word jar</h3><dl class="vocab">${st.vocab.map(([w,m])=>`<dt>${w}</dt><dd>${m}</dd>`).join('')}</dl></div>`:''}
+    </div></div>`};
+}
+function secWrite(issue){
+  const w=issue.write[state.age];
+  if(state.age==='little'){
+    const L=w.trace;
+    return {title:'Trace, draw and write', html:`<div class="cols"><div class="lines"><div style="font-weight:600;margin-bottom:4px">Trace the word three times.</div>
+      ${[0,1,2].map(()=>`<svg class="trace" viewBox="0 0 400 74"><path d="M0 12H400M0 62H400" stroke="#5C7CB8" stroke-width="2"/><path d="M0 37H400" stroke="#E88E8E" stroke-width="1.5" stroke-dasharray="6 5"/><text x="20" y="61" font-family="Baloo 2, sans-serif" font-weight="700" font-size="66" letter-spacing="14" fill="none" stroke="#9AA6BE" stroke-width="2" stroke-dasharray="4 4">${L}</text></svg>`).join('')}
+      <div style="font-weight:600;margin:10px 0 0">${esc(w.word)}</div><div class="hw"></div><div class="hw"></div></div>
+      <div style="display:grid;gap:8px;align-content:start"><div style="font-weight:600">${esc(w.draw)}</div><div class="drawbox">my picture</div></div></div>`};
+  }
+  if(state.age==='mid'){
+    return {title:esc(w.prompt), html:`<div class="cols"><div style="display:grid;gap:12px;align-content:start"><div class="box"><h3>Help me start</h3><ul style="margin:0;padding-left:1.1em">${w.starters.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+      <div class="box"><h3>Word bank</h3><div class="wordbank">${w.bank.map(b=>`<span>${b}</span>`).join('')}</div></div>
+      <div class="drawbox" style="min-height:150px">draw a picture to go with it</div></div>
+      <div class="lines">${Array(8).fill('<div class="hw"></div>').join('')}</div></div>`};
+  }
+  return {title:'Writer’s desk', html:`<p style="font-size:18px;margin:0;max-width:62ch"><b>Your task:</b> ${esc(w.prompt)}</p><div class="cols"><div class="lines" style="grid-column:span 2;min-width:0">${Array(14).fill('<div class="rl"></div>').join('')}</div>
+    <div style="display:grid;gap:12px;align-content:start"><div class="box"><h3>Word bank</h3><div class="wordbank">${w.bank.map(b=>`<span>${b}</span>`).join('')}</div></div>
+    <div class="box"><h3>Check your work</h3><ul class="check">${w.check.map(c=>`<li>${esc(c)}</li>`).join('')}<li>I used capital letters and periods.</li></ul></div></div></div>`};
+}
+function secMath(issue){
+  const qs=mathFor(issue,state.age);
+  const t={little:'Count, add and spot patterns', mid:'Add, subtract, skip-count and word problems', big:'Multiply, divide, fractions and a magic square'}[state.age];
+  return {title:t, html:`<div class="mgrid">${qs.map((q,i)=>`<div class="mq"><div class="n">${i+1} · ${q.n}</div>${q.q?`<div>${esc(q.q)}</div>`:''}${q.html}<span class="ans">Answer: ${esc(q.a)}</span></div>`).join('')}</div>
+    <p class="note" style="margin:0">These problems are made fresh for every issue and age group. Switch ages at the top to get a different set.</p>`};
+}
+function secScience(issue){
+  const s=issue.science;
+  return {title:esc(s.title), html:`<div class="cols"><div class="box"><h3>You need</h3><ul class="check">${s.need.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>
+    <div class="box" style="grid-column:span 2;min-width:0"><h3>What to do</h3><ol style="margin:0;padding-left:1.3em">${s.steps.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol></div></div>
+    ${state.age==='little'?`<div class="grownup"><b>Grown-up job:</b> ${esc(s.little)}</div>`:''}
+    <div class="cols"><div class="box" style="grid-column:span 2;min-width:0"><h3>What’s happening?</h3><p style="margin:0;max-width:65ch">${esc(s.why)}</p>
+      ${state.age!=='little'?`<p style="margin:.8em 0 0"><span class="tag">Think deeper</span> ${esc(s.deeper)}</p><span class="wline"></span><span class="ans blk">${esc(s.deeperA)}</span>`:''}</div>
+    <div class="box"><h3>Wow facts</h3><ul style="margin:0;padding-left:1.1em">${s.facts.map(f=>`<li style="margin-bottom:6px">${esc(f)}</li>`).join('')}</ul></div></div>`};
+}
+/* =====================================================================
+   4b. MAKE IT — paper crafts (step diagrams) and monthly projects
+   ===================================================================== */
+const PAPER='#FFF1B8', FOLD='#F7CF5E';
+function dg(inner){ return `<svg viewBox="0 0 120 120" class="dg" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E4572E"/></marker></defs>${inner}</svg>`; }
+const P=(pts,f=PAPER)=>`<polygon points="${pts}" fill="${f}" stroke="#1D2A44" stroke-width="1.6" stroke-linejoin="round"/>`;
+const D=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#2F6DB5" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+const AR=d=>`<path d="${d}" fill="none" stroke="#E4572E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>`;
+const LN=(x1,y1,x2,y2,c='#1D2A44',w=1.4)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}"/>`;
+const TX=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#1D2A44">${t}</text>`;
+const CUT=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#E4572E" stroke-width="2" stroke-dasharray="3 2"/>`;
+
+const CRAFTS = {
+  boat:{title:'Origami Paper Boat', kind:'Origami', time:'10 min', paper:'1 sheet of letter paper, 8½ × 11 in (a notebook page works)', steps:[
+    ['Fold the paper in half, top edge down to the bottom edge.', dg(P('10,30 110,30 110,90 10,90')+D(10,60,110,60)+AR('M100 34Q122 60 100 84'))],
+    ['Fold it in half side to side, then open it again. Now there is a crease down the middle.', dg(P('10,45 110,45 110,95 10,95')+D(60,45,60,95)+AR('M28 36Q60 14 92 36')+TX(60,110,'fold at top'))],
+    ['Fold the two top corners down so they meet on the middle crease.', dg(P('10,95 10,80 60,30 110,80 110,95')+P('60,30 10,80 60,80',FOLD)+P('60,30 110,80 60,80',FOLD)+LN(10,80,110,80))],
+    ['Fold the bottom strip up on the front. Turn it over and fold the back strip up too.', dg(P('6,84 60,26 114,84')+P('6,84 114,84 104,70 16,70',FOLD)+TX(60,104,'a paper hat!'))],
+    ['Put your thumbs inside the hat. Pull the two sides apart and press it flat into a diamond.', dg(P('60,8 108,60 60,112 12,60')+LN(12,60,108,60)+AR('M6 40Q2 60 6 80')+AR('M114 40Q118 60 114 80'))],
+    ['Fold the bottom corner of the front up to the top. Turn over and do the same on the back.', dg(P('12,76 60,18 108,76')+P('12,76 108,76 60,40',FOLD)+AR('M60 104Q76 84 64 60'))],
+    ['Open it out into a diamond again, just like step 5.', dg(P('60,18 100,60 60,102 20,60')+LN(20,60,100,60))],
+    ['Hold the two top points and gently pull them apart. Your boat pops open!', dg(P('6,62 114,62 94,96 26,96')+P('38,62 60,16 82,62',FOLD)+AR('M30 30Q14 40 12 56')+AR('M90 30Q106 40 108 56'))]
+  ], little:'A grown-up makes the first sharp folds. You run your fingernail along each crease to make it crisp, then do the pulling in step 8.',
+     levelup:'Make three boats from different paper: newspaper, a notebook page and wax paper. Float them together and time which one stays up longest.'},
+  plane:{title:'The Dart Paper Plane', kind:'Paper plane', time:'5 min', paper:'1 sheet of letter paper, 8½ × 11 in', steps:[
+    ['Fold the paper in half the long way, then open it out flat.', dg(P('35,5 85,5 85,115 35,115')+D(60,5,60,115)+AR('M30 50Q14 60 30 70'))],
+    ['Fold both top corners in to the middle crease.', dg(P('35,115 35,30 60,5 85,30 85,115')+P('60,5 35,30 60,30',FOLD)+P('60,5 85,30 60,30',FOLD)+LN(60,30,60,115,'#2F6DB5',1))],
+    ['Fold the new slanted edges in to the middle again. It gets pointy!', dg(P('35,115 35,62 60,5 85,62 85,115')+P('60,5 35,62 60,56',FOLD)+P('60,5 85,62 60,56',FOLD))],
+    ['Fold the whole plane in half along the middle crease, with the folds on the outside.', dg(P('10,46 112,62 10,78')+D(10,62,112,62)+AR('M30 100Q10 90 14 82'))],
+    ['Fold one wing down so its top edge lines up with the bottom. Turn over and fold the other wing to match.', dg(P('10,46 112,62 10,78')+P('10,46 112,62 10,62',FOLD)+AR('M44 34Q56 46 46 58'))],
+    ['Open the wings so they are flat. Hold underneath and throw it gently, a little upwards.', dg(P('60,8 108,104 60,90 12,104',FOLD)+LN(60,8,60,90)+TX(60,116,'top view'))]
+  ], little:'Plane folds need straight lines. A grown-up can fold steps 2 and 3 while you hold the paper still. Then you get the first throw!',
+     levelup:'Throw your plane five times and measure each flight in footsteps. Then bend the back edges of the wings up a little and test again. What changed?'},
+  cup:{title:'Origami Seed Cup', kind:'Origami', time:'10 min', paper:'1 square of paper, 8½ × 8½ in (trim a strip off letter paper)', steps:[
+    ['Start with a square. Fold it corner to corner into a triangle.', dg(P('15,15 105,15 105,105 15,105')+D(15,105,105,15)+AR('M100 108Q112 70 104 30'))],
+    ['Turn the triangle so the long folded edge is at the bottom.', dg(P('8,92 112,92 60,40')+TX(60,110,'fold at bottom'))],
+    ['Fold the right corner across so its tip touches the left edge.', dg(P('8,92 112,92 60,40')+P('112,92 64,58 24,76',FOLD)+AR('M108 82Q76 46 30 68'))],
+    ['Fold the left corner across to touch the right edge. The two flaps cross over.', dg(P('24,98 96,98 104,64 60,30 16,64')+P('16,64 104,64 90,98',FOLD)+P('104,64 16,64 30,98',FOLD))],
+    ['Fold the top front flap down into the pocket. Turn over and fold the back flap down too.', dg(P('24,100 96,100 104,62 16,62')+P('16,62 104,62 60,26',FOLD)+AR('M60 32Q82 34 74 70'))],
+    ['Squeeze the sides gently to open your cup. Fill it with soil and a few seeds!', dg(P('24,30 96,30 84,104 36,104',FOLD)+`<ellipse cx="60" cy="30" rx="36" ry="7" fill="#8B5A3C" stroke="#1D2A44" stroke-width="1.6"/>`+`<path d="M60 28q-2-10 4-16M60 22q-10-6-14 0q6 6 14 0z" stroke="#2E8B47" stroke-width="2" fill="#3BA776"/>`)]
+  ], little:'Use a big square so little fingers can manage it. A grown-up can do step 5 while you choose and plant the seeds.',
+     levelup:'Paper cups go soggy. Line yours with a small piece of plastic from an old bag and see if it lasts longer. Make a table: day, does it leak?'},
+  lantern:{title:'Paper Lantern', kind:'Paper craft', time:'15 min', paper:'1 sheet of colored letter paper, a paper strip, tape or glue stick, scissors', steps:[
+    ['Fold the paper in half the long way.', dg(P('10,28 110,28 110,92 10,92')+D(10,60,110,60)+AR('M100 32Q122 60 100 86'))],
+    ['Cut slits from the folded edge. Stop about 1 inch before the open edges.', dg(P('10,40 110,40 110,82 10,82')+[22,34,46,58,70,82,94].map(x=>CUT(x,82,x,52)).join('')+TX(60,100,'fold at bottom'))],
+    ['Open the paper out again.', dg(P('10,24 110,24 110,96 10,96')+[22,34,46,58,70,82,94].map(x=>CUT(x,36,x,84)).join(''))],
+    ['Roll it into a tube and tape or glue the short edges together.', dg(`<path d="M38 18Q20 60 38 102M50 18Q40 60 50 102M60 18V102M70 18Q80 60 70 102M82 18Q100 60 82 102" fill="none" stroke="#1D2A44" stroke-width="1.6"/>`+P('36,12 84,12 84,20 36,20',FOLD)+P('36,100 84,100 84,108 36,108',FOLD))],
+    ['Tape a paper strip across the top as a handle. Press down gently so the strips bulge out.', dg(`<path d="M38 26Q14 66 38 104M50 26Q38 66 50 104M60 26V104M70 26Q82 66 70 104M82 26Q106 66 82 104" fill="none" stroke="#E4572E" stroke-width="2.2"/>`+P('36,20 84,20 84,28 36,28',FOLD)+P('36,102 84,102 84,110 36,110',FOLD)+`<path d="M40 22Q60 -6 80 22" fill="none" stroke="#1D2A44" stroke-width="4"/>`)]
+  ], little:'A grown-up does the cutting in step 2. You decorate the paper with stickers or patterns before it gets rolled.',
+     levelup:'Make two lanterns: one with slits ½ inch apart and one with slits 1 inch apart. Which bulges more? Hang them by a window and compare.'}
+};
+
+const PROJ_ART = {
+  gauge:`<svg viewBox="0 0 200 170" class="proj-art" aria-hidden="true"><rect width="200" height="170" fill="#BDE4FF"/><rect y="138" width="200" height="32" fill="#8CCB6A"/>${Array.from({length:14},(_,i)=>`<path d="M${10+i*14} ${10+(i%3)*12}l-4 12" stroke="#2F6DB5" stroke-width="2" stroke-linecap="round"/>`).join('')}<path d="M70 44H130L120 66H80Z" fill="rgba(255,255,255,.6)" stroke="#1D2A44" stroke-width="2"/><rect x="74" y="56" width="52" height="88" rx="8" fill="rgba(255,255,255,.55)" stroke="#1D2A44" stroke-width="2"/><rect x="77" y="112" width="46" height="29" rx="5" fill="#5DA9E9" opacity=".8"/><rect x="128" y="58" width="14" height="86" fill="#F4D77A" stroke="#1D2A44" stroke-width="1.5"/>${Array.from({length:8},(_,i)=>`<path d="M128 ${136-i*10}h${i%2?5:9}" stroke="#1D2A44" stroke-width="1.3"/>`).join('')}</svg>`,
+  cress:`<svg viewBox="0 0 200 170" class="proj-art" aria-hidden="true"><rect width="200" height="170" fill="#F6DFC0"/><rect y="132" width="200" height="38" fill="#D49A5F"/><path d="M58 60H142L132 140H68Z" fill="#fff" stroke="#1D2A44" stroke-width="2"/><circle cx="84" cy="96" r="5" fill="#1D2A44"/><circle cx="116" cy="96" r="5" fill="#1D2A44"/><path d="M86 114q14 12 28 0" stroke="#1D2A44" stroke-width="3" fill="none" stroke-linecap="round"/>${Array.from({length:16},(_,i)=>{const x=62+i*5.2;return `<path d="M${x} 60q${(i%2?3:-3)} -18 ${(i%3)-1} -${26+(i*7)%14}" stroke="#2E8B47" stroke-width="2" fill="none"/><ellipse cx="${x+(i%3)-1}" cy="${60-26-(i*7)%14}" rx="4" ry="2.4" fill="#3BA776"/>`}).join('')}</svg>`,
+  stars:`<svg viewBox="0 0 200 170" class="proj-art" aria-hidden="true"><rect width="200" height="170" fill="#1B2550"/><path d="M14 94L58 72L58 116Z" fill="rgba(255,236,140,.25)"/><rect x="0" y="86" width="22" height="16" rx="3" fill="#777" stroke="#111"/><path d="M40 70H76L70 118H46Z" fill="#E4572E" stroke="#111" stroke-width="2"/>${[[110,40],[128,46],[146,44],[160,54],[166,74],[188,72],[184,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#FFE98A"/>`).join('')}<path d="M110 40L128 46L146 44L160 54L166 74L188 72L184 52L160 54" stroke="#FFE98A" stroke-width="1" opacity=".5" fill="none"/><text x="150" y="104" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="13" fill="#FFE98A">Big Dipper</text></svg>`,
+  theatre:`<svg viewBox="0 0 200 170" class="proj-art" aria-hidden="true"><rect width="200" height="170" fill="#2E2459"/><rect x="30" y="30" width="140" height="100" fill="#8B5A3C" stroke="#111" stroke-width="2"/><rect x="44" y="42" width="112" height="72" fill="#FFF1B8"/><path d="M70 104q8-30 22-30q10 0 12 12q14-2 14 18z" fill="#1D2A44"/><circle cx="84" cy="80" r="2" fill="#FFF1B8"/><path d="M118 70l18-16l6 10l-10 6l10 10z" fill="#1D2A44"/><path d="M92 104v40M136 74v70" stroke="#C8643B" stroke-width="3"/><path d="M30 30q20 30 0 100M170 30q-20 30 0 100" fill="#E4572E" stroke="#111" stroke-width="2"/></svg>`
+};
+
+const MAKE = {
+  '2026-08':{craft:'boat', project:{title:'Build a Rain Gauge', time:'20 min, then 1 minute a day for a week', art:'gauge',
+    need:['An empty 2-liter soda bottle','Scissors (grown-up job)','A ruler and a marker, or a paper strip marked in inches','A few small stones','Tape'],
+    steps:['A grown-up cuts the top third off the bottle.','Put the stones in the bottom so the wind can’t knock it over.','Pour in water just to cover the stones. Draw a line here and call it 0.','Tape the ruler to the side, lining up 0 with your line. Or draw inch and half-inch marks yourself.','Turn the cut-off top upside down and push it in as a funnel.','Stand it outside in an open spot, away from roofs and trees.','At the same time each day, read the water level, write it down, then tip the water back to the 0 line.'],
+    chart:{label:'My rain record', cols:['Day','Rain (inches)','What the sky looked like'], rows:7},
+    little:'You are the weather reporter. Each day, tell your grown-up: “Lots of rain, a little, or none?” and color a box for each.',
+    levelup:'Work out the total rain for your week and the average per day. Which day was wettest? Compare it with the weather report on the news.'}},
+  '2026-09':{craft:'cup', project:{title:'Grow a Cress-Hair Buddy', time:'15 min, then watch for 7 days', art:'cress',
+    need:['Your origami seed cup, an eggshell, or a paper cup','Cotton balls or tissue','Cress seeds (or grass seed, but don’t eat grass!)','A felt pen for the face','Water'],
+    steps:['Draw a funny face on the side of your cup.','Stuff the cup with damp cotton, almost to the top.','Sprinkle seeds thickly over the cotton and press them down gently.','Put the cup on a sunny windowsill.','Keep the cotton damp: a few drops of water every morning.','Measure the tallest shoot each day and write it in the chart.','After about a week, give your buddy a haircut. Cress is safe to eat in a sandwich!'],
+    chart:{label:'Hair growth chart', cols:['Day','Height (inches)','Drawing'], rows:7},
+    little:'Make the face as silly as you like. Each morning, give your cress head its drink of water.',
+    levelup:'Grow two cress buddies, one in the sun and one in a dark closet. After five days, compare their color and height. Write down why you think they’re different.'}},
+  '2026-10':{craft:'plane', project:{title:'Constellation Flashlight', time:'20 min', art:'stars',
+    need:['3 paper cups','A drawing pin or toothpick (grown-up help)','A small flashlight','A pencil','The star maps below'],
+    steps:['Choose a constellation from the maps below.','Copy its dots onto the bottom of a paper cup with a pencil. Draw it back to front, because you are looking from the outside.','A grown-up pokes a small hole through each dot with a pin.','Make one cup for each constellation.','In a dark room, hold the flashlight inside the cup and point it at the ceiling.','Find the same stars in the real sky on a clear night!'],
+    maps:[['Big Dipper',[[10,20],[28,26],[46,24],[60,34],[66,54],[88,52],[84,32]]],['Orion',[[20,10],[66,14],[34,40],[44,42],[54,44],[24,74],[70,70]]],['Cassiopeia',[[8,30],[28,52],[48,36],[68,56],[88,28]]]],
+    little:'Stick shiny star stickers on the outside of the cup first. Then a grown-up does the poking and you do the shining.',
+    levelup:'Look up a myth or legend about one of these constellations at the library, or ask a grandparent. Write it in five sentences and tell it while you shine your flashlight.'}},
+  '2026-11':{craft:'lantern', project:{title:'Shoebox Shadow Theatre', time:'45 min', art:'theatre',
+    need:['A shoebox','Parchment or tracing paper','Black construction paper for puppets','Craft sticks or straws','Scissors and tape','A flashlight'],
+    steps:['A grown-up cuts a big window in the bottom of the shoebox, leaving a 1-inch frame.','Tape the parchment paper tightly over the window. This is your screen.','Draw puppet shapes on black paper: animals, people, a lantern, a dragon. Cut them out.','Tape each puppet to a stick.','Stand the box on its side. Shine the flashlight from behind, so the light passes through the screen.','Hold the puppets between the flashlight and the screen. Move them closer to the flashlight to make them bigger.','Put on a show for your family!'],
+    chart:{label:'My show plan', cols:['Scene','Who is in it','What happens'], rows:3},
+    little:'Draw the puppet shapes and choose their names. A grown-up cuts them out, and you can be the voice of the dragon.',
+    levelup:'Write a three-scene script with a beginning, a problem and an ending. Add sound effects, and give a friend a job working the flashlight.'}}
+};
+
+function starMap([name,pts]){ return `<figure class="smap"><svg viewBox="0 0 100 84" aria-hidden="true"><rect width="100" height="84" rx="8" fill="#1B2550"/>${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#FFE98A"/>`).join('')}</svg><figcaption>${esc(name)}</figcaption></figure>`; }
+
+function secMake(issue){
+  const m=MAKE[issue.id]; if(!m) return {title:'Make it', html:'<p>Coming soon.</p>'};
+  const c=CRAFTS[m.craft], p=m.project, a=state.age;
+  const craftHTML = `<div class="craft-head"><span class="tag">${c.kind}</span><h3>${esc(c.title)}</h3><span class="note">${c.time} · ${esc(c.paper)}</span></div>
+    <ol class="steps">${c.steps.map(([t,svg])=>`<li><div class="dgbox">${svg}</div><p>${esc(t)}</p></li>`).join('')}</ol>
+    ${a==='little'?`<div class="grownup"><b>Grown-up help:</b> ${esc(c.little)}</div>`:`<div class="grownup"><b>${a==='big'?'Level up:':'Try this:'}</b> ${esc(a==='big'?c.levelup:'Make two and decorate each one differently. Give them names!')}</div>`}`;
+  const chart = p.chart ? `<div class="box"><h3>${esc(p.chart.label)}</h3><div class="scroll"><table class="chart"><thead><tr>${p.chart.cols.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${Array.from({length:p.chart.rows},(_,i)=>`<tr><td>${i+1}</td>${p.chart.cols.slice(1).map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table></div></div>` : '';
+  const maps = p.maps ? `<div class="box"><h3>Star maps</h3><div class="smaps">${p.maps.map(starMap).join('')}</div></div>` : '';
+  const projHTML = `<div class="proj"><div style="min-width:0;display:grid;gap:12px;align-content:start"><div class="craft-head"><span class="tag">Project</span><h3>${esc(p.title)}</h3><span class="note">${esc(p.time)}</span></div>
+      <div class="panel" style="border-radius:12px">${PROJ_ART[p.art]}</div>
+      <div class="box"><h3>You need</h3><ul class="check">${p.need.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div></div>
+    <div style="min-width:0;display:grid;gap:12px;align-content:start"><div class="box"><h3>How to make it</h3><ol style="margin:0;padding-left:1.3em">${p.steps.map(s=>`<li style="margin-bottom:6px">${esc(s)}</li>`).join('')}</ol></div>
+      ${a==='little'?`<div class="grownup"><b>Your job:</b> ${esc(p.little)}</div>`:a==='big'?`<div class="grownup"><b>Level up:</b> ${esc(p.levelup)}</div>`:''}
+      ${maps}${chart}</div></div>`;
+  return {title:'Make it!', html:`${craftHTML}<hr class="sep">${projHTML}<p class="note" style="margin:0">Safety: a grown-up should handle scissors, pins and anything sharp.</p>`};
+}
+
+function wrap2(t){ const w=t.split(' '); if(t.length<=16) return [t]; let a='',i=0; while(i<w.length && (a+' '+w[i]).trim().length<=Math.ceil(t.length/2)+3){a=(a+' '+w[i]).trim();i++} return [a, w.slice(i).join(' ')]; }
+function secHistory(issue){
+  const h=issue.history;
+  const paras = state.age==='little' ? h.text.slice(0,2) : state.age==='big' ? [...h.text,h.more] : h.text;
+  return {title:esc(h.title), html:`<div class="eyebrow">${esc(h.place)}</div>
+    <div class="scroll"><svg viewBox="0 0 640 86" style="min-width:520px;width:100%;height:auto;display:block" role="img" aria-label="Timeline"><path d="M20 30H620" stroke="currentColor" stroke-width="3"/><path d="M612 22l12 8-12 8" fill="none" stroke="currentColor" stroke-width="3"/>
+      ${h.timeline.map(([y,t],i)=>{const x=60+i*170;return `<circle cx="${x}" cy="30" r="9" fill="#B5651D" stroke="currentColor" stroke-width="2"/><text x="${x}" y="15" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" fill="currentColor">${y}</text><text x="${x}" y="56" text-anchor="middle" font-family="Lexend,sans-serif" font-size="13" fill="currentColor">${wrap2(t).map((ln,k)=>`<tspan x="${x}" dy="${k?16:0}">${esc(ln)}</tspan>`).join('')}</text>`}).join('')}</svg></div>
+    <div class="story"><div class="text">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+    <div style="display:grid;gap:14px;align-content:start;min-width:0"><div class="box"><h3>Did you know?</h3><p style="margin:0">${esc(h.know)}</p></div>
+    ${state.age!=='little'?`<div class="box"><h3>Your turn</h3><p style="margin:0">${esc(h.q[0])}</p><span class="wline"></span><span class="wline"></span><span class="ans blk">${esc(h.q[1])}</span></div>`:`<div class="grownup"><b>Talk about it:</b> ${esc(h.q[0])}</div>`}</div></div>`};
+}
+function secPuzzles(issue){
+  const a=state.age;
+  const ws=`<div class="box"><h3>Word search</h3><p class="note" style="margin:0 0 8px">${a==='little'?'Find the words. They all go across.':a==='mid'?'Words go across and down.':'Words go across, down, diagonally and even backwards.'}</p>${wordSearch(issue,a)}</div>`;
+  const mz=`<div class="box"><h3>Maze</h3><p class="note" style="margin:0 0 8px">Help Professor Hoot find the way from the top to the bottom.</p>${maze(issue,a)}</div>`;
+  let extra='';
+  if(a==='little') extra=`<div class="box"><h3>Odd one out</h3><p class="note" style="margin:0 0 8px">Circle the picture that is different in each row.</p>${oddOneOut(issue)}</div>`;
+  else {
+    const r=rng(issue.id+':scr:'+a); const ws2=shuffle(r,issue.words).slice(0,a==='mid'?4:6);
+    const scr=ws2.map(w=>{let s=w; let t=0; while(s===w&&t<20){s=shuffle(r,w.split('')).join('');t++} return [s,w]});
+    extra=`<div class="box"><h3>Riddles</h3>${issue.riddles.map(([q,an])=>`<div class="riddle">${esc(q)}<br><span class="ans">${esc(an)}</span></div>`).join('')}</div>
+      <div class="box"><h3>Unscramble</h3><p class="note" style="margin:0 0 8px">All these words are in this issue.</p>${scr.map(([s,w])=>`<div style="display:flex;gap:10px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap"><b style="font:800 20px var(--f-display);letter-spacing:.2em">${s}</b><span class="blank" style="min-width:120px"></span> <span class="ans">${w}</span></div>`).join('')}</div>`;
+  }
+  return {title:'Puzzle pages', html:`<div class="cols">${ws}${mz}</div><div class="cols">${extra}</div>`};
+}
+const PALETTE=['#E4572E','#F28C38','#F4B400','#FFE14D','#3BA776','#8CCB6A','#2F6DB5','#5DA9E9','#7B5EA7','#D6457A','#8B5A3C','#1D2A44','#FFFFFF'];
+function secColor(issue){
+  return {title:'Color me in', html:`<div class="tools noprint"><div class="palette" role="group" aria-label="Choose a color">${PALETTE.map(c=>`<button data-col="${c}" style="background:${c}" aria-label="color ${c}" aria-pressed="${c===state.color}"></button>`).join('')}</div><button class="btn" data-clear="1">Start again</button><span class="note">Pick a color, then tap a shape. White works as an eraser.</span></div>
+    <div class="color-wrap"><div class="cpage"><h4>${esc(issue.theme)}</h4><svg viewBox="0 0 400 400" role="img" aria-label="Coloring page">${COLOR[issue.art]()}</svg></div>
+    <div class="cpage"><h4>Mandala (${state.age==='little'?'easy':state.age==='mid'?'medium':'tricky'})</h4><svg viewBox="0 0 400 400" role="img" aria-label="Mandala coloring page">${mandala(issue,state.age)}</svg></div></div>`};
+}
+const RENDER={comic:secComic, read:secRead, write:secWrite, math:secMath, science:secScience, make:secMake, history:secHistory, puzzles:secPuzzles, color:secColor, books:secBooks};
+
+function viewIssue(issue){
+  const done=store.get(doneKey(issue),[]);
+  const isCur = issue.id===current().id;
+  let page=2;
+  const sheets = SECTIONS.map(s=>sheet(issue,s,page++,RENDER[s.id](issue))).join('');
+  const skills = {little:['Counting to tell how many (K.CC.B.5)','Adding with objects (K.OA.A.2)','Story details (RL.K.1)','Letter formation (L.K.1.A)','Fine motor skills'], mid:['Add & subtract within 100 (2.NBT.B.5)','Multiply within 100 (3.OA.C.7)','Word problems (2.OA.A.1)','Reading for detail (RL.3.1)','Narrative writing (W.3.3)'], big:['Multi-digit multiply & divide (4.NBT.B.5–6)','Fraction of a number (4.NF.B.4)','Decimals & money (4.MD.A.2)','Inference (RL.4.1)','Informative writing (W.4.2)']}[state.age];
+  return `
+  <div class="agebar"><span class="lbl">Showing pages for</span><div class="seg" role="group" aria-label="Age group">${Object.entries(AGES).map(([k,v])=>`<button data-age="${k}" aria-pressed="${k===state.age}"><b>Ages ${v.range}</b><span>${v.grade}<i> · ${v.name}</i></span></button>`).join('')}</div></div>
+  <div class="hero">${coverHTML(issue)}
+    <div class="intro"><div class="eyebrow">${isCur?'This month’s issue':'From the archive'} · Issue ${issue.no} · ${issue.month}</div>
+      <h1>${esc(issue.theme.split(' & ')[0])} <em>&amp;</em> ${esc(issue.theme.split(' & ')[1]||'')}</h1>
+      <p class="lede">${esc(issue.parents.note)}</p>
+      <ul class="toc">${SECTIONS.map((s,i)=>`<li><a href="#${s.id}" data-jump="${s.id}" class="${done.includes(s.id)?'done':''}" style="--sec:${s.sec};--sec-ink:${s.ink}"><span class="dot">${done.includes(s.id)?'★':i+2}</span><span>${s.k}<small>${s.blurb}</small></span></a></li>`).join('')}</ul>
+      <div class="progress"><div class="bar"><i style="width:${done.length/SECTIONS.length*100}%"></i></div><span>${done.length} of ${SECTIONS.length} pages finished</span></div>
+    </div></div>
+  <aside class="parents" aria-label="For parents">
+    <div><h2>For grown-ups</h2><p style="margin:.3em 0">Pages for <b>${AGES[state.age].name}, ages ${AGES[state.age].range}</b> (${AGES[state.age].grade}). Allow 15–20 minutes a page; there’s no need to finish in one sitting.</p>
+      <div class="chips">${skills.map(s=>`<span class="chip">${s}</span>`).join('')}</div><p class="note" style="margin:0 0 .6em">Codes refer to the Common Core State Standards used in most US schools. Science pages follow NGSS practices: ask, test, observe, explain.</p>
+      <b style="font-family:var(--f-display)">Talk about it at dinner</b><ul>${issue.parents.talk.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div style="display:grid;gap:10px;align-content:start"><div class="tools"><button class="btn ${state.ans?'on':''}" data-ans="1" aria-pressed="${state.ans}">${state.ans?'Hide answers':'Show answers'}</button><a class="btn" href="#archive" style="text-decoration:none">Past issues</a><a class="btn" href="#print-${issue.id}-${state.age}" style="text-decoration:none">See the print edition</a></div>
+      <p class="note" style="margin:0"><b>Printing:</b> every issue comes as ready-to-print PDFs for each age group: full-size US Letter pages, a fold-and-staple booklet (print double-sided, flip on the short edge), and an answer key for grown-ups.</p>
+      <p class="note" style="margin:0">Finished stickers and your age choice are saved on this device only.</p></div>
+  </aside>
+  <nav class="rail" aria-label="Sections"><div class="in">${SECTIONS.map(s=>`<a href="#${s.id}" data-jump="${s.id}" style="--sec:${s.sec};--sec-ink:${s.ink}">${s.k}</a>`).join('')}</div></nav>
+  ${sheets}`;
+}
+function viewArchive(){
+  const pub=published().slice().reverse(); const cur=current();
+  const now=new Date(); const nd=new Date(NEXT.date+'T00:00:00'); const days=Math.max(0,Math.ceil((nd-now)/86400000));
+  return `<div class="pagehead"><div class="eyebrow">Every issue, kept safe</div><h1>The ${BRAND.title} archive</h1><p class="lede" style="max-width:60ch">A new issue arrives on the 1st of every month. Old issues stay here, so younger brothers and sisters can grow into them. Puzzles and sums in each issue change with the age group you pick.</p></div>
+  <div class="arch">
+    <div class="soon"><span class="eyebrow">Next issue</span><div class="days">${days}</div><span class="note">${days===1?'day':'days'} to go</span><b>${esc(NEXT.theme)}</b><span class="note">${NEXT.month}</span></div>
+    ${pub.map(i=>`<a class="item" href="#issue-${i.id}">${coverHTML(i)}<div class="meta"><b>${esc(i.theme)} ${i.id===cur.id?'<span class="new">New</span>':''}</b><span>Issue ${i.no} · ${i.month}</span></div></a>`).join('')}
+  </div>`;
+}
+
+function route(){
+  const h=location.hash.slice(1);
+  let html, which='issue';
+  if(h==='archive'){ html=viewArchive(); which='arch'; }
+  else if(h==='print'){ location.replace('#print-'+current().id+'-'+state.age); return; }
+  else if(h.startsWith('print-')){
+    const m=h.match(/^print-(\d{4}-\d{2})-(little|mid|big)$/);
+    const iss=(m&&ISSUES.find(i=>i.id===m[1]))||current(), ag=m?m[2]:state.age; state.issue=iss;
+    const pe=printEdition(iss,ag);
+    html=`<div class="pvbar noprint"><a href="#issue-${iss.id}">← Back to the magazine</a>${canPrint()?`<button class="btn" data-print="1">Print this edition</button>`:''}<span>Print edition · ${iss.month} · ${pe.count} US Letter pages</span><span>Ages: ${Object.keys(AGES).map(k=>k===ag?`<b>${AGES[k].range}</b>`:`<a href="#print-${iss.id}-${k}">${AGES[k].range}</a>`).join(' · ')}</span></div><div class="pvwrap"><div class="pv">${pe.html}</div></div>`;
+    which='print';
+  }
+  else {
+    let issue=current();
+    if(h.startsWith('issue-')){ const f=ISSUES.find(i=>'issue-'+i.id===h); if(f) issue=f; }
+    state.issue=issue; html=viewIssue(issue);
+  }
+  $('#app').innerHTML=html;
+  document.querySelectorAll('.tabbar a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.tab===(which==='print'?'print':which)));
+  document.querySelectorAll('.tabbar a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+  document.body.classList.toggle('printmode', which==='print');
+  let pm=document.getElementById('pm'); if(!pm){ pm=document.createElement('style'); pm.id='pm'; document.head.appendChild(pm); }
+  pm.textContent = which==='print' ? '@page{size:letter;margin:0}' : '';
+  if(which==='print'){ const pv=document.querySelector('.pv'); if(pv){ fitPrint(); document.fonts && document.fonts.ready.then(fitPrint); } }
+  $('#nav-issue').toggleAttribute('aria-current', which==='issue'); if(which==='issue') $('#nav-issue').setAttribute('aria-current','page');
+  $('#nav-arch').toggleAttribute('aria-current', which==='arch'); if(which==='arch') $('#nav-arch').setAttribute('aria-current','page');
+  document.body.classList.toggle('show-ans', state.ans);
+}
+function fitPrint(){ const pv=document.querySelector('.pv'), wrap=document.querySelector('.pvwrap'); if(!pv||!wrap) return;
+  pv.style.transform=''; wrap.style.height=''; wrap.style.width='';
+  document.querySelectorAll('.pg .autofill').forEach(e=>{ e.hidden=false; });
+  document.querySelectorAll('.pg .autofill').forEach(e=>{ if(e.getBoundingClientRect().height<110) e.hidden=true; });
+  const s=Math.min(1,(document.documentElement.clientWidth-24)/816);
+  if(s<1){ pv.style.transform=`scale(${s})`; wrap.style.width=(816*s)+'px'; wrap.style.height=(pv.offsetHeight*s)+'px'; } }
+window.addEventListener('resize', ()=>{ if(document.body.classList.contains('printmode')) fitPrint(); });
+function rerender(keepScroll=true){ const y=scrollY; route(); if(keepScroll) scrollTo(0,y); }
+
+document.addEventListener('click', e=>{
+  const t=e.target;
+  const jump=t.closest('[data-jump]'); if(jump){ e.preventDefault(); document.getElementById(jump.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); return; }
+  if(t.closest('#home')||t.closest('#nav-issue')){ e.preventDefault(); if(location.hash){ location.hash=''; } else { route(); } scrollTo(0,0); return; }
+  const ag=t.closest('[data-age]'); if(ag){ state.age=ag.dataset.age; store.set('firefly:age',state.age); rerender(); return; }
+  const an=t.closest('[data-ans]'); if(an){ state.ans=!state.ans; rerender(); return; }
+  const dn=t.closest('[data-done]'); if(dn){ const k=doneKey(state.issue); const d=store.get(k,[]); const id=dn.dataset.done; const i=d.indexOf(id); i<0?d.push(id):d.splice(i,1); store.set(k,d); rerender(); return; }
+  const col=t.closest('[data-col]'); if(col){ state.color=col.dataset.col; document.querySelectorAll('[data-col]').forEach(b=>b.setAttribute('aria-pressed', b===col)); return; }
+  if(t.closest('[data-clear]')){ document.querySelectorAll('.cpage .c').forEach(p=>p.style.fill=''); return; }
+  const reg=t.closest('.cpage .c'); if(reg){ reg.style.fill=state.color; }
+});
+window.addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if(SECTIONS.some(s=>s.id===h)){ if(!document.getElementById(h)){ route(); requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView()); } return; } route(); scrollTo(0,0); });
+function syncChrome(){ document.querySelectorAll('.brand-name').forEach(e=>e.textContent=BRAND.name); document.querySelectorAll('.brand-title').forEach(e=>e.textContent=BRAND.title);
+  const h=document.querySelector('.top'); if(h) document.documentElement.style.setProperty('--toph', h.offsetHeight+'px'); }
+window.addEventListener('resize', syncChrome);
+/* ---------- app platform: native iOS (Capacitor), installed PWA, or browser ---------- */
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const EMBEDDED = (()=>{ try{ return window.top!==window; }catch(e){ return true; } })();
+function canPrint(){ return NATIVE || !EMBEDDED; }
+function doPrint(){
+  if(NATIVE){
+    const C=window.Capacitor, opts={ jobName: document.title };
+    const P=(C.Plugins && C.Plugins.FireflyPrint) || (C.registerPlugin && C.registerPlugin('FireflyPrint'));
+    if(P && P.print) P.print(opts); else if(C.nativePromise) C.nativePromise('FireflyPrint','print',opts);
+    return;
+  }
+  window.print();
+}
+if('serviceWorker' in navigator && !NATIVE && !EMBEDDED && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+(function installPrompt(){
+  if(NATIVE || EMBEDDED) return;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if(standalone || store.get('firefly:install-x', false)) return;
+  const box=$('#install'), go=$('#install-go');
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  let deferred=null;
+  window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferred=e; $('#install-msg').textContent='Read, print and play offline.'; go.hidden=false; box.hidden=false; });
+  go.addEventListener('click', async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; box.hidden=true; });
+  $('#install-x').addEventListener('click', ()=>{ box.hidden=true; store.set('firefly:install-x', true); });
+  if(ios && /safari/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent)) setTimeout(()=>{ box.hidden=false; }, 2500);
+})();
+document.addEventListener('click', e=>{ if(e.target.closest('[data-print]')){ e.preventDefault(); doPrint(); } });
+syncChrome();
+route();
+</script>

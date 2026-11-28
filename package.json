@@ -1,0 +1,22 @@
+{
+  "name": "firefly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefly: a monthly magazine for curious kids ages 4–10. Web app (PWA), iOS app and print editions.",
+  "scripts": {
+    "build": "node tools/build-web.mjs",
+    "serve": "npm run build && npx --yes http-server@14.1.1 www -p 8080 -c-1",
+    "icons": "node tools/build-icons.js",
+    "fonts": "node tools/fetch-fonts.mjs",
+    "print": "node tools/build-print.js && python3 tools/impose.py",
+    "ios": "npm run build && npx cap sync ios && npx cap open ios",
+    "ios:sync": "npm run build && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.0",
+    "@capacitor/ios": "8.6.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0"
+  }
+}
