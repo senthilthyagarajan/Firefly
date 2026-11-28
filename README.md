@@ -44,8 +44,9 @@ Once installed, the whole magazine works offline.
 
 ## iOS app
 
-Requirements: a Mac with Xcode 16 or later, Node 20 or later, and an Apple
-Developer account for devices and the App Store.
+Requirements: a Mac with Xcode 16 or later, **Node 22 or later** (Capacitor 8 needs it;
+check with `node -v`, download from nodejs.org), and an Apple Developer account
+for devices and the App Store.
 
 ```
 npm install
