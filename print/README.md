@@ -29,3 +29,22 @@ pages, books to read, make-your-own comic, sketch page, answer key and back cove
 
 Tips: 24 lb paper or heavier keeps crayon from showing through. If your printer
 can't print double-sided, print the odd pages, flip the stack and print the even pages.
+
+## Ordering printed magazines online
+
+`npm run print` also writes `print/<issue>/print-shop/` for every age group:
+
+| File | Size | Use it for |
+|---|---|---|
+| `…-lulu-cover.pdf` | 2 pages, 17.25 × 11.25 in | **Lulu**: the cover sheet. Page 1 is the outside (back + front); page 2 is the inside covers. |
+| `…-lulu-interior.pdf` | 16 pages, 8.75 × 11.25 in | **Lulu**: the inside pages (3–18). |
+| `…-all-in-one-bleed.pdf` | 20 pages, 8.75 × 11.25 in | **Mixam, PrintNinja, local print shops**: one file, cover first. |
+| `…-pages.pdf` | 20 pages, 8.5 × 11 in | **MagCloud**: it trims to 8.25 × 10.75 itself. |
+
+All print-shop files have 1/8 in bleed on every edge and keep text at least 1/4 in inside the trim.
+
+### Lulu (single copies, ships anywhere)
+1. lulu.com → **Create → Print Book** (or **Magazine**).
+2. Size **US Letter (8.5 × 11 in)**, binding **Saddle Stitch**, interior **Premium Color**, paper **80# coated white**, cover **glossy**.
+3. Upload `…-lulu-interior.pdf` as the interior and `…-lulu-cover.pdf` as the cover. Turn on **printing on the inside covers** if Lulu asks.
+4. Check the preview, then order one copy as a proof.

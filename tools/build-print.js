@@ -16,6 +16,59 @@ fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(wrapper, `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=816,initial-scale=1"></head><body>${src}</body></html>`);
 
 const AGES = ['little', 'mid', 'big'];
+
+// Print-shop files: the same pages with 1/8 in (12 px) bleed on every edge, so
+// backgrounds run past the trim line. The content area stays exactly the same.
+const BLEED_CSS = `
+  .pg{width:840px!important;height:1080px!important;padding:52px 58px 46px!important}
+  .pg.cv,.pg.bk{padding:0!important}
+  .cv-top{padding:42px 52px 14px!important}
+  .cv-bot{padding:18px 52px 42px!important}
+  .bk-in{padding:42px 58px!important}
+  .pv{gap:0!important;padding:0!important}`;
+const setStyle = (page, id, css) => page.evaluate(([id, css]) => {
+  let s = document.getElementById(id);
+  if (!s) { s = document.createElement('style'); s.id = id; document.head.appendChild(s); }
+  s.textContent = css;
+}, [id, css]);
+
+async function printShopFiles(page, dir, base) {
+  fs.mkdirSync(dir, { recursive: true });
+  const out = name => path.join(dir, `${base}-${name}.pdf`);
+  await setStyle(page, 'bleed', BLEED_CSS + '@page{size:8.75in 11.25in;margin:0}');
+  await page.waitForTimeout(100);
+
+  // 1. All-in-one: every page, cover first, 8.75 x 11.25 in. For Mixam, PrintNinja, local shops.
+  await page.pdf({ path: out('all-in-one-bleed'), printBackground: true, preferCSSPageSize: true });
+  // 2. Lulu interior: pages 3-18 (the inside covers are printed on the cover sheet).
+  const n = await page.evaluate(() => document.querySelectorAll('.pg').length);
+  await page.pdf({ path: out('lulu-interior'), printBackground: true, preferCSSPageSize: true, pageRanges: `3-${n - 2}` });
+  // 3. Lulu cover: two 17.25 x 11.25 in spreads. Outside = back | front; inside = inside front | inside back.
+  await page.evaluate(() => {
+    const pgs = [...document.querySelectorAll('.pg')];
+    const half = (pg, side) => {
+      const h = document.createElement('div');
+      h.style.cssText = 'width:828px;height:1080px;overflow:hidden;position:relative;flex:none';
+      const c = pg.cloneNode(true);
+      Object.assign(c.style, { position: 'absolute', top: '0', left: (side === 'L' ? 0 : -12) + 'px', boxShadow: 'none', breakAfter: 'auto', pageBreakAfter: 'auto' }); // keep the page's own colour variables
+      h.appendChild(c);
+      return h;
+    };
+    const spread = (l, r) => {
+      const s = document.createElement('div');
+      s.style.cssText = 'width:1656px;height:1080px;display:flex;overflow:hidden;break-after:page;page-break-after:always;background:#fff';
+      s.append(half(l, 'L'), half(r, 'R'));
+      return s;
+    };
+    const box = document.createElement('div');
+    box.append(spread(pgs[pgs.length - 1], pgs[0]), spread(pgs[1], pgs[pgs.length - 2]));
+    document.getElementById('app').replaceChildren(box);
+  });
+  await setStyle(page, 'bleed', '@page{size:17.25in 11.25in;margin:0}');
+  await page.pdf({ path: out('lulu-cover'), printBackground: true, preferCSSPageSize: true });
+  await setStyle(page, 'bleed', '');
+  console.log('wrote', path.relative(root, dir) + `/${base}-{all-in-one-bleed,lulu-interior,lulu-cover}.pdf`);
+}
 const only = process.argv[2];
 
 (async () => {
@@ -45,6 +98,7 @@ const only = process.argv[2];
       const file = path.join(dir, `firefly-${id}-${age}-pages.pdf`);
       await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true });
       console.log('wrote', path.relative(root, file));
+      await printShopFiles(page, path.join(dir, 'print-shop'), `firefly-${id}-${age}`);
     }
   }
   await browser.close();
