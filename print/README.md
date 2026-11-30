@@ -1,5 +1,7 @@
 # Firefly: print editions
 
+Firefly Glow books are in `print/glow-<book id>/` (for example `glow-2026-12a` is the December 1 Storybook, `glow-2026-12b` the December 15 Playbook), with files named `firefly-glow-<book id>-…`. The earlier monthly issues are in `print/<issue>/`.
+
 Each issue has a 20-page print edition for each age group. The PDFs aren't kept
 in git because they're large. Build them with:
 

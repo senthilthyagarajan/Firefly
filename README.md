@@ -84,7 +84,21 @@ Printing instructions are in [`print/README.md`](print/README.md).
 Print builds need Playwright with Chromium (`npx playwright install chromium`)
 and Python with `pypdf`.
 
-## Adding a new month
+## How Firefly is organized now
+
+- **Home (`/`) is Firefly Glow** for ages 4–6 (`src/glow.html`): two books a month, a **Storybook** on the 1st and a **Playbook** on the 15th. The library shows this month's books, a countdown to the next one, and the archive.
+- **Earlier monthly issues** (August to November 2026, all ages) live at **`/classic/`** (`src/firefly.html`) and are linked from the archive.
+- Every book has a **print edition** (`#print-<book id>`): designed US Letter pages, an answer key, and the same booklet and print-shop files as before.
+
+## Adding a new book (twice a month)
+
+1. In `src/glow.html`, write the pages (a story array like `STORY`, or Playbook pages like `PB`) and a print builder (like `storybookPrint` / `playbookPrint`).
+2. Add one entry to `LIBRARY` with its `id` (for example `2027-01a` for the January 1 Storybook), date, title, blurb and cover. Update `NEXT_BOOK`.
+3. `npm run serve` and check the reader and `#print-<id>`.
+4. `npm run print` builds `print/glow-<id>/` (pages, booklets, print-shop files). The build stops if any page overflows.
+5. `npm run ios:sync` for the app, then push to `main` to publish.
+
+## Adding a month to the classic issues
 
 1. In `src/firefly.html`, add a new object to `ISSUES`, then the matching entries
    in `MAKE` (craft and project) and `BOOKS` (three per age group). Update `NEXT`.

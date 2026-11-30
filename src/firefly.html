@@ -236,6 +236,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pagehead{padding-block:22px 0}
 .pagehead h1{font-size:clamp(32px,5vw,48px);font-weight:800}
 footer{padding-block:20px 40px;color:var(--muted);font-size:13px;text-align:center}
+.classic-banner{display:block;background:#F4B400;color:#1D2A44;text-align:center;padding:10px 16px;font-weight:600;font-size:15px;text-decoration:none}
 /* ---------- picture questions (ages 4-6) ---------- */
 .qpics{display:grid;gap:4px}
 .qp{display:grid;gap:8px;padding:10px 0;border-bottom:2px dashed var(--line)}
@@ -1616,6 +1617,7 @@ if('serviceWorker' in navigator && !NATIVE && !EMBEDDED && /^https?:$/.test(loca
 })();
 document.addEventListener('click', e=>{ if(e.target.closest('[data-print]')){ e.preventDefault(); doPrint(); } });
 document.addEventListener('click', e=>{ const p=e.target.closest('.pick'); if(!p||p.closest('.pg')) return; p.classList.remove('yes','no'); void p.offsetWidth; p.classList.add(p.dataset.ok==='1'?'yes':'no'); });
+if(location.pathname.includes('/classic/')){ const bn=document.createElement('a'); bn.href='../'; bn.className='classic-banner'; bn.innerHTML='<b>New:</b> Firefly Glow brings two picture books a month for ages 4–6. Open the library →'; document.body.insertBefore(bn, document.querySelector('main')); }
 syncChrome();
 route();
 </script>

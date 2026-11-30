@@ -1,4 +1,4 @@
-<title>Firefly Glow December</title>
+<title>Firefly Glow</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,14 +195,190 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(120vh)}}
 @media (prefers-reduced-motion:reduce){.flake{display:none}*{transition:none!important}}
+
+/* ---------- header ---------- */
+a.brand{color:var(--on-bar);text-decoration:none}
+.brand em{font-style:normal;color:var(--glow)}
+.topnav{margin-left:auto;display:flex;gap:6px}
+.topnav a{color:var(--on-bar);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08)}
+
+/* ---------- full-width page compositions (no half-empty pages) ---------- */
+.act .words{width:100%;max-width:1060px;margin-inline:auto}
+.words.fin{align-items:center;text-align:center}
+.words.fin .lede{margin-inline:auto}
+.words.fin .faces{justify-content:center}
+.words.fin .how{text-align:left;width:100%;max-width:720px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));column-gap:32px}
+@media (max-width:420px){.qgrid{grid-template-columns:1fr}}
+.maze .sol{display:none}
+.key .maze .sol{display:inline}
+.maze{width:100%;height:auto;display:block}
+.hm.found circle.ring{stroke:#F4B400;stroke-width:5;fill:rgba(244,180,0,.15)}
+
+/* ---------- reader bar ---------- */
+.readbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.rb-title{font:700 18px var(--f-display);color:var(--ink);flex:1;min-width:0}
+.rb-title small{font:500 13px var(--f-read);color:var(--ink-soft);margin-left:6px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rb-title, :root:not([data-theme="light"]) .lib-hero, :root:not([data-theme="light"]) .lib-h, :root:not([data-theme="light"]) .lib-m, :root:not([data-theme="light"]) .lib-note, :root:not([data-theme="light"]) .lib-print{color:#EAF0FA}}
+:root[data-theme="dark"] .rb-title, :root[data-theme="dark"] .lib-hero, :root[data-theme="dark"] .lib-h, :root[data-theme="dark"] .lib-m, :root[data-theme="dark"] .lib-note, :root[data-theme="dark"] .lib-print{color:#EAF0FA}
+a.pill{text-decoration:none}
+.pill.ghost{background:transparent}
+
+/* ---------- library ---------- */
+.lib-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;padding-block:8px 6px}
+@media (max-width:820px){.lib-hero{grid-template-columns:1fr}}
+.lib-hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-1px;margin:6px 0 10px}
+.lib-hero p{font-size:18px;margin:0;max-width:56ch;line-height:1.55}
+.editions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+@media (max-width:820px){.editions{justify-content:flex-start}}
+.ed{border:2px solid var(--ink-soft);border-radius:14px;padding:6px 12px;font:700 16px var(--f-display);opacity:.6;display:grid;line-height:1.1}
+.ed small{font:500 11px var(--f-read);letter-spacing:.04em}
+.ed.on{opacity:1;background:var(--glow);border-color:var(--glow);color:#16233F}
+.lib-h{font-size:30px;font-weight:800;margin:34px 0 14px}
+.lib-m{font:700 20px var(--f-display);margin:22px 0 10px}
+.lib-note{margin:-4px 0 12px;font-size:15px;color:var(--ink-soft);max-width:70ch}
+.lib-now{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.bcard{display:grid;grid-template-rows:auto 1fr;background:var(--paper);color:#16233F;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;transition:transform .15s}
+.bcard:hover{transform:translateY(-3px)}
+.bcover{position:relative;background:#16233F}
+.bcover.play{background:#E4572E}
+.bcover svg{display:block;width:100%;height:auto}
+.bc-top{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px 8px;color:#FFF6D8;font:800 22px var(--f-display);letter-spacing:-.5px}
+.bc-top em{font-style:normal;color:var(--glow)}
+.bcover.play .bc-top em{color:#FFE14D}
+.bc-top span:last-child{font:600 11px var(--f-read);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.bc-title{padding:10px 14px 12px;color:#FFF6D8;font:800 22px/1.1 var(--f-display)}
+.bcard.big .bc-title{font-size:28px}
+.bmeta{padding:14px 16px 16px;display:grid;gap:8px;align-content:start}
+.bmeta p{margin:0;font-size:15px;line-height:1.45}
+.bdate{font:600 13px var(--f-read);color:#56637D}
+.soonpill{background:#FFF6D8;color:#16233F;border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.bactions{display:flex;gap:8px;flex-wrap:wrap}
+.nextbook{display:flex;gap:16px;align-items:center;margin-top:18px;background:var(--paper);color:#16233F;border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);font-size:15px}
+.nextbook .days{font:800 44px/1 var(--f-display);color:var(--berry);font-variant-numeric:tabular-nums}
+.ccard{display:grid;gap:2px;padding:16px;border-radius:16px;background:var(--c);color:#fff;text-decoration:none;box-shadow:var(--shadow)}
+.ccard b{font:800 22px var(--f-display)}
+.ccard span{font-size:13px;opacity:.9}
+.lib-print{margin-top:10px}
+.lib-print p{max-width:70ch;font-size:16px;line-height:1.55}
+
+/* ---------- print edition: US Letter pages ---------- */
+.printmode .bar,.printmode .nav{display:none!important}
+.printmode .stage{max-width:none;padding:0}
+.printmode{background:#8E97AA}
+.pvbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;padding:14px 16px;color:#fff;font-size:14px}
+.pvbar a{color:#fff;font-weight:600}
+.pvbar .pill{background:#FFE14D;border-color:#16233F;color:#16233F}
+.pvnote{opacity:.85}
+.pvwrap{margin:0 auto;overflow:hidden}
+.pv{display:grid;gap:22px;width:816px;padding:0 0 40px;transform-origin:0 0}
+.pg{width:816px;height:1056px;background:#fff;color:#16233F;position:relative;overflow:hidden;padding:40px 46px 34px;display:flex;flex-direction:column;gap:14px;font-family:var(--f-read);font-size:16px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg [hidden]{display:none!important}
+.pg .pb{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
+.pg .pf{flex:none;display:flex;justify-content:space-between;font-size:11px;color:#6B7385;border-top:1.5px solid #E1E8F1;padding-top:6px}
+.pg .ph{display:flex;align-items:center;gap:12px;background:#16233F;color:#FFF6D8;border-radius:16px;padding:10px 18px;flex:none}
+.pg .ph .k{font:800 13px var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px}
+.pg .ph h2{font-size:30px;font-weight:800;color:#FFF6D8}
+.pg .partt{border-radius:18px;overflow:hidden;flex:none;border:3px solid #16233F}
+.pg .partt svg{display:block;width:100%;height:auto}
+.pg .ptext{font-size:28px;line-height:1.5;flex:1;min-height:0;background:#F2F7FD;border-radius:18px;padding:22px 30px;display:flex;flex-direction:column;justify-content:center}
+.pg .ptext .kicker{margin-bottom:6px}
+.pg .ptext p{margin:0 0 .5em}
+.pg .ptitle{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;background:#F2F7FD;border-radius:18px;padding:22px 30px}
+.pg .ptitle h2{font-size:52px;font-weight:800}
+.pg .ptitle p{font-size:20px;margin:0;color:#56637D}
+.pg .plede{font-size:19px;margin:0}
+.pg .pbox{border:2px solid #D5E0EC;border-radius:16px;padding:12px 16px;flex:none}
+.pg .pbox h3{font-size:19px;margin-bottom:6px}
+.pg .pbox p{margin:0 0 4px;font-size:16px}
+.pg .pdraw{border:3px dashed #A9BCDD;border-radius:18px;display:flex;align-items:flex-end;justify-content:center;padding:8px;color:#8592AA;font-size:13px;min-height:90px}
+.pg .ptips{font-size:19px;line-height:1.55;margin:0;padding-left:1.2em}
+.pg .pq{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.pg .pq .pick{width:96px;height:96px;border-color:#C9D5E4}
+.pg .prow{display:flex;align-items:center;gap:16px;flex:none}
+.pg .prow .faces svg{width:56px;height:56px}
+.pg .pwords{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:none}
+.pg .pwords div{border:2px solid #D5E0EC;border-radius:16px;padding:14px;display:grid;gap:6px}
+.pg .pwords svg{width:48px;height:48px}
+.pg .pwords b{font:800 30px var(--f-display)}
+.pg .pwords span{font-size:15px;color:#56637D}
+.pg .pans{font-size:19px;line-height:1.5;display:grid;gap:14px}
+.pg .pplaces{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:none}
+.pg .pplaces div{border:3px solid #D5E0EC;border-radius:18px;padding:10px;display:grid;justify-items:center;gap:6px;font-weight:600}
+.pg .pplaces svg{width:100%;max-width:180px;height:auto}
+.pg .ptable{border-collapse:collapse;width:100%;font-size:16px;flex:none}
+.pg .ptable th,.pg .ptable td{border:2px solid #A9BCDD;padding:8px 10px;height:64px;text-align:left}
+.pg .ptable th{height:auto;background:#EAF3FB;font-family:var(--f-display);font-size:17px}
+.pg .note{font-size:13px;color:#56637D;margin:0}
+.pg .steps{grid-template-columns:repeat(3,1fr)}
+.pg .steps li p{font-size:15px}
+.pg .pcount{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:none}
+.pg .pcount .balls svg{width:48px;height:48px}
+.pg .pcount .choices span{width:58px;height:58px;border-radius:50%;border:3px solid #16233F;display:grid;place-items:center;font:800 26px var(--f-display)}
+.pg .pmatch{display:grid;grid-template-columns:150px 1fr 150px;gap:10px;align-items:stretch}
+.pg .pmatch > div:not(.dots){display:grid;gap:12px}
+.pg .pmatch svg{width:120px;height:120px;margin:0 auto;display:block}
+.pg .pmatch .dots{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;max-width:none}
+.pg .pmatch .dots i{width:16px;height:16px;border-radius:50%;background:#16233F;display:block}
+.pg .pmaze{flex:1;min-height:0;display:flex;justify-content:center}
+.pg .pmaze .maze{max-width:720px;height:100%;width:auto}
+.pg .pkey .pmaze .maze{max-width:300px;height:auto;width:100%}
+.pg .pkey{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pg .pkey .phunt svg{max-height:330px;width:auto;margin:0 auto}
+.pg .pflakes{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-content:center}
+.pg .pflakes svg{width:100%;height:auto}
+.pg .phunt{border:3px solid #D5E0EC;border-radius:18px;overflow:hidden;flex:none}
+.pg .phunt.grow{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#D6E5F3}
+.pg .phunt.grow svg{height:100%;width:auto;max-width:100%}
+.pg .phunt svg{display:block;width:100%;height:auto}
+.pg .pchecks{display:flex;gap:14px;flex:none}
+.pg .pchecks span{width:44px;height:44px;border:3px solid #16233F;border-radius:10px}
+.pg .ptrace{display:grid;gap:12px;flex:none}
+.pg .ptrace svg{display:block;width:100%;height:auto;border:2px solid #D5E0EC;border-radius:14px}
+.pg .pcolor{flex:1;min-height:0;display:flex;justify-content:center}
+.pg .pcolor svg{height:100%;width:auto;max-width:100%}
+.pg .pcolor .c{fill:#fff;stroke:#1D1D1D;stroke-width:2.5;stroke-linejoin:round}
+.pg .pcolor .o{fill:none;stroke:#1D1D1D;stroke-width:2.5;stroke-linecap:round}
+.pg .pbooks{display:grid;gap:14px;flex:none}
+.pg .strip{padding:8px;gap:8px}
+.mycomic{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.mycomic div{border:3px solid #16233F;border-radius:6px;position:relative}
+.mycomic div::after{content:"";position:absolute;left:12px;top:12px;width:44%;height:22%;border:2px dashed #A9BCDD;border-radius:50%}
+.pg .wl{height:30px;border-bottom:1.5px solid #A9BCDD}
+/* covers */
+.pg.cv{background:#16233F;padding:0;gap:0;color:#FFF6D8}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-end;padding:30px 40px 16px}
+.cv-name{font:800 96px/.8 var(--f-display);letter-spacing:-4px;color:#FFF6D8;text-shadow:5px 5px 0 #0A1226}
+.cv-name em{font-style:normal;color:#F4B400}
+.cv-meta{text-align:right;font:700 15px/1.35 var(--f-read);text-transform:uppercase;letter-spacing:.08em}
+.cv-art{border-block:4px solid #0A1226;flex:none}
+.cv-art svg{display:block;width:100%;height:auto}
+.cv-bot{flex:1;padding:20px 40px 30px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.cv-bot .eyb{font:700 13px var(--f-read);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:4px}
+.cv-bot .th{font:800 52px/1 var(--f-display);text-shadow:3px 3px 0 #0A1226}
+.cv-in{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cv-in span{background:#FFF6D8;color:#16233F;border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px}
+.cv-age{background:#F4B400;color:#16233F;border:3px solid #0A1226;border-radius:50%;width:130px;height:130px;display:grid;place-content:center;text-align:center;transform:rotate(8deg);font:800 28px/1 var(--f-display)}
+.pg.bk{background:#16233F;color:#FFF6D8;padding:0;gap:0}
+.bk-art svg{display:block;width:100%;height:520px}
+.bk-in{flex:1;padding:30px 46px;display:grid;gap:18px;align-content:start}
+.bk-in h2{font-size:40px;color:#FFF6D8}
+.bk-in .own{background:#FFF6D8;color:#16233F;border-radius:18px;padding:18px 22px;font-size:18px;display:grid;gap:18px}
+.bk-in .own div{border-bottom:2px solid #16233F;padding-bottom:4px}
+@media print{
+  .printmode{background:#fff}
+  .pvbar{display:none!important}
+  .pvwrap{width:auto!important;height:auto!important;overflow:visible}
+  .pv{display:block;padding:0;width:auto;transform:none!important}
+  .pg{box-shadow:none;break-after:page;page-break-after:always}
+}
+
 </style>
 
 <header class="bar"><div class="in">
-  <div class="brand">firefly glow <small>Ages 4–6 · December 2026</small></div>
-  <div class="books" role="group" aria-label="Choose a book">
-    <button data-book="story" aria-pressed="true">Storybook <small>Dec 1</small></button>
-    <button data-book="play" aria-pressed="false">Playbook <small>Dec 15</small></button>
-  </div>
+  <a class="brand" href="#library">firefly <em>glow</em> <small>Ages 4–6</small></a>
+  <nav class="topnav" aria-label="Main"><a href="#library">Library</a></nav>
 </div></header>
 
 <main class="stage" id="stage"></main>
@@ -593,7 +769,7 @@ const QS = [
   ['How many arms does a snowflake have?', [{n:4,label:'4'},{n:6,label:'6'},{n:8,label:'8'}], 1],
   ['Who was the very last animal in the mitten?', [{k:'bear',label:'bear'},{k:'frog',label:'frog'},{k:'beetle',label:'beetle'}], 2]
 ];
-SB.push({label:'Think about it', say:'Tap the right picture. '+QS.map(q=>q[0]).join(' '), html:`<article class="page act"><div class="words"><div class="kicker">After the stories</div><h2>Tap the right picture</h2><div>${QS.map(([q,ch,ok],i)=>`<div class="qp"><div class="qt"><span class="qn">${i+1}</span>${esc(q)}</div>${pickRow(ch,ok)}</div>`).join('')}</div></div></article>`});
+SB.push({label:'Think about it', say:'Tap the right picture. '+QS.map(q=>q[0]).join(' '), html:`<article class="page act"><div class="words"><div class="kicker">After the stories</div><h2>Tap the right picture</h2><div class="qgrid">${QS.map(([q,ch,ok],i)=>`<div class="qp"><div class="qt"><span class="qn">${i+1}</span>${esc(q)}</div>${pickRow(ch,ok)}</div>`).join('')}</div></div></article>`});
 SB.push({label:'Hoot’s words', say:'Professor Hoot’s words. Melt: when ice gets warm and turns back into water. Sparkle: to shine with tiny flashes of light. Stretch: to get longer or bigger without breaking.', html:`<article class="page act"><div class="words"><div class="kicker">After the stories</div><h2>Professor Hoot’s words</h2><p class="lede">Tap a word to hear it.</p><div class="wordcards">${[['melt','when ice gets warm and turns back into water','drop'],['sparkle','to shine with tiny flashes of light','star'],['stretch','to get longer or bigger without breaking','mitten']].map(([w,d,k])=>`<button data-say="${w}. ${d}">${Q[k]}<b>${w}</b><span>${d}</span></button>`).join('')}</div><div class="card"><h3>Talk about it</h3><p style="margin:0;font-size:18px">Why did the real snowflakes melt, but the paper one didn’t? Who would you send something special to?</p></div><div class="card"><h3>How did you like the stories?</h3>${FACES('story')}</div></div></article>`});
 SB.push({label:'For grown-ups', say:'', html:`<article class="page act"><div class="words"><div class="kicker">For grown-ups</div><h2>Reading tips for this book</h2><ul style="font-size:18px;line-height:1.6;margin:0;padding-left:1.2em;max-width:60ch"><li>Pause before each <span class="join">Plip! Gone.</span> and let your child say it.</li><li>On the snowflake page, count the six arms together on your fingers.</li><li>In <em>The Mitten</em>, let your child do the animal voices, and act out the <span class="join">POP!</span></li><li>The paper snowflake from the story is the craft in the Playbook on December 15.</li></ul><div class="how"><b>Coming next</b> The Snowflake Playbook arrives December 15: a comic, a melting race, the paper snowflake, a bird feeder, games and coloring.</div><div><button class="pill" data-gobook="play">Open the Playbook</button></div></div></article>`});
 
@@ -615,88 +791,209 @@ const placeArt = {
 };
 PB.push({label:'Science', say:'The Melting Race. Put three ice cubes in three places: on a plate, in your hand, and on a sunny windowsill. Which one will melt first? Tap your guess.', html:`<article class="page act"><div class="words"><div class="kicker">Science · try it at home</div><h2>The Melting Race</h2><p class="lede">Put three ice cubes in three places. Which one will melt first? Tap your guess.</p><div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['plate','On a plate'],['hand','In your hand'],['window','On a sunny windowsill']].map(([k,l])=>`<button class="place" data-guess="${k}" aria-pressed="false">${placeArt[k]}<span>${l}</span></button>`).join('')}</div><div class="status" id="guess-status">Your guess:  none yet</div><div class="card"><h3>After 10 minutes, which melted first?</h3><div class="picks" id="melt-result">${['plate','hand','window'].map(k=>`<button class="pick" data-melt="${k}" aria-label="${k}" style="width:120px;height:90px">${placeArt[k]}</button>`).join('')}</div><div class="status" id="melt-status"></div></div><div class="how"><b>Hoot says</b> Warm things melt ice. The warmest place wins the race. Was your hand or the sunny window warmer than the plate?</div><div class="how" style="background:#EAF3FB"><b>You need</b> 3 ice cubes, a plate, a sunny window, and a grown-up with a towel.</div></div></article>`});
 const S = (inner) => `<svg viewBox="0 0 160 110">${inner}</svg>`;
-PB.push({label:'Craft', say:'Make a six-arm paper snowflake. One: flatten a round coffee filter. Two: fold it in half. Three: fold it into three, like a slice of pie. Four: a grown-up snips little shapes along the edges. Five: open it up. Count the six arms!', html:`<article class="page act"><div class="words"><div class="kicker">Craft · 15 minutes</div><h2>Make Gus’s Six-Arm Snowflake</h2><p class="lede">Just like Gus on page 10. You need a round coffee filter and child-safe scissors.</p><ol class="steps">
+const $s_craft = () => `<ol class="steps">
   <li>${S('<circle cx="80" cy="56" r="42" fill="#fff" stroke="#16233F" stroke-width="2"/><path d="M80 20v72M44 56h72" stroke="#D5E0EC" stroke-width="1.5"/>')}<p>Flatten a round coffee filter.</p></li>
   <li>${S('<path d="M38 70A42 42 0 0 1 122 70Z" fill="#fff" stroke="#16233F" stroke-width="2"/><path d="M40 40Q80 10 120 40" fill="none" stroke="#E4572E" stroke-width="2.5" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E4572E"/></marker></defs>')}<p>Fold it in half.</p></li>
   <li>${S('<path d="M80 86L52 34A42 42 0 0 1 108 34Z" fill="#fff" stroke="#16233F" stroke-width="2"/><path d="M80 86L42 54M80 86L118 54" stroke="#D5E0EC" stroke-width="2" stroke-dasharray="4 3"/>')}<p>Fold it into three, like a slice of pie.</p></li>
   <li>${S('<path d="M80 86L52 34A42 42 0 0 1 108 34Z" fill="#fff" stroke="#16233F" stroke-width="2"/><path d="M62 52q6 -6 10 2M94 46q-8 -4 -10 6M74 32q6 8 12 0" stroke="#E4572E" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/><g transform="translate(124 70) scale(.8)">'+PROP.scissors()+'</g>')}<p><span class="who">Grown-up</span><br>Snip little shapes along the edges. Your child chooses where.</p></li>
   <li>${S('<g transform="translate(80 56) scale(.95)">'+PROP.paperflake()+'</g>')}<p>Open it up. Count the six arms!</p></li>
-</ol><div class="how"><b>Try this</b> Tape it to a window, or mail it to someone far away, just like Gus.</div></div></article>`});
-PB.push({label:'Project', say:'Make a pinecone bird feeder. One: tie a string to the top of a pinecone. Two: spread sunflower seed butter all over it. Three: roll it in birdseed. Four: hang it on a tree and watch for birds.', html:`<article class="page act"><div class="words"><div class="kicker">Project · 20 minutes</div><h2>Pinecone Bird Feeder</h2><p class="lede">Winter is hard for birds. Make them a snack, like the forest animals in <em>The Mitten</em>.</p><ol class="steps">
+</ol>`;
+const $s_feeder = () => `<ol class="steps">
   <li>${S('<g transform="translate(80 92) scale(1.4)">'+PROP.pinecone()+'</g><path d="M80 22q20 -14 30 6" stroke="#C8A27A" stroke-width="2" fill="none"/>')}<p>Tie a string to the top of a pinecone.</p></li>
   <li>${S('<g transform="translate(70 92) scale(1.4)">'+PROP.pinecone()+'</g><path d="M104 40l30 -24" stroke="#8A94A6" stroke-width="5" stroke-linecap="round"/><ellipse cx="102" cy="42" rx="9" ry="6" fill="#C9A15C" stroke="#16233F" stroke-width="1.5"/>')}<p>Spread sunflower-seed butter all over it. It’s nut-free.</p></li>
   <li>${S('<g transform="translate(80 86) scale(1.4)">'+PROP.pinecone()+'</g>'+Array.from({length:40},(_,i)=>`<circle cx="${58+(i*37)%44}" cy="${44+(i*23)%44}" r="1.8" fill="#E8D29B" stroke="#8B6B2E" stroke-width=".5"/>`).join('')+'<ellipse cx="80" cy="100" rx="56" ry="7" fill="#F2E3C6" stroke="#16233F" stroke-width="1.5"/>')}<p>Roll it in birdseed.</p></li>
   <li>${S('<path d="M10 18Q80 8 150 20" stroke="#6B4226" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M70 14V38" stroke="#C8A27A" stroke-width="2"/><g transform="translate(70 92) scale(1.2)">'+PROP.pinecone()+'</g><g transform="translate(118 66) scale(1.3)">'+PROP.bird()+'</g>')}<p>Hang it on a tree, and watch for birds.</p></li>
-</ol><div class="how"><b>Grown-up job</b> Tie the string and choose a branch that’s easy to see from a window.</div></div></article>`});
+</ol>`;
+PB.push({label:'Craft', say:'Make a six-arm paper snowflake. One: flatten a round coffee filter. Two: fold it in half. Three: fold it into three, like a slice of pie. Four: a grown-up snips little shapes along the edges. Five: open it up. Count the six arms!', html:`<article class="page act"><div class="words"><div class="kicker">Craft · 15 minutes</div><h2>Make Gus’s Six-Arm Snowflake</h2><p class="lede">Just like Gus on page 10. You need a round coffee filter and child-safe scissors.</p>${$s_craft()}<div class="how"><b>Try this</b> Tape it to a window, or mail it to someone far away, just like Gus.</div></div></article>`});
+PB.push({label:'Project', say:'Make a pinecone bird feeder. One: tie a string to the top of a pinecone. Two: spread sunflower seed butter all over it. Three: roll it in birdseed. Four: hang it on a tree and watch for birds.', html:`<article class="page act"><div class="words"><div class="kicker">Project · 20 minutes</div><h2>Pinecone Bird Feeder</h2><p class="lede">Winter is hard for birds. Make them a snack, like the forest animals in <em>The Mitten</em>.</p>${$s_feeder()}<div class="how"><b>Grown-up job</b> Tie the string and choose a branch that’s easy to see from a window.</div></div></article>`});
 const ballSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#16233F" stroke-width="1.4"/><path d="M6 9q3 -3 6 -2" stroke="#D5E0EC" stroke-width="1.5" fill="none"/></svg>`;
 const MATH = [{n:5,ch:[4,5,6]},{n:8,ch:[8,7,9]}];
 const MITTS = [['#E4572E','dots'],['#2F6DB5','stripes'],['#2E8B57','zig'],['#E4572E','dots'],['#2F6DB5','stripes'],['#2E8B57','zig']];
 const MORDER = [0,4,2,3,1,5];
 const mittSvg = (c,p) => `<svg viewBox="-56 -106 104 112"><path d="M-46 0V-70Q-46 -100 -14 -100Q16 -100 18 -70V-58Q26 -70 40 -64Q52 -56 40 -40L22 -20V0Z" fill="${c}" stroke="#16233F" stroke-width="3" stroke-linejoin="round"/><rect x="-50" y="-14" width="76" height="16" rx="4" fill="#fff" stroke="#16233F" stroke-width="2.5"/>${p==='dots'?'<circle cx="-24" cy="-70" r="6" fill="#fff"/><circle cx="-4" cy="-52" r="6" fill="#fff"/><circle cx="-26" cy="-34" r="6" fill="#fff"/>':p==='stripes'?'<path d="M-46 -60H18M-46 -42H22M-46 -26H20" stroke="#fff" stroke-width="6"/>':'<path d="M-40 -60l8 8 8 -8 8 8 8 -8 8 8M-40 -36l8 8 8 -8 8 8 8 -8 8 8" stroke="#fff" stroke-width="4" fill="none"/>'}</svg>`;
 PB.push({label:'Math', say:'Count the snowballs, then tap the number. Then find the mittens that match. Tap two mittens that look the same.', html:`<article class="page act"><div class="words"><div class="kicker">Math</div><h2>Count and match</h2><div class="grid2">${MATH.map((m,i)=>`<div class="card"><h3>How many snowballs?</h3><div class="balls">${Array.from({length:m.n},()=>ballSvg).join('')}</div><div class="choices">${m.ch.map(c=>`<button data-count="${c===m.n?1:0}">${c}</button>`).join('')}</div></div>`).join('')}</div><div class="card"><h3>Find the pairs</h3><p style="margin:0">Tap two mittens that match.</p><div class="mittens" id="mittens">${MORDER.map(i=>`<button data-mitt="${MITTS.at(i)[1]}" aria-pressed="false" aria-label="${MITTS.at(i)[1]} mitten">${mittSvg(MITTS.at(i)[0],MITTS.at(i)[1])}</button>`).join('')}</div><div class="status" id="mitt-status">3 pairs to find</div></div></div></article>`});
-PB.push({label:'Maze', say:'Help Gus take his letter to the mailbox. Draw a line with your finger.', html:`<article class="page act"><div class="words"><div class="kicker">Puzzle</div><h2>Help Gus to the mailbox</h2><p class="lede">Draw a line with your finger from Gus to the mailbox.</p><div style="max-width:560px;width:100%">${drawPad('maze', maze({id:'glow-dec-maze',goal:'mailbox',start:'gus'},'little'), {label:'Maze drawing area'})}</div></div></article>`});
+PB.push({label:'Maze', say:'Help Gus take his letter to the mailbox. Draw a line with your finger.', html:`<article class="page act"><div class="words"><div class="kicker">Puzzle</div><h2>Help Gus to the mailbox</h2><p class="lede">Draw a line with your finger from Gus to the mailbox.</p><div style="max-width:620px;width:100%;margin:0 auto">${drawPad('maze', maze({id:'glow-dec-maze',goal:'mailbox',start:'gus'},'little'), {label:'Maze drawing area'})}</div></div></article>`});
 const HIDE = [[62,250,.32,-12],[150,120,.26,20],[318,92,.24,-30],[250,262,.3,8],[34,140,.22,25],[362,214,.28,-8]];
-PB.push({label:'Hidden mittens', say:'Find six mittens hidden in the snowy forest. Tap each one you find.', html:`<article class="page act"><div class="words"><div class="kicker">Puzzle</div><h2>Find 6 hidden mittens</h2><p class="lede">They dropped in the snowy forest. Tap each one you find.</p><div class="hunt"><svg viewBox="0 0 400 300" role="img" aria-label="Snowy forest with hidden mittens">${bg({bg:'forest',seed:80})}${pine(250,160,.6)}${pine(120,250,.7)}${HIDE.map(([x,y,s,r],i)=>`<g class="hm" data-hm="${i}" transform="translate(${x} ${y})"><circle class="ring" r="22" fill="transparent" stroke="transparent"/><g transform="rotate(${r}) scale(${s})"><path d="M-46 0V-70Q-46 -100 -14 -100Q16 -100 18 -70V-58Q26 -70 40 -64Q52 -56 40 -40L22 -20V0Z" transform="translate(14 50)" fill="${['#F3B7AE','#BFD8F2','#F6E7A6','#C7E7C9','#E5D4F2','#F3B7AE'].at(i)}" stroke="#7A8AA3" stroke-width="3"/></g></g>`).join('')}</svg></div><div class="status" id="hunt-status">0 of 6 found</div></div></article>`});
+const huntSvg = (key) => `<svg viewBox="0 0 400 300" role="img" aria-label="Snowy forest with hidden mittens">${bg({bg:'forest',seed:80})}${pine(250,160,.6)}${pine(120,250,.7)}${HIDE.map(([x,y,s,r],i)=>`<g class="hm${key?' found':''}" data-hm="${i}" transform="translate(${x} ${y})"><circle class="ring" r="22" fill="transparent" stroke="transparent"/><g transform="rotate(${r}) scale(${s})"><path d="M-46 0V-70Q-46 -100 -14 -100Q16 -100 18 -70V-58Q26 -70 40 -64Q52 -56 40 -40L22 -20V0Z" transform="translate(14 50)" fill="${['#F3B7AE','#BFD8F2','#F6E7A6','#C7E7C9','#E5D4F2','#F3B7AE'].at(i)}" stroke="#7A8AA3" stroke-width="3"/></g></g>`).join('')}</svg>`;
+PB.push({label:'Hidden mittens', say:'Find six mittens hidden in the snowy forest. Tap each one you find.', html:`<article class="page act"><div class="words"><div class="kicker">Puzzle</div><h2>Find 6 hidden mittens</h2><p class="lede">They dropped in the snowy forest. Tap each one you find.</p><div class="hunt">${huntSvg(false)}</div><div class="status" id="hunt-status">0 of 6 found</div></div></article>`});
 const traceSvg = `<svg viewBox="0 0 600 200"><path d="M0 40H600M0 160H600" stroke="#5C7CB8" stroke-width="2"/><path d="M0 100H600" stroke="#E88E8E" stroke-width="2" stroke-dasharray="10 8"/><text x="40" y="156" font-family="Baloo 2,sans-serif" font-weight="700" font-size="150" letter-spacing="30" fill="none" stroke="#9AA6BE" stroke-width="3" stroke-dasharray="7 7">SNOW</text></svg>`;
 PB.push({label:'Trace and draw', say:'Trace the word snow with your finger. Then draw your own snowman.', html:`<article class="page act"><div class="words"><div class="kicker">Write and draw</div><h2>Trace SNOW, then draw a snowman</h2><div class="grid2"><div style="display:grid;gap:10px">${drawPad('trace', traceSvg, {label:'Tracing area'})}</div><div style="display:grid;gap:10px">${drawPad('snowman', '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#F7FAFE"/><path d="M0 240Q200 226 400 240V300H0Z" fill="#EAF3FB"/></svg>', {label:'Drawing area'})}</div></div></div></article>`});
 const COLOR_PAGE = () => `<rect class="c" x="2" y="2" width="396" height="396"/><circle class="c" cx="320" cy="70" r="36"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path class="o" d="M${320+46*Math.cos(a)} ${70+46*Math.sin(a)}L${320+58*Math.cos(a)} ${70+58*Math.sin(a)}"/>`}).join('')}<rect class="c" x="70" y="120" width="190" height="170"/><rect class="c" x="82" y="132" width="78" height="68"/><rect class="c" x="170" y="132" width="78" height="68"/><rect class="c" x="82" y="210" width="78" height="68"/><rect class="c" x="170" y="210" width="78" height="68"/><path class="c" d="M60 112H270V124H60Z"/><path class="c" d="M60 112Q40 200 60 300H74V112Z"/><path class="c" d="M270 112Q290 200 270 300H256V112Z"/><g transform="translate(165 200) scale(1.1)">${PROP.paperflake().replace(/fill="#fff"/g,'class="c"').replace(/fill="#EAF3FB"/g,'class="c"')}</g><path class="o" d="M165 120V150"/><rect class="c" x="290" y="300" width="70" height="70"/><path class="c" d="M300 300Q300 240 326 250Q340 200 352 250Q370 240 360 300Z"/><rect class="c" x="2" y="350" width="396" height="48"/>`;
-PB.push({label:'Coloring', say:'Color Grandma’s sunny window. Pick a color, then tap a shape.', html:`<article class="page act"><div class="words"><div class="kicker">Coloring</div><h2>Grandma’s sunny window</h2><p class="lede">Pick a color, then tap a shape. White works as an eraser.</p><div class="drawtools" id="cpal">${['#F4B400','#FFE14D','#E4572E','#F28C38','#2E8B57','#8CCB6A','#2F6DB5','#7FB2E5','#9B6BC9','#8B5A3C','#FFFFFF'].map((c,i)=>`<button class="swatch" data-fill="${c}" style="background:${c}" aria-label="Color" aria-pressed="${i===0}"></button>`).join('')}<button class="pill small" data-clearcolor="1">Start again</button></div><div class="cpage" style="max-width:620px"><svg viewBox="0 0 400 400" role="img" aria-label="Coloring page">${COLOR_PAGE()}</svg></div></div></article>`});
-PB.push({label:'Books', say:'Two books to read this month: The Snowy Day by Ezra Jack Keats, and The Mitten by Jan Brett.', html:`<article class="page act"><div class="words"><div class="kicker">Books to read</div><h2>Two books for snowy days</h2><p class="lede">Free to borrow with a library card, or find them at a bookstore.</p><div class="bookcards">${[['The Snowy Day','Ezra Jack Keats',1962,'Picture book','Peter explores his neighborhood after the first big snow. A Caldecott Medal winner.','#E4572E'],['The Mitten','Jan Brett',1989,'Picture book','The Ukrainian folktale you just read, with detailed borders that show what happens next.','#2F6DB5']].map(([t,a,y,k,w,c])=>`<div class="book">${bookCover(t,c)}<div><span class="tag">${k}</span><h3 style="margin-top:6px">${t}</h3><div class="by">${a} · ${y}</div><p>${w}</p></div></div>`).join('')}</div><div class="how"><b>Library tip</b> If your branch doesn’t have it, ask a librarian to place a hold. Many libraries lend e-books through the Libby app.</div></div></article>`});
-PB.push({label:'You did it', say:'You finished the Snowflake Playbook! The next Storybook arrives on January 1.', html:`<article class="page act"><div class="words fin"><div class="kicker">The end</div>${art({bg:'snowday',seed:99,ch:[{w:'pari',x:90,m:'laugh',a:'up',scarf:1},{w:'gajju',x:200,m:'laugh',a:'up',scarf:1},{w:'bablu',x:310,m:'laugh',a:'wave',f:1,scarf:1}],alt:'Everyone celebrating'}).replace('<svg ','<svg style="max-width:560px;width:100%;border-radius:18px" ')}<h2>You finished the Playbook!</h2><p class="lede">How did you like it?</p>${FACES('play')}<div class="how"><b>Coming January 1</b> A new Storybook with Gus, Pia, Ben and Professor Hoot.</div></div></article>`});
+PB.push({label:'Coloring', say:'Color Grandma’s sunny window. Pick a color, then tap a shape.', html:`<article class="page act"><div class="words"><div class="kicker">Coloring</div><h2>Grandma’s sunny window</h2><p class="lede">Pick a color, then tap a shape. White works as an eraser.</p><div class="drawtools" id="cpal">${['#F4B400','#FFE14D','#E4572E','#F28C38','#2E8B57','#8CCB6A','#2F6DB5','#7FB2E5','#9B6BC9','#8B5A3C','#FFFFFF'].map((c,i)=>`<button class="swatch" data-fill="${c}" style="background:${c}" aria-label="Color" aria-pressed="${i===0}"></button>`).join('')}<button class="pill small" data-clearcolor="1">Start again</button></div><div class="cpage" style="max-width:640px;width:100%;margin:0 auto"><svg viewBox="0 0 400 400" role="img" aria-label="Coloring page">${COLOR_PAGE()}</svg></div></div></article>`});
+const BOOKPICKS = [['The Snowy Day','Ezra Jack Keats',1962,'Picture book','Peter explores his neighborhood after the first big snow. A Caldecott Medal winner.','#E4572E'],['The Mitten','Jan Brett',1989,'Picture book','The Ukrainian folktale you just read, with detailed borders that show what happens next.','#2F6DB5']];
+PB.push({label:'Books', say:'Two books to read this month: The Snowy Day by Ezra Jack Keats, and The Mitten by Jan Brett.', html:`<article class="page act"><div class="words"><div class="kicker">Books to read</div><h2>Two books for snowy days</h2><p class="lede">Free to borrow with a library card, or find them at a bookstore.</p><div class="bookcards">${BOOKPICKS.map(([t,a,y,k,w,c])=>`<div class="book">${bookCover(t,c)}<div><span class="tag">${k}</span><h3 style="margin-top:6px">${t}</h3><div class="by">${a} · ${y}</div><p>${w}</p></div></div>`).join('')}</div><div class="how"><b>Library tip</b> If your branch doesn’t have it, ask a librarian to place a hold. Many libraries lend e-books through the Libby app.</div></div></article>`});
+PB.push({label:'You did it', say:'You finished the Snowflake Playbook! The next Storybook arrives on January 1.', html:`<article class="page act"><div class="words fin"><div class="kicker">The end</div>${art({bg:'snowday',seed:99,ch:[{w:'pari',x:90,m:'laugh',a:'up',scarf:1},{w:'gajju',x:200,m:'laugh',a:'up',scarf:1},{w:'bablu',x:310,m:'laugh',a:'wave',f:1,scarf:1}],alt:'Everyone celebrating'}).replace('<svg ','<svg style="max-width:720px;width:100%;border-radius:18px;display:block;margin:0 auto" ')}<h2>You finished the Playbook!</h2><p class="lede">How did you like it?</p>${FACES('play')}<div class="how"><b>Coming January 1</b> A new Storybook with Gus, Pia, Ben and Professor Hoot.</div></div></article>`});
 
 /* =====================================================================
-   READER
+   PRINT EDITION: fixed US Letter pages (816 x 1056) for each book
    ===================================================================== */
-const BOOKS = {story:SB, play:PB};
-const state = { book:'story', page:0 };
-try{ const s=JSON.parse(localStorage.getItem('glow-dec')||'{}'); if(s.book in BOOKS){ state.book=s.book; state.page=Math.min(s.page||0, BOOKS[s.book].length-1); } }catch(e){}
-if(location.hash==='#playbook'){ state.book='play'; } else if(location.hash==='#storybook'){ state.book='story'; }
+const P_FOOT = (book, n) => `<div class="pf"><span>firefly glow · ${book.title} · ages 4–6</span><span>${n}</span></div>`;
+const pPage = (book, n, inner, cls='') => `<section class="pg ${cls}"><div class="pb">${inner}</div>${P_FOOT(book,n)}</section>`;
+const pHead = (kicker, title) => `<div class="ph"><span class="k">${kicker}</span><h2>${title}</h2></div>`;
+const pCover = (book, artCfg, chips) => `<section class="pg cv"><div class="cv-top"><div class="cv-name">firefly <em>glow</em></div><div class="cv-meta">${book.kind==='story'?'Storybook':'Playbook'}<br>${book.dateLabel}</div></div><div class="cv-art">${art(artCfg)}</div><div class="cv-bot"><div><div class="eyb">Ages 4–6 · Pre-K–1st</div><div class="th">${book.title}</div><div class="cv-in">${chips.map(c=>`<span>${c}</span>`).join('')}</div></div><div class="cv-age">Ages<br>4–6</div></div></section>`;
+const pBack = (artCfg, next) => `<section class="pg bk"><div class="bk-art">${art(artCfg).replace('<svg ','<svg preserveAspectRatio="xMidYMax slice" ')}</div><div class="bk-in"><div class="eyb" style="color:#FFE14D">Coming next</div><h2>${next}</h2><p style="margin:0;font-size:17px;max-width:52ch">Firefly Glow arrives twice a month: a Storybook on the 1st and a Playbook on the 15th.</p><div class="own"><div>This book belongs to:</div><div>My favorite page was:</div></div><div style="font:800 46px var(--f-display);color:#FFE14D;letter-spacing:-1px">firefly glow</div></div></section>`;
+const pStory = (book, n, pg) => pPage(book, n, `<div class="partt">${pg.split ? splitArt(pg.split[0], pg.split[1]) : art(pg.art)}</div><div class="ptext">${sp(pg.text)}</div>`, 'storypg');
+const pTitle = (book, n, artCfg, kicker, title, note) => pPage(book, n, `<div class="partt">${art(artCfg)}</div><div class="ptitle"><div class="kicker">${kicker}</div><h2>${title}</h2><p>${note}</p></div>`, 'storypg');
+const pLines = (k) => Array.from({length:k},()=>'<div class="wl"></div>').join('');
+const pDraw = (label, h) => `<div class="pdraw" style="${h?`height:${h}px`:'flex:1'}">${label}</div>`;
+
+function storybookPrint(book){
+  const P=[]; let n=1;
+  P.push(pCover(book, {bg:'snowday', seed:21, house:1, ch:[{w:'pari',x:70,m:'laugh',a:'up',scarf:1},{w:'gajju',x:180,m:'happy',a:'up',scarf:1},{w:'bablu',x:300,m:'laugh',a:'wave',f:1,scarf:1}], top:[['flake',243,166,.45]]}, ['Gus and the Snowflake','The Mitten','Snow Day Counting'])); n++;
+  P.push(pTitle(book, n++, {bg:'close',seed:30,top:[['flake',200,150,2.2]]}, 'Story · 12 pages', 'Gus and the Snowflake', 'Join in when you see the red words: <span class="join">Plip! Gone.</span>'));
+  STORY.forEach(pg=>P.push(pStory(book, n++, pg)));
+  P.push(pTitle(book, n++, {bg:'forest',seed:40,props:[['mitten',200,262,1.6,{heads:['mouse','rabbit','bear']}]]}, 'A story from Ukraine · 6 pages', 'The Mitten', 'People in Ukraine have told this story for hundreds of years. Say the knock-knock question together every time.'));
+  MITTEN.forEach(pg=>P.push(pStory(book, n++, pg)));
+  P.push(pPage(book, n++, `<div class="partt">${art({bg:'close',seed:50,ch:[{w:'pari',x:130,s:1.25,m:'laugh',scarf:1},{w:'gajju',x:290,m:'laugh',scarf:1}],top:[['flake',130,144,.22],['flake',119,280,.2],['flake',142,280,.2],['flake',130,100,.22],['flake',100,214,.2],['flake',338,252,.2],['flake',346,262,.16],['flake',352,272,.14]]})}</div><div class="ptext"><div class="kicker">Poem · count on your fingers</div><p>One little snowflake lands on my <b>nose</b>,<br>Two little snowflakes land on my <b>toes</b>.<br>Three on my hat, so soft and white,<br>Four on my mitten, hold on tight!<br>Five on Gus’s trunk, all in a row...<br>${J('AH-CHOO!')} Look out! Here comes the snow!</p></div>`, 'storypg'));
+  P.push(pPage(book, n++, pHead('After the stories','Circle the right picture') + `<div class="pq">${QS.map(([q,ch,ok],i)=>`<div class="qp"><div class="qt"><span class="qn">${i+1}</span>${esc(q)}</div><div class="picks">${ch.map(c=>`<span class="pick">${c.n!=null?`<b>${c.n}</b>`:Q[c.k]}</span>`).join('')}</div></div>`).join('')}</div><div class="prow"><b>How did you like the stories? Color a face.</b>${FACES('p').replace(/<button[^>]*>/g,'<span>').replace(/<\/button>/g,'</span>')}</div>${pDraw('Draw your favorite part of the story')}`));
+  P.push(pPage(book, n++, pHead('After the stories','Professor Hoot’s words') + `<div class="pwords">${[['melt','when ice gets warm and turns back into water','drop'],['sparkle','to shine with tiny flashes of light','star'],['stretch','to get longer or bigger without breaking','mitten']].map(([w,d,k])=>`<div>${Q[k]}<b>${w}</b><span>${d}</span></div>`).join('')}</div><div class="pbox"><h3>Talk about it</h3><p>Why did the real snowflakes melt, but the paper one didn’t?</p><p>Who would you send something special to?</p></div>${pDraw('Draw something you would send to someone far away')}`));
+  P.push(pPage(book, n++, pHead('For grown-ups','Reading tips for this book') + `<ul class="ptips"><li>Pause before each <span class="join">Plip! Gone.</span> and let your child say it.</li><li>On the snowflake page, count the six arms together on your fingers.</li><li>In <em>The Mitten</em>, let your child do the animal voices, and act out the <span class="join">POP!</span></li><li>Talk about what melts in your home: ice cubes, butter, a snowman.</li><li>The paper snowflake from the story is the craft in the Playbook on December 15.</li></ul><div class="pbox"><h3>What your child practises</h3><p>Listening and joining in (rhyme, repetition), counting to 6, new words (<em>melt, sparkle, stretch</em>), and talking about feelings: Gus is sad, then proud.</p></div>${pDraw('Notes')}`));
+  P.push(pPage(book, n++, pHead('Your turn','My snowy picture') + `<p class="plede">Draw Gus, Pia and Ben playing in the snow. What are they building?</p>${pDraw('')}`));
+  P.push(pPage(book, n++, pHead('Grown-ups','Answer key') + `<ol class="pans">${['In his pocket','A sneeze','Six','The beetle'].map((a,i)=>`<li><b>${esc(QS[i][0])}</b><br>${a}</li>`).join('')}</ol>`));
+  P.push(pBack({bg:'snowday',seed:99,ch:[{w:'pari',x:90,m:'laugh',a:'up',scarf:1},{w:'gajju',x:200,m:'laugh',a:'up',scarf:1},{w:'bablu',x:310,m:'laugh',a:'wave',f:1,scarf:1}]}, 'The Snowflake Playbook · December 15'));
+  return P;
+}
+function playbookPrint(book){
+  const P=[]; let n=1;
+  P.push(pCover(book, {bg:'snowday',seed:61,ch:[{w:'gajju',x:150,m:'laugh',a:'up',scarf:1},{w:'pari',x:300,m:'happy',a:'wave',f:1,scarf:1}],props:[['snowman',232,286,1,'nose']]}, ['Comic','Melting race','Paper snowflake','Bird feeder','Games','Coloring'])); n++;
+  P.push(pPage(book, n++, pHead('Get ready','What you’ll need this time') + `<p class="plede">Gather these before you start. Most are already in your kitchen.</p><ul class="ptips"><li><b>Melting race:</b> 3 ice cubes, a plate, a sunny window, a towel</li><li><b>Paper snowflake:</b> a round coffee filter, child-safe scissors</li><li><b>Bird feeder:</b> a pinecone, sunflower-seed butter (nut-free), birdseed, string</li><li><b>Everything else:</b> crayons or markers and a pencil</li></ul><div class="pbox"><h3>Grown-up jobs</h3><p>Cutting the snowflake shapes, tying the feeder string, and choosing a branch to hang it on.</p></div>${pDraw('Draw what you think a winter bird looks like')}`));
+  P.push(pPage(book, n++, pHead('Comic','Gus Builds a Snowman') + `<div class="strip" style="flex:none">${[
+    {bg:'snowday',seed:71,ch:[{w:'gajju',x:150,m:'happy'}],props:[['snowman',270,286,1,'base']],b:[['Roll, roll, roll!',46,8,'l']]},
+    {bg:'snowday',seed:72,ch:[{w:'gajju',x:130,m:'laugh',a:'up'}],props:[['snowman',270,286,1,'nose']],b:[['Perfect!',10,8,'r']]},
+    {bg:'snowday',seed:73,ch:[{w:'gajju',x:130,m:'think',a:'up'}],props:[['snowman',270,286,1,'nose']],b:[['My trunk tickles...',4,8,'l','think',44]]},
+    {bg:'snowday',seed:74,ch:[{w:'gajju',x:130,m:'shout',a:'up'},{w:'pari',x:350,m:'laugh',f:1}],props:[['snowman',262,286,1,'full']],top:[['carrot',300,90,2]],b:[['AH-CHOO!',4,6,'r','shout'],['Gus!',70,30,'r']]}
+  ].map(panel).join('')}</div><p class="plede">Tell the story in your own words. What happened to the carrot?</p>${pDraw('Draw what Gus does next')}`));
+  P.push(pPage(book, n++, pHead('Science','The Melting Race') + `<p class="plede">Put 3 ice cubes in 3 places. Which will melt first? <b>Circle your guess.</b></p><div class="pplaces">${[['plate','On a plate'],['hand','In your hand'],['window','On a sunny windowsill']].map(([k,l])=>`<div>${placeArt[k]}<span>${l}</span></div>`).join('')}</div><table class="ptable"><thead><tr><th>Check every 5 minutes</th><th>Plate</th><th>Hand</th><th>Window</th></tr></thead><tbody>${['Start','5 minutes','10 minutes','15 minutes'].map(r=>`<tr><td>${r}</td><td></td><td></td><td></td></tr>`).join('')}</tbody></table><p class="note">Draw a little ice cube in each box: big, small, or just water.</p><div class="pbox"><h3>Hoot says</h3><p>Warm things melt ice. The warmest place wins the race!</p></div>${pDraw('Draw the winner of your melting race')}`));
+  P.push(pPage(book, n++, pHead('Craft · 15 minutes','Gus’s Six-Arm Snowflake') + `<p class="plede">Just like Gus on page 10 of the Storybook. You need a round coffee filter and child-safe scissors.</p>${$s_craft()}<div class="pbox"><h3>Try this</h3><p>Tape it to a window, or mail it to someone far away, just like Gus.</p></div>${pDraw('Who will you give your snowflake to? Draw them here')}`));
+  P.push(pPage(book, n++, pHead('Project · 20 minutes','Pinecone Bird Feeder') + `<p class="plede">Winter is hard for birds. Make them a snack, like the forest animals in <em>The Mitten</em>.</p>${$s_feeder()}<div class="pbox"><h3>Grown-up job</h3><p>Tie the string and choose a branch that’s easy to see from a window. Count the birds that visit!</p></div><div class="pbox" style="flex:1;display:flex;flex-direction:column"><h3>Bird tally: make a mark for every bird you see</h3><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px">${['Day 1','Day 2','Day 3'].map(d=>`<div style="border:2px dashed #A9BCDD;border-radius:12px;padding:8px;font-weight:600">${d}</div>`).join('')}</div></div>`));
+  P.push(pPage(book, n++, pHead('Math','Count and match') + `<div class="pcount">${MATH.map(m=>`<div class="pbox"><h3>How many snowballs? Circle the number.</h3><div class="balls">${Array.from({length:m.n},()=>ballSvg).join('')}</div><div class="choices">${m.ch.map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('')}</div><div class="pbox"><h3>Draw a line between the mittens that match.</h3><div class="pmatch"><div>${[0,1,2].map(i=>mittSvg(MITTS.at(i)[0],MITTS.at(i)[1])).join('')}</div><div class="dots">${[0,1,2].map(()=>'<i></i><i></i>').join('')}</div><div>${[1,2,0].map(i=>mittSvg(MITTS.at(i)[0],MITTS.at(i)[1])).join('')}</div></div></div>${pDraw('Draw 6 snowballs, then count them')}`));
+  P.push(pPage(book, n++, pHead('Puzzle','Help Gus to the mailbox') + `<p class="plede">Draw a line from Gus to the mailbox.</p><div class="pmaze">${maze({id:'glow-dec-maze',goal:'mailbox',start:'gus'},'little')}</div>`));
+  P.push(pPage(book, n++, pHead('Puzzle','Find 6 hidden mittens') + `<p class="plede">Circle each mitten you find, then color a box below.</p><div class="phunt grow">${huntSvg(false)}</div><div class="pchecks">${Array.from({length:6},()=>'<span></span>').join('')}</div>`));
+  P.push(pPage(book, n++, pHead('Write and draw','Trace SNOW, then draw a snowman') + `<div class="ptrace">${traceSvg}${traceSvg}</div>${pDraw('Draw your snowman here')}`));
+  P.push(pPage(book, n++, pHead('Coloring','Grandma’s sunny window') + `<div class="pcolor"><svg viewBox="0 0 400 400">${COLOR_PAGE()}</svg></div>`));
+  P.push(pPage(book, n++, pHead('Your turn','Make your own comic') + `<p class="plede">Draw what Gus, Pia and Ben do in the snow tomorrow.</p><div class="mycomic">${'<div></div>'.repeat(4)}</div>`));
+  P.push(pPage(book, n++, pHead('Design','Design your own snowflakes') + `<p class="plede">Every snowflake has 6 arms. Draw your own snowflake in each circle. Which one would you send to Grandma?</p><div class="pflakes">${Array.from({length:6},()=>`<svg viewBox="-60 -60 120 120"><circle r="56" fill="#fff" stroke="#A9BCDD" stroke-width="2"/>${[0,60,120,180,240,300].map(a=>`<path d="M0 0V-50" transform="rotate(${a})" stroke="#E1E8F1" stroke-width="1.5" stroke-dasharray="3 3"/>`).join('')}</svg>`).join('')}</div>`));
+  P.push(pPage(book, n++, pHead('Books','Two books for snowy days') + `<div class="pbooks">${BOOKPICKS.map(([t,a,y,k,w,c])=>`<div class="book">${bookCover(t,c)}<div><span class="tag">${k}</span><h3 style="margin-top:6px">${t}</h3><div class="by">${a} · ${y}</div><p>${w}</p><p class="note">☐ We read it!</p></div></div>`).join('')}</div><div class="pbox"><h3>Library tip</h3><p>Free to borrow with a library card. If your branch doesn’t have it, ask a librarian to place a hold. Many libraries lend e-books through the Libby app.</p></div>${pDraw('Draw your favorite page from a book you read')}`));
+  P.push(pPage(book, n++, pHead('Grown-ups','Answer key') + `<div class="pkey"><div class="pbox"><h3>Math</h3><p>Snowballs: 5 and 8. Mittens: red dots, blue stripes and green zigzags make three pairs.</p></div><div class="pbox"><h3>Maze</h3><div class="pmaze key">${maze({id:'glow-dec-maze',goal:'mailbox',start:'gus'},'little')}</div></div><div class="pbox" style="grid-column:1/-1"><h3>Hidden mittens</h3><div class="phunt">${huntSvg(true)}</div></div></div>`));
+  P.push(pBack({bg:'snowday',seed:98,ch:[{w:'pari',x:90,m:'laugh',a:'up',scarf:1},{w:'gajju',x:200,m:'laugh',a:'up',scarf:1},{w:'bablu',x:310,m:'laugh',a:'wave',f:1,scarf:1}]}, 'A new Storybook · January 1'));
+  return P;
+}
+
+/* =====================================================================
+   LIBRARY: every book, newest first. Add new books here twice a month.
+   ===================================================================== */
+const LIBRARY = [
+  {id:'2026-12a', kind:'story', date:'2026-12-01', dateLabel:'December 1, 2026', month:'December 2026', title:'The Snowflake Storybook', blurb:'Gus tries to keep a snowflake for his grandma, a winter tale from Ukraine, and a counting rhyme.', cover:{bg:'snowday', seed:21, house:1, ch:[{w:'pari',x:70,m:'laugh',a:'up',scarf:1},{w:'gajju',x:180,m:'happy',a:'up',scarf:1},{w:'bablu',x:300,m:'laugh',a:'wave',f:1,scarf:1}], top:[['flake',243,166,.45]]}, pages:()=>SB, print:storybookPrint},
+  {id:'2026-12b', kind:'play', date:'2026-12-15', dateLabel:'December 15, 2026', month:'December 2026', title:'The Snowflake Playbook', blurb:'A snowman comic, a melting race, Gus’s paper snowflake, a bird feeder, games and coloring.', cover:{bg:'snowday',seed:61,ch:[{w:'gajju',x:150,m:'laugh',a:'up',scarf:1},{w:'pari',x:300,m:'happy',a:'wave',f:1,scarf:1}],props:[['snowman',232,286,1,'nose']]}, pages:()=>PB, print:playbookPrint}
+];
+const NEXT_BOOK = {dateLabel:'January 1, 2027', title:'A new Storybook', blurb:'Gus, Pia, Ben and Professor Hoot are back with a new story.'};
+const CLASSIC = [['2026-11','November 2026','Lights & Shadows','#D96A2B'],['2026-10','October 2026','Moon & Stars','#3B3F93'],['2026-09','September 2026','Seeds & Sprouts','#3E9B54'],['2026-08','August 2026','Rain & Rivers','#3E84C7']];
+const SITE = 'https://senthilthyagarajan.github.io/Firefly/';
+
+/* =====================================================================
+   APP: library · reader · print view, routed on the hash
+   ===================================================================== */
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const EMBEDDED = (()=>{ try{ return window.top!==window; }catch(e){ return true; } })();
+const canPrint = () => NATIVE || !EMBEDDED;
+function doPrint(){
+  if(NATIVE){ const C=window.Capacitor, o={jobName:document.title}; const Pl=(C.Plugins&&C.Plugins.FireflyPrint)||(C.registerPlugin&&C.registerPlugin('FireflyPrint')); if(Pl&&Pl.print) Pl.print(o); else if(C.nativePromise) C.nativePromise('FireflyPrint','print',o); return; }
+  window.print();
+}
+if('serviceWorker' in navigator && !NATIVE && !EMBEDDED && /^https?:$/.test(location.protocol) && !location.pathname.includes('/classic/')){
+  window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+const today = new Date().toISOString().slice(0,10);
+const isOut = b => b.date <= today;
+const bookById = id => LIBRARY.find(b=>b.id===id);
 const $s = $('#stage');
+const state = { view:'library', book:null, page:0 };
+const pos = (()=>{ try{ return JSON.parse(localStorage.getItem('glow-pos')||'{}'); }catch(e){ return {}; } })();
+const savePos = () => { try{ localStorage.setItem('glow-pos', JSON.stringify(pos)); }catch(e){} };
 let pen = {};
-function save(){ try{ localStorage.setItem('glow-dec', JSON.stringify(state)); }catch(e){} }
 function stopSpeech(){ try{ speechSynthesis.cancel(); }catch(e){} document.querySelectorAll('[data-read]').forEach(b=>b.setAttribute('aria-pressed','false')); }
 function speak(text, btn){
-  try{
-    if(!('speechSynthesis' in window)) throw 0;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.rate = .88; u.pitch = 1.05; u.lang = 'en-US';
-    if(btn){ btn.setAttribute('aria-pressed','true'); u.onend = u.onerror = () => btn.setAttribute('aria-pressed','false'); }
-    speechSynthesis.speak(u);
-  }catch(e){ if(btn){ btn.textContent = 'Read-aloud isn’t available in this browser'; } }
+  try{ if(!('speechSynthesis' in window)) throw 0; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.rate=.88; u.pitch=1.05; u.lang='en-US';
+    if(btn){ btn.setAttribute('aria-pressed','true'); u.onend=u.onerror=()=>btn.setAttribute('aria-pressed','false'); } speechSynthesis.speak(u);
+  }catch(e){ if(btn) btn.textContent='Read-aloud isn’t available in this browser'; }
+}
+function bookCard(b, big){
+  const out=isOut(b);
+  return `<a class="bcard ${big?'big':''}" href="#read-${b.id}"><div class="bcover ${b.kind}"><div class="bc-top"><span>firefly <em>glow</em></span><span>${b.kind==='story'?'Storybook':'Playbook'}</span></div>${art(b.cover)}<div class="bc-title">${b.title}</div></div><div class="bmeta"><div class="bdate">${b.dateLabel}${out?'':' · <span class="soonpill">Preview</span>'}</div>${big?`<p>${b.blurb}</p>`:''}<div class="bactions"><span class="pill small">Read</span>${canPrint()||true?`<span class="pill small ghost" data-printlink="${b.id}">Print edition</span>`:''}</div></div></a>`;
+}
+function viewLibrary(){
+  const sorted=[...LIBRARY].sort((a,b)=>b.date.localeCompare(a.date));
+  const released=sorted.filter(isOut);
+  const newest = (released.length?released:sorted).slice(0,2).sort((a,b)=>a.date.localeCompare(b.date));
+  const older=sorted.filter(b=>!newest.includes(b));
+  const months=[...new Set(older.map(b=>b.month))];
+  const days=Math.max(0,Math.ceil((Date.parse('2027-01-01')-Date.now())/864e5));
+  return `<section class="lib-hero"><div><div class="kicker">Firefly Glow · Ages 4–6 · Pre-K to 1st grade</div><h1>Two new books every month</h1><p>A <b>Storybook</b> on the 1st to read together, and a <b>Playbook</b> on the 15th full of things to make and play. Read on screen with read-aloud, or print at home.</p></div><div class="editions" aria-label="Editions"><span class="ed on">Glow <small>Ages 4–6</small></span><span class="ed">Spark <small>Ages 7–8 · coming 2027</small></span><span class="ed">Blaze <small>Ages 9–10 · coming 2027</small></span></div></section>
+  <h2 class="lib-h">This month</h2><div class="lib-now">${newest.map(b=>bookCard(b,true)).join('')}</div>
+  <div class="nextbook"><div class="days">${days}</div><div><b>days until ${NEXT_BOOK.title}</b><br>${NEXT_BOOK.dateLabel}. ${NEXT_BOOK.blurb}</div></div>
+  <h2 class="lib-h">Archive</h2>${months.map(m=>`<h3 class="lib-m">${m}</h3><div class="lib-grid">${older.filter(b=>b.month===m).sort((a,b)=>a.date.localeCompare(b.date)).map(b=>bookCard(b,false)).join('')}</div>`).join('')}
+  <h3 class="lib-m">Earlier issues · monthly format</h3><p class="lib-note">Before December, Firefly came out once a month for all ages. These issues are still free to read and print.</p><div class="lib-grid classic">${CLASSIC.map(([id,m,t,c])=>`<a class="ccard" href="${EMBEDDED?SITE:''}classic/#issue-${id}" ${EMBEDDED?'target="_blank" rel="noopener"':''} style="--c:${c}"><b>${t}</b><span>${m}</span></a>`).join('')}</div>
+  <section class="lib-print"><h2 class="lib-h">Print it</h2><p>Every book has a print edition: full-size US Letter pages laid out like a real magazine, with an answer key at the back. Open a book’s <b>Print edition</b>, then use your browser’s Print (or the Print button in the app). For a stapled magazine, the same files work with home booklet printing or online printers like Lulu.</p></section>`;
+}
+function viewReader(b){
+  const pages=b.pages(); const p=pages[state.page];
+  return `<div class="readbar"><a class="pill small" href="#library">← Library</a><span class="rb-title">${b.title} <small>${b.dateLabel}</small></span><a class="pill small ghost" href="#print-${b.id}">Print edition</a></div>${p.html}`;
+}
+function viewPrint(b){
+  const pages=b.print(b);
+  return `<div class="pvbar"><a href="#read-${b.id}">← Back to the book</a><span>${b.title} · print edition · ${pages.length} US Letter pages</span>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
+}
+function fitPrint(){ const pv=document.querySelector('.pv'), w=document.querySelector('.pvwrap'); if(!pv||!w) return; pv.style.transform=''; w.style.height=''; w.style.width='';
+  const s=Math.min(1,(document.documentElement.clientWidth-24)/816); if(s<1){ pv.style.transform=`scale(${s})`; w.style.width=(816*s)+'px'; w.style.height=(pv.offsetHeight*s)+'px'; } }
+function route(){
+  const h=location.hash.slice(1);
+  stopSpeech();
+  let m;
+  if((m=h.match(/^read-(.+)$/)) && bookById(m[1])){ const b=bookById(m[1]); if(state.book!==b.id){ state.book=b.id; state.page=Math.min(pos[b.id]||0, b.pages().length-1); } state.view='read'; }
+  else if((m=h.match(/^print-(.+)$/)) && bookById(m[1])){ state.book=m[1]; state.view='print'; }
+  else if(h==='storybook' || h==='playbook'){ const b=LIBRARY.find(x=>x.kind===(h==='storybook'?'story':'play')); location.replace('#read-'+b.id); return; }
+  else { state.view='library'; state.book=null; }
+  render();
 }
 function render(){
-  const pages = BOOKS[state.book]; const p = pages[state.page];
-  $s.innerHTML = p.html;
-  document.querySelectorAll('[data-book]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.book===state.book));
+  document.body.classList.toggle('printmode', state.view==='print');
+  document.body.classList.toggle('reading', state.view==='read');
+  let pm=document.getElementById('pm'); if(!pm){ pm=document.createElement('style'); pm.id='pm'; document.head.appendChild(pm); }
+  pm.textContent = state.view==='print' ? '@page{size:letter;margin:0}' : '';
+  const nav=document.querySelector('.nav');
+  if(state.view==='library'){ $s.innerHTML=viewLibrary(); nav.hidden=true; return; }
+  const b=bookById(state.book);
+  if(state.view==='print'){ $s.innerHTML=viewPrint(b); nav.hidden=true; fitPrint(); document.fonts && document.fonts.ready.then(fitPrint); return; }
+  const pages=b.pages(); const p=pages[state.page];
+  $s.innerHTML=viewReader(b); nav.hidden=false;
   $('#dots').innerHTML = pages.map((q,i)=>`<button aria-label="Page ${i+1}: ${esc(q.label)}" aria-current="${i===state.page}" data-dot="${i}"></button>`).join('');
   $('#navlabel').textContent = `${p.label} · ${state.page+1} of ${pages.length}`;
   $('#prev').disabled = state.page===0; $('#next').disabled = state.page===pages.length-1;
   if(p.html.includes('page cover')) addSnow();
   setupPads();
-  history.replaceState(null,'', state.book==='play' ? '#playbook' : '#storybook');
-  save();
+  pos[b.id]=state.page; savePos();
 }
-function go(d){ const n=state.page+d, max=BOOKS[state.book].length-1; if(n<0||n>max) return; stopSpeech(); state.page=n; render(); scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+function go(d){ if(state.view!=='read') return; const b=bookById(state.book), n=state.page+d, max=b.pages().length-1; if(n<0||n>max) return; stopSpeech(); state.page=n; render(); scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
 function addSnow(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; const a=$s.querySelector('.cover .art'); if(!a) return; for(let i=0;i<26;i++){ const f=document.createElement('span'); f.className='flake'; f.style.left=(Math.random()*100)+'%'; f.style.animationDuration=(6+Math.random()*8)+'s'; f.style.animationDelay=(-Math.random()*10)+'s'; const z=2+Math.random()*5; f.style.width=f.style.height=z+'px'; a.appendChild(f);} }
 function setupPads(){
   $s.querySelectorAll('[data-pad]').forEach(w=>{
     const cv=w.querySelector('canvas'), id=w.dataset.pad; const ctx=cv.getContext('2d');
-    const fit=()=>{ const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; ctx.setTransform(d,0,0,d,0,0); ctx.lineCap='round'; ctx.lineJoin='round'; };
-    fit(); pen[id]=pen[id]||'#16233F';
-    let drawing=false, last=null;
+    const r0=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=r0.width*d; cv.height=r0.height*d; ctx.setTransform(d,0,0,d,0,0); ctx.lineCap='round'; ctx.lineJoin='round';
+    pen[id]=pen[id]||'#16233F'; let drawing=false, last=null;
     const pt=e=>{ const r=cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
     cv.addEventListener('pointerdown',e=>{ drawing=true; last=pt(e); cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pt(e); ctx.strokeStyle=pen[id]; ctx.lineWidth=Math.max(6, cv.getBoundingClientRect().width/70); ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; });
     ['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{ drawing=false; }));
   });
 }
-let fillColor = '#F4B400', firstMitt = null, pairs = 0, found = new Set(), guess = null;
+let fillColor='#F4B400', firstMitt=null, pairs=0, found=new Set(), guess=null;
 document.addEventListener('click', e=>{
   const t=e.target;
-  const bk=t.closest('[data-book]'); if(bk){ stopSpeech(); state.book=bk.dataset.book; state.page=0; render(); scrollTo(0,0); return; }
-  const gb=t.closest('[data-gobook]'); if(gb){ state.book=gb.dataset.gobook; state.page=0; render(); scrollTo(0,0); return; }
+  const pl=t.closest('[data-printlink]'); if(pl){ e.preventDefault(); location.hash='print-'+pl.dataset.printlink; return; }
+  if(t.closest('[data-print]')){ doPrint(); return; }
   const dt=t.closest('[data-dot]'); if(dt){ stopSpeech(); state.page=Number(dt.dataset.dot); render(); return; }
-  const rd=t.closest('[data-read]'); if(rd){ if(rd.getAttribute('aria-pressed')==='true'){ stopSpeech(); return; } speak(BOOKS[state.book][state.page].say, rd); return; }
+  const gb=t.closest('[data-gobook]'); if(gb){ const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; location.hash='read-'+b.id; return; }
+  const rd=t.closest('[data-read]'); if(rd){ if(rd.getAttribute('aria-pressed')==='true'){ stopSpeech(); return; } speak(bookById(state.book).pages()[state.page].say, rd); return; }
   const sy=t.closest('[data-say]'); if(sy){ speak(sy.dataset.say); return; }
   const pk=t.closest('.pick[data-ok]'); if(pk){ pk.classList.remove('yes','no'); void pk.offsetWidth; pk.classList.add(pk.dataset.ok==='1'?'yes':'no'); if(pk.dataset.ok==='1') speak('Yes!'); return; }
   const fc=t.closest('[data-face]'); if(fc){ fc.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b===fc)); return; }
@@ -719,8 +1016,10 @@ document.addEventListener('click', e=>{
 $('#prev').addEventListener('click',()=>go(-1));
 $('#next').addEventListener('click',()=>go(1));
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
-let tx=null; $s.addEventListener('touchstart',e=>{ if(e.target.closest('canvas')) return; tx=e.touches[0].clientX; },{passive:true});
+let tx=null; $s.addEventListener('touchstart',e=>{ if(e.target.closest('canvas')||state.view!=='read') return; tx=e.touches[0].clientX; },{passive:true});
 $s.addEventListener('touchend',e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>70) go(dx<0?1:-1); },{passive:true});
-window.addEventListener('hashchange',()=>{ const b = location.hash==='#playbook'?'play':'story'; if(b!==state.book){ state.book=b; state.page=0; render(); } });
-render();
+window.addEventListener('hashchange', ()=>{ route(); if(state.view!=='read') scrollTo(0,0); });
+window.addEventListener('resize', ()=>{ if(state.view==='print') fitPrint(); });
+route();
+
 </script>

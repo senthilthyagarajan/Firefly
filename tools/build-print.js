@@ -62,7 +62,7 @@ async function printShopFiles(page, dir, base) {
     };
     const box = document.createElement('div');
     box.append(spread(pgs[pgs.length - 1], pgs[0]), spread(pgs[1], pgs[pgs.length - 2]));
-    document.getElementById('app').replaceChildren(box);
+    (document.getElementById('app') || document.getElementById('stage')).replaceChildren(box);
   });
   await setStyle(page, 'bleed', '@page{size:17.25in 11.25in;margin:0}');
   await page.pdf({ path: out('lulu-cover'), printBackground: true, preferCSSPageSize: true });
@@ -101,6 +101,31 @@ const only = process.argv[2];
       await printShopFiles(page, path.join(dir, 'print-shop'), `firefly-${id}-${age}`);
     }
   }
+
+  // Firefly Glow books (two a month): src/glow.html, one print edition per book.
+  const gw = path.join(outDir, '.render-glow.html');
+  fs.writeFileSync(gw, `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=816,initial-scale=1"></head><body>${fs.readFileSync(path.join(root, 'src', 'glow.html'), 'utf8')}</body></html>`);
+  await page.goto('file://' + gw);
+  await page.evaluate(() => document.fonts.ready);
+  const books = await page.evaluate(() => LIBRARY.map(b => b.id));
+  for (const id of books.filter(i => !only || i === only)) {
+    const dir = path.join(outDir, `glow-${id}`);
+    fs.mkdirSync(dir, { recursive: true });
+    await page.evaluate(h => { location.hash = h; route(); }, `print-${id}`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(250);
+    await page.evaluate(() => { const pv = document.querySelector('.pv'); pv.style.transform = ''; });
+    const over = await page.evaluate(() => [...document.querySelectorAll('.pg')].map((pg, i) => {
+      const pb = pg.querySelector('.pb') || pg; const out = pb.scrollHeight - pb.clientHeight;
+      return out > 1 ? `page ${i + 1}: ${out}px too tall` : null; }).filter(Boolean));
+    if (over.length) { problems += over.length; console.log(`  ! glow ${id}: ${over.join('; ')}`); }
+    const file = path.join(dir, `firefly-glow-${id}-pages.pdf`);
+    await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true });
+    console.log('wrote', path.relative(root, file));
+    await printShopFiles(page, path.join(dir, 'print-shop'), `firefly-glow-${id}`);
+  }
+  fs.unlinkSync(gw);
+
   await browser.close();
   fs.unlinkSync(wrapper);
   if (problems) { console.log(`${problems} page(s) overflow`); process.exit(1); }
