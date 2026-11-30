@@ -941,7 +941,7 @@ function viewReader(b){
 }
 function viewPrint(b){
   const pages=b.print(b);
-  return `<div class="pvbar"><a href="#read-${b.id}">← Back to the book</a><span>${b.title} · print edition · ${pages.length} US Letter pages</span>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
+  return `<div class="pvbar"><a href="#library">← Library</a><a href="#read-${b.id}">Back to the book</a><span>${b.title} · print edition · ${pages.length} US Letter pages</span>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
 }
 function fitPrint(){ const pv=document.querySelector('.pv'), w=document.querySelector('.pvwrap'); if(!pv||!w) return; pv.style.transform=''; w.style.height=''; w.style.width='';
   const s=Math.min(1,(document.documentElement.clientWidth-24)/816); w.style.width=(816*s)+'px'; if(s<1){ pv.style.transform=`scale(${s})`; w.style.height=(pv.offsetHeight*s)+'px'; } }
@@ -989,10 +989,11 @@ function setupPads(){
 let fillColor='#F4B400', firstMitt=null, pairs=0, found=new Set(), guess=null;
 document.addEventListener('click', e=>{
   const t=e.target;
-  const pl=t.closest('[data-printlink]'); if(pl){ e.preventDefault(); location.hash='print-'+pl.dataset.printlink; return; }
+  const pl=t.closest('[data-printlink]'); if(pl){ e.preventDefault(); nav('#print-'+pl.dataset.printlink); return; }
+  const ln=t.closest('a[href^="#"]'); if(ln){ e.preventDefault(); nav(ln.getAttribute('href')); return; }
   if(t.closest('[data-print]')){ doPrint(); return; }
   const dt=t.closest('[data-dot]'); if(dt){ stopSpeech(); state.page=Number(dt.dataset.dot); render(); return; }
-  const gb=t.closest('[data-gobook]'); if(gb){ const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; location.hash='read-'+b.id; return; }
+  const gb=t.closest('[data-gobook]'); if(gb){ const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; nav('#read-'+b.id); return; }
   const rd=t.closest('[data-read]'); if(rd){ if(rd.getAttribute('aria-pressed')==='true'){ stopSpeech(); return; } speak(bookById(state.book).pages()[state.page].say, rd); return; }
   const sy=t.closest('[data-say]'); if(sy){ speak(sy.dataset.say); return; }
   const pk=t.closest('.pick[data-ok]'); if(pk){ pk.classList.remove('yes','no'); void pk.offsetWidth; pk.classList.add(pk.dataset.ok==='1'?'yes':'no'); if(pk.dataset.ok==='1') speak('Yes!'); return; }
@@ -1018,7 +1019,13 @@ $('#next').addEventListener('click',()=>go(1));
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
 let tx=null; $s.addEventListener('touchstart',e=>{ if(e.target.closest('canvas')||state.view!=='read') return; tx=e.touches[0].clientX; },{passive:true});
 $s.addEventListener('touchend',e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>70) go(dx<0?1:-1); },{passive:true});
+/* In-app links switch views directly (the claude.ai viewer doesn't always pass hash links through). */
+function nav(h){
+  try{ if(location.hash!==h) history.pushState(null,'',h); }catch(e){ try{ location.hash=h.slice(1); }catch(_){} }
+  route(); scrollTo(0,0);
+}
 window.addEventListener('hashchange', ()=>{ route(); if(state.view!=='read') scrollTo(0,0); });
+window.addEventListener('popstate', ()=>{ route(); });
 window.addEventListener('resize', ()=>{ if(state.view==='print') fitPrint(); });
 route();
 
