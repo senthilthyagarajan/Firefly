@@ -1568,7 +1568,7 @@ function fitPrint(){ const pv=document.querySelector('.pv'), wrap=document.query
   document.querySelectorAll('.pg .autofill').forEach(e=>{ e.hidden=false; });
   document.querySelectorAll('.pg .autofill').forEach(e=>{ if(e.getBoundingClientRect().height<110) e.hidden=true; });
   const s=Math.min(1,(document.documentElement.clientWidth-24)/816);
-  if(s<1){ pv.style.transform=`scale(${s})`; wrap.style.width=(816*s)+'px'; wrap.style.height=(pv.offsetHeight*s)+'px'; } }
+  wrap.style.width=(816*s)+'px'; if(s<1){ pv.style.transform=`scale(${s})`; wrap.style.height=(pv.offsetHeight*s)+'px'; } }
 window.addEventListener('resize', ()=>{ if(document.body.classList.contains('printmode')) fitPrint(); });
 function rerender(keepScroll=true){ const y=scrollY; route(); if(keepScroll) scrollTo(0,y); }
 
