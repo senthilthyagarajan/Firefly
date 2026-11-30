@@ -105,7 +105,7 @@ const only = process.argv[2];
   // Firefly Glow books (two a month): src/glow.html, one print edition per book.
   const gw = path.join(outDir, '.render-glow.html');
   fs.writeFileSync(gw, `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=816,initial-scale=1"></head><body>${fs.readFileSync(path.join(root, 'src', 'glow.html'), 'utf8')}</body></html>`);
-  await page.goto('file://' + gw);
+  await page.goto('file://' + gw + '?preview'); // preview: build upcoming books too
   await page.evaluate(() => document.fonts.ready);
   const books = await page.evaluate(() => LIBRARY.map(b => b.id));
   for (const id of books.filter(i => !only || i === only)) {

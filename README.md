@@ -86,17 +86,37 @@ and Python with `pypdf`.
 
 ## How Firefly is organized now
 
-- **Home (`/`) is Firefly Glow** for ages 4–6 (`src/glow.html`): two books a month, a **Storybook** on the 1st and a **Playbook** on the 15th. The library shows this month's books, a countdown to the next one, and the archive.
+- **Home (`/`) is Firefly Glow** for ages 4–6 (`src/glow.html`), September 2026 to February 2027 so far: two books a month, a **Storybook** on the 1st and a **Playbook** on the 15th. The library shows this month's books, a countdown to the next one, and the archive.
 - **Earlier monthly issues** (August to November 2026, all ages) live at **`/classic/`** (`src/firefly.html`) and are linked from the archive.
 - Every book has a **print edition** (`#print-<book id>`): designed US Letter pages, an answer key, and the same booklet and print-shop files as before.
 
 ## Adding a new book (twice a month)
 
-1. In `src/glow.html`, write the pages (a story array like `STORY`, or Playbook pages like `PB`) and a print builder (like `storybookPrint` / `playbookPrint`).
-2. Add one entry to `LIBRARY` with its `id` (for example `2027-01a` for the January 1 Storybook), date, title, blurb and cover. Update `NEXT_BOOK`.
-3. `npm run serve` and check the reader and `#print-<id>`.
-4. `npm run print` builds `print/glow-<id>/` (pages, booklets, print-shop files). The build stops if any page overflows.
-5. `npm run ios:sync` for the app, then push to `main` to publish.
+Books are plain data. Copy the newest pair in `src/glow.html` (for example `FEB_A` and `FEB_B`) and change the words:
+
+1. **Storybook (the 1st):** `story` (12 pages), `tale` (a world folktale, 6 pages), `poem`, 4 `questions` with picture choices and answers, 3 `words`, `tips`. Each page is `{art:{bg, props, ch}, text:[...]}`.
+2. **Playbook (the 15th):** `comic` (4 panels), `science`, `craft`, `project`, `math`, `maze`, `hunt`, `trace`, `color`, `design` and two `books`.
+3. Add both to `BOOKS_2027` with ids like `2027-03a` / `2027-03b`. Screen pages, the 28- and 16-page print editions and the library card are generated for you.
+4. Any book you recommend must first be added to `evals/verified-books.json` with its author, year and a library or publisher source.
+5. `npm test` must pass, then push to `main`.
+
+Books open on their date. To check upcoming books early, open the site with `?preview` (or `#preview`); `#nopreview` turns it off.
+
+## Evals and guardrails
+
+`npm test` builds the app and runs `tools/eval.js` in Chromium against every book and every page. It writes `evals/report.md` and fails on any problem. GitHub Pages only deploys when it passes.
+
+| Area | What it checks |
+|---|---|
+| Safety | No banned words (violence, insults, adult topics) and no web links on kids' pages. Reviewed exceptions live in `ALLOWED_PHRASES`. |
+| Reading level | Story sentences stay short for read-aloud (none over 30 words, average 14 or fewer). Every story page has narration text. |
+| Facts | Every recommended book matches `evals/verified-books.json` (title, author, year). |
+| Games | Each question has exactly one right answer, matching pairs pair up, 6 hidden items. |
+| Release dates | Unreleased books never show in the library and can't be opened by link. Storybooks fall on the 1st, Playbooks on the 15th. |
+| Privacy | No requests to outside servers, no fields that collect personal data, only two local storage keys (reading position, preview). |
+| Layout | Nothing spills off the screen on iPhone or iPad. |
+| Print | 28 or 16 US Letter pages (multiples of 4, for booklets) and every page fits. |
+| Quality | Diverse cast in every story, pictures described for screen readers, buttons named, no broken template text, no script errors. |
 
 ## Adding a month to the classic issues
 

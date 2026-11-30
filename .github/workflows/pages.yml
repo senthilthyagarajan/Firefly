@@ -25,7 +25,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/build-web.mjs
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Guardrails: deploy only if every eval passes (safety, dates, privacy, layout, print, facts).
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: evals/report.md
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

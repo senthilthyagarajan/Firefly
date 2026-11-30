@@ -1,0 +1,17 @@
+{
+  "_about": "Every book recommended in Firefly Glow must be listed here with its author and first-publication year, checked against a library or publisher record. tools/eval.js fails if a book page names a book that is not on this list, or gets its author or year wrong.",
+  "books": [
+    {"title": "The Snowy Day", "author": "Ezra Jack Keats", "year": 1962, "award": "Caldecott Medal 1963", "source": "https://www.ala.org/alsc/awardsgrants/bookmedia/caldecott/caldecottmedalpast"},
+    {"title": "The Mitten", "author": "Jan Brett", "year": 1989, "source": "https://www.janbrett.com/"},
+    {"title": "Bear Snores On", "author": "Karma Wilson", "year": 2001, "source": "https://www.simonandschuster.com/books/Bear-Snores-On/Karma-Wilson/9780689831874"},
+    {"title": "Owl Moon", "author": "Jane Yolen", "year": 1987, "award": "Caldecott Medal 1988", "source": "https://www.ala.org/alsc/awardsgrants/bookmedia/caldecott/caldecottmedalpast"},
+    {"title": "The Lion & the Mouse", "author": "Jerry Pinkney", "year": 2009, "award": "Caldecott Medal 2010", "source": "https://www.ala.org/alsc/awardsgrants/bookmedia/caldecott/caldecottmedalpast"},
+    {"title": "Last Stop on Market Street", "author": "Matt de la Peña", "year": 2015, "award": "Newbery Medal 2016", "source": "https://www.ala.org/alsc/awardsgrants/bookmedia/newbery/newberymedalpast"},
+    {"title": "The Tiny Seed", "author": "Eric Carle", "year": 1970, "source": "https://eric-carle.com/"},
+    {"title": "Planting a Rainbow", "author": "Lois Ehlert", "year": 1988, "source": "https://search.worldcat.org/title/15549425"},
+    {"title": "Kitten’s First Full Moon", "author": "Kevin Henkes", "year": 2004, "award": "Caldecott Medal 2005", "source": "https://www.ala.org/alsc/awardsgrants/bookmedia/caldecott/caldecottmedalpast"},
+    {"title": "Papa, Please Get the Moon for Me", "author": "Eric Carle", "year": 1986, "source": "https://en.wikipedia.org/wiki/Papa,_Please_Get_the_Moon_for_Me"},
+    {"title": "Bear Shadow", "author": "Frank Asch", "year": 1985, "source": "https://www.goodreads.com/book/show/452626.Bearshadow"},
+    {"title": "Shadow", "author": "Suzy Lee", "year": 2010, "source": "https://www.kirkusreviews.com/book-reviews/suzy-lee/shadow-lee/"}
+  ]
+}
