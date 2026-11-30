@@ -23,9 +23,9 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put('./', copy));
+        caches.open(CACHE).then(c => c.put(req, copy));
         return res;
-      }).catch(() => caches.match('./'))
+      }).catch(() => caches.match(req).then(hit => hit || caches.match('./')))
     );
     return;
   }

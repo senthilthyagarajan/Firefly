@@ -58,6 +58,25 @@ fs.mkdirSync(www, { recursive: true });
 fs.cpSync(path.join(root, 'public'), www, { recursive: true });
 fs.writeFileSync(path.join(www, 'index.html'), html);
 
+// Extra editions: each src/<name>.html becomes www/<folder>/index.html, one level down.
+const EXTRA = { 'glow-december.html': 'glow' };
+for (const [file, folder] of Object.entries(EXTRA)) {
+  const raw = fs.readFileSync(path.join(root, 'src', file), 'utf8');
+  const at = raw.indexOf('<style>');
+  const head = raw.slice(0, at)
+    .replace(/<meta name="claude:[^>]*>\s*/g, '')
+    .replace(/<link rel="preconnect"[^>]*>\s*/g, '')
+    .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\s*/g, '<link rel="stylesheet" href="../fonts/fonts.css">\n');
+  const page = html
+    .replace(headBits.trim(), head.trim())
+    .replace(body, raw.slice(at))
+    .replace('href="manifest.webmanifest"', 'href="../manifest.webmanifest"')
+    .replace(/href="icons\//g, 'href="../icons/')
+    .replace('content="icons/og-image.png"', 'content="../icons/og-image.png"');
+  fs.mkdirSync(path.join(www, folder), { recursive: true });
+  fs.writeFileSync(path.join(www, folder, 'index.html'), page);
+}
+
 // Service worker: precache the whole app so it works offline; version = content hash.
 const files = [];
 (function walk(dir) {
