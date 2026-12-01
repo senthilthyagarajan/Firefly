@@ -269,6 +269,7 @@ a.pill{text-decoration:none}
 .printmode .stage{max-width:none;padding:0}
 .printmode{background:#8E97AA}
 .pvbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;padding:14px 16px;color:#fff;font-size:14px}
+.pvsaver{color:#C9D6EA}.pvsaver a{color:#FFE14D;font-weight:700}
 .pvbar a{color:#fff;font-weight:600}
 .pvbar .pill{background:#FFE14D;border-color:#16233F;color:#16233F}
 .pvnote{opacity:.85}
@@ -1564,10 +1565,11 @@ function viewReader(b){
   const pages=b.pages(); const p=pages[state.page];
   return `<div class="readbar"><a class="pill small" href="#library">← Library</a><span class="rb-title">${b.title} <small>${b.dateLabel}</small></span><a class="pill small ghost" href="#print-${b.id}">Print edition</a></div>${p.html}`;
 }
-let inkSave = (()=>{ try{ return localStorage.getItem('glow-inksave')==='1'; }catch(e){ return false; } })();
+// Ink saver is on unless the reader turns it off (remembered on this device).
+let inkSave = (()=>{ try{ return localStorage.getItem('glow-inksave')!=='0'; }catch(e){ return true; } })();
 function viewPrint(b){
   const pages=b.print(b);
-  return `<div class="pvbar"><a href="#library">← Library</a><a href="#read-${b.id}">Back to the book</a><span>${b.title} · print edition · ${pages.length} US Letter pages</span><button class="pill small ghost" data-inksave="1" aria-pressed="${inkSave}" title="Pale skies and white covers: much less ink, faster printing">Ink saver: ${inkSave?'on':'off'}</button>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
+  return `<div class="pvbar"><a href="#library">← Library</a><a href="#read-${b.id}">Back to the book</a><span>${b.title} · print edition · ${pages.length} US Letter pages</span><span class="pvsaver">Saver pack: <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-1-color.pdf" target="_blank" rel="noopener">print in color</a> + <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-2-black-and-white.pdf" target="_blank" rel="noopener">print in black &amp; white</a> · ${b.kind==='story'?'16 sheets instead of 28':'14 sheets instead of 16'}</span><button class="pill small ghost" data-inksave="1" aria-pressed="${inkSave}" title="Pale skies and white covers: much less ink, faster printing">Ink saver: ${inkSave?'on':'off'}</button>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
 }
 function fitPrint(){ const pv=document.querySelector('.pv'), w=document.querySelector('.pvwrap'); if(!pv||!w) return; pv.style.transform=''; w.style.height=''; w.style.width='';
   const s=Math.min(1,(document.documentElement.clientWidth-24)/816); w.style.width=(816*s)+'px'; if(s<1){ pv.style.transform=`scale(${s})`; w.style.height=(pv.offsetHeight*s)+'px'; } }
@@ -1620,9 +1622,10 @@ let fillColor='#F4B400', firstMitt=null, pairs=0, found=new Set(), guess=null;
 document.addEventListener('click', e=>{
   const t=e.target;
   const pl=t.closest('[data-printlink]'); if(pl){ e.preventDefault(); nav('#print-'+pl.dataset.printlink); return; }
+  if(t.closest('a.ext')) return;
   const ln=t.closest('a[href^="#"]'); if(ln){ e.preventDefault(); nav(ln.getAttribute('href')); return; }
   if(t.closest('[data-print]')){ doPrint(); return; }
-  if(t.closest('[data-inksave]')){ inkSave=!inkSave; try{ inkSave ? localStorage.setItem('glow-inksave','1') : localStorage.removeItem('glow-inksave'); }catch(e){} render(); return; }
+  if(t.closest('[data-inksave]')){ inkSave=!inkSave; try{ inkSave ? localStorage.removeItem('glow-inksave') : localStorage.setItem('glow-inksave','0'); }catch(e){} render(); return; }
   const dt=t.closest('[data-dot]'); if(dt){ stopSpeech(); state.page=Number(dt.dataset.dot); render(); return; }
   const gb=t.closest('[data-gobook]'); if(gb){ const cur=bookById(state.book); const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook && x.month===(cur&&cur.month)) || LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; nav('#read-'+b.id); return; }
   const gi=t.closest('[data-goid]'); if(gi){ const b=bookById(gi.dataset.goid); if(b && isOut(b)){ state.book=null; nav('#read-'+b.id); } else if(b){ gi.textContent='Opens '+b.dateLabel; } return; }

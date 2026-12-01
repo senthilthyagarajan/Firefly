@@ -80,6 +80,8 @@ async function homePrint(browser, file, id, dir) {
   await p.goto('file://' + file + '?preview');
   await p.evaluate(() => document.fonts.ready);
   fs.mkdirSync(shots, { recursive: true });
+  const kind = await p.evaluate(id => bookById(id).kind, id);
+  let saverFiles = [];
   for (const [name, saver] of [['home-print', false], ['ink-saver', true]]) {
     await p.evaluate(([h, sv]) => { inkSave = sv; nav(h); document.querySelector('.pv').style.transform = ''; }, ['#print-' + id, saver]);
     await p.evaluate(() => document.fonts.ready);
@@ -94,7 +96,10 @@ async function homePrint(browser, file, id, dir) {
     const out = path.join(dir, `firefly-glow-${id}-${name}.pdf`);
     execFileSync('python3', ['-c', 'import sys\nfrom PIL import Image\nims=[Image.open(f).convert("RGB") for f in sys.argv[2:]]\nims[0].save(sys.argv[1], save_all=True, append_images=ims[1:], resolution=150)', out, ...files]);
     console.log('wrote', path.relative(root, out));
+    if (saver) saverFiles = files;
   }
+  // Paper and ink saver pack: one file to print in color, one in black and white.
+  console.log(execFileSync('python3', [path.join(__dirname, 'saver.py'), kind, path.join(dir, `firefly-glow-${id}`), ...saverFiles]).toString().trim());
   await ctx.close();
 }
 const only = process.argv[2];
@@ -136,7 +141,7 @@ const only = process.argv[2];
   await page.goto('file://' + gw + '?preview'); // preview: build upcoming books too
   await page.evaluate(() => document.fonts.ready);
   const books = await page.evaluate(() => LIBRARY.map(b => b.id));
-  for (const id of books.filter(i => !only || i === only)) {
+  for (const id of books.filter(i => !only || only === 'glow' || i === only)) {
     const dir = path.join(outDir, `glow-${id}`);
     fs.mkdirSync(dir, { recursive: true });
     await page.evaluate(h => { location.hash = h; route(); }, `print-${id}`);

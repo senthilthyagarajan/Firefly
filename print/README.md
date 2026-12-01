@@ -36,8 +36,12 @@ pages, books to read, make-your-own comic, sketch page, answer key and back cove
 | `…-home-print.pdf` | The same pages flattened to pictures (150 dpi) | Inkjets start printing these much sooner: there's nothing for the printer to work out. |
 | `…-ink-saver.pdf` | White covers, pale night skies and dark rooms | Everyday printing. Uses a fraction of the ink and prints faster. |
 | `…-booklet-mini.pdf` / `…-booklet-mini-ink-saver.pdf` | Home digest booklets, made from the files above | Same instructions as the booklet above. |
+| `…-saver-1-color.pdf` | **Saver pack, part 1.** Cover spread (fold it around the stack), then the story two pages to a sheet | Print with your printer set to **Color**. |
+| `…-saver-2-black-and-white.pdf` | **Saver pack, part 2.** Activities full size in grayscale; grown-up pages two to a sheet | Print with your printer set to **Black and white**. |
 
-On screen, the print view has an **Ink saver** button that does the same when you print from the browser or app.
+**The saver pack is the cheapest way to print a book at home.** Most printers can't switch between color and black and white page by page, so each file needs only one setting. A Storybook drops from 28 sheets to 16 and a Playbook from 16 to 14, and the black-and-white file uses almost no color ink.
+
+On screen, the print view's **Ink saver** is on by default and does the same when you print from the browser or app. Each book's print view also links to its saver pack on the website.
 
 Faster printing on any inkjet: choose **Normal** or **Draft** quality (not Best), print activity pages in **black and white**, and print only the pages you need.
 
