@@ -19,7 +19,7 @@ const BANNED = /\b(kill(s|ed|ing)?|dead|death|die[ds]?|dying|blood(y)?|guns?|wea
 const ALLOWED_PHRASES = [/pumps blood/gi];
 const MAX_SENTENCE_WORDS = 30;   // longest single sentence on a story page (read-aloud)
 const MAX_AVG_SENTENCE = 14;     // average words per sentence across a book's story pages
-const ALLOWED_STORAGE = ['glow-pos', 'glow-preview'];
+const ALLOWED_STORAGE = ['glow-pos', 'glow-preview', 'glow-inksave'];
 const KIDS = ['pari', 'bablu', 'gajju'];
 
 const results = []; // {book, check, ok, detail}

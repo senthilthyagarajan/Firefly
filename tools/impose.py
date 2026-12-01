@@ -46,5 +46,10 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'print')
 files = sys.argv[1:] or sorted(glob.glob(os.path.join(root, '*', '*-pages.pdf')))
 for src in files:
     n = impose(src, src.replace('-pages.pdf', '-booklet-tabloid.pdf'), 1224, 792)
-    impose(src, src.replace('-pages.pdf', '-booklet-mini.pdf'), 792, 612)
+    # Home booklets use the flattened home-print files when they exist: inkjets print them much faster.
+    home = src.replace('-pages.pdf', '-home-print.pdf')
+    impose(home if os.path.exists(home) else src, src.replace('-pages.pdf', '-booklet-mini.pdf'), 792, 612)
+    saver = src.replace('-pages.pdf', '-ink-saver.pdf')
+    if os.path.exists(saver):
+        impose(saver, src.replace('-pages.pdf', '-booklet-mini-ink-saver.pdf'), 792, 612)
     print(f'{os.path.relpath(src, root)}: {n} pages -> {n // 4} sheets')

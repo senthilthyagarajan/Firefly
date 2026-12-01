@@ -349,6 +349,20 @@ a.pill{text-decoration:none}
 .pg .wl{height:30px;border-bottom:1.5px solid #A9BCDD}
 /* covers */
 .pg.cv{background:#16233F;padding:0;gap:0;color:#FFF6D8}
+/* Ink saver: white covers, pale skies and dark rooms. Same layout, a fraction of the ink. */
+body.inksave .pg.cv, body.inksave .pg.bk, body.inksave .pg.bk .bk-in{background:#fff!important;color:#16233F!important}
+body.inksave .cv-name, body.inksave .cv-bot .th{color:#16233F!important;text-shadow:none!important}
+body.inksave .pg .cv-art, body.inksave .pg .bk-art{border-color:#16233F!important}
+body.inksave .bk-in h2, body.inksave .bk-in .eyb, body.inksave .bk-in > div[style*="f-display"]{color:#16233F!important}
+body.inksave .bk-in .own{background:#F4F7FB}
+/* dark scenery swaps to pale versions of the same colors (night sky, night hills, dark rooms, dusk) */
+body.inksave .pv [fill="#1B2550"]{fill:#DCE3F3}
+body.inksave .pv [fill="#26364F"]{fill:#B9C4D8}
+body.inksave .pv [fill="#2A1F45"]{fill:#C9C1DE}
+body.inksave .pv [stop-color="#2E2459"]{stop-color:#D9D2F0}
+body.inksave .pv [stop-color="#C2577A"]{stop-color:#F4C9D6}
+body.inksave .pv [fill="#2B2440"]{fill:#8E879F}
+body.inksave .pv [fill="rgba(8,12,36,.62)"]{fill-opacity:.25}
 .cv-top{display:flex;justify-content:space-between;align-items:flex-end;padding:30px 40px 16px}
 .cv-name{font:800 96px/.8 var(--f-display);letter-spacing:-4px;color:#FFF6D8;text-shadow:5px 5px 0 #0A1226}
 .cv-name em{font-style:normal;color:#F4B400}
@@ -604,7 +618,7 @@ function maze(issue, age){
 /* =====================================================================
    WINTER ADDITIONS: backgrounds, props, characters, animals
    ===================================================================== */
-const SNOW = (seed, n, y1=10, y2=230, big=false) => { const r=rng(seed); let s=''; for(let i=0;i<n;i++){ const x=ri(r,0,400), y=ri(r,y1,y2), rr=big?ri(r,2,4):ri(r,1,3); s+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="#fff" opacity="${(0.6+r()*0.4).toFixed(2)}"/>`; } return s; };
+const SNOW = (seed, n, y1=10, y2=230, big=false) => { const r=rng(seed); let s=''; for(let i=0;i<n;i++){ const x=ri(r,0,400), y=ri(r,y1,y2), rr=big?ri(r,2,4):ri(r,1,3); s+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${r()<.5?'#fff':'#F7FAFE'}"/>`; } return s; };
 const pine = (x,y,s=1,snowy=true) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-5" y="-14" width="10" height="16" fill="#6B4226"/><path d="M0 -110L-34 -60H-20L-44 -24H44L20 -60H34Z" fill="#2E7D5B" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>${snowy?`<path d="M0 -110L-16 -84Q-6 -80 0 -86Q8 -80 16 -84Z M-30 -60Q-12 -54 0 -60Q14 -54 30 -60L22 -66Q10 -62 0 -66Q-12 -62 -22 -66Z M-40 -26Q-16 -18 0 -26Q18 -18 40 -26L34 -32Q14 -26 0 -32Q-16 -26 -34 -32Z" fill="#fff"/>`:''}</g>`;
 function bg(p){
   const W='width="400" height="300"';
@@ -1550,9 +1564,10 @@ function viewReader(b){
   const pages=b.pages(); const p=pages[state.page];
   return `<div class="readbar"><a class="pill small" href="#library">← Library</a><span class="rb-title">${b.title} <small>${b.dateLabel}</small></span><a class="pill small ghost" href="#print-${b.id}">Print edition</a></div>${p.html}`;
 }
+let inkSave = (()=>{ try{ return localStorage.getItem('glow-inksave')==='1'; }catch(e){ return false; } })();
 function viewPrint(b){
   const pages=b.print(b);
-  return `<div class="pvbar"><a href="#library">← Library</a><a href="#read-${b.id}">Back to the book</a><span>${b.title} · print edition · ${pages.length} US Letter pages</span>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
+  return `<div class="pvbar"><a href="#library">← Library</a><a href="#read-${b.id}">Back to the book</a><span>${b.title} · print edition · ${pages.length} US Letter pages</span><button class="pill small ghost" data-inksave="1" aria-pressed="${inkSave}" title="Pale skies and white covers: much less ink, faster printing">Ink saver: ${inkSave?'on':'off'}</button>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
 }
 function fitPrint(){ const pv=document.querySelector('.pv'), w=document.querySelector('.pvwrap'); if(!pv||!w) return; pv.style.transform=''; w.style.height=''; w.style.width='';
   const s=Math.min(1,(document.documentElement.clientWidth-24)/816); w.style.width=(816*s)+'px'; if(s<1){ pv.style.transform=`scale(${s})`; w.style.height=(pv.offsetHeight*s)+'px'; } }
@@ -1570,6 +1585,7 @@ function route(){
 }
 function render(){
   document.body.classList.toggle('printmode', state.view==='print');
+  document.body.classList.toggle('inksave', state.view==='print' && inkSave);
   document.body.classList.toggle('reading', state.view==='read');
   let pm=document.getElementById('pm'); if(!pm){ pm=document.createElement('style'); pm.id='pm'; document.head.appendChild(pm); }
   pm.textContent = state.view==='print' ? '@page{size:letter;margin:0}' : '';
@@ -1606,6 +1622,7 @@ document.addEventListener('click', e=>{
   const pl=t.closest('[data-printlink]'); if(pl){ e.preventDefault(); nav('#print-'+pl.dataset.printlink); return; }
   const ln=t.closest('a[href^="#"]'); if(ln){ e.preventDefault(); nav(ln.getAttribute('href')); return; }
   if(t.closest('[data-print]')){ doPrint(); return; }
+  if(t.closest('[data-inksave]')){ inkSave=!inkSave; try{ inkSave ? localStorage.setItem('glow-inksave','1') : localStorage.removeItem('glow-inksave'); }catch(e){} render(); return; }
   const dt=t.closest('[data-dot]'); if(dt){ stopSpeech(); state.page=Number(dt.dataset.dot); render(); return; }
   const gb=t.closest('[data-gobook]'); if(gb){ const cur=bookById(state.book); const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook && x.month===(cur&&cur.month)) || LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; nav('#read-'+b.id); return; }
   const gi=t.closest('[data-goid]'); if(gi){ const b=bookById(gi.dataset.goid); if(b && isOut(b)){ state.book=null; nav('#read-'+b.id); } else if(b){ gi.textContent='Opens '+b.dateLabel; } return; }

@@ -29,6 +29,18 @@ pages, books to read, make-your-own comic, sketch page, answer key and back cove
 | `…-booklet-mini.pdf` | A 5½ × 8½ in digest on letter paper | At home: double-sided, **flip on short edge**, **actual size**. Fold the stack in half and staple twice on the fold. |
 | `…-booklet-tabloid.pdf` | Full-size magazine on 11 × 17 in sheets | At a print shop (FedEx Office, Staples, a local printer): double-sided, folded and saddle-stitched. |
 
+**Firefly Glow books** (`print/glow-<id>/`) also come in faster home-printer versions:
+
+| File | What it is | When to use it |
+|---|---|---|
+| `…-home-print.pdf` | The same pages flattened to pictures (150 dpi) | Inkjets start printing these much sooner: there's nothing for the printer to work out. |
+| `…-ink-saver.pdf` | White covers, pale night skies and dark rooms | Everyday printing. Uses a fraction of the ink and prints faster. |
+| `…-booklet-mini.pdf` / `…-booklet-mini-ink-saver.pdf` | Home digest booklets, made from the files above | Same instructions as the booklet above. |
+
+On screen, the print view has an **Ink saver** button that does the same when you print from the browser or app.
+
+Faster printing on any inkjet: choose **Normal** or **Draft** quality (not Best), print activity pages in **black and white**, and print only the pages you need.
+
 Tips: 24 lb paper or heavier keeps crayon from showing through. If your printer
 can't print double-sided, print the odd pages, flip the stack and print the even pages.
 
