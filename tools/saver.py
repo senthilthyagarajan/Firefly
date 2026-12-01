@@ -22,9 +22,11 @@ LAND = (int(11 * DPI), int(8.5 * DPI))
 PORT = (int(8.5 * DPI), int(11 * DPI))
 
 # Page roles, by position in the print edition (same order for every book).
-STORY = dict(spread=(27, 0), two_up=list(range(1, 22)), full=[22, 23, 25], grown=[24, 26])
-PLAY = dict(spread=(15, 0), two_up=[2], full=[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], grown=[1, 14])
-EXPECT = {'story': 28, 'play': 16}
+STORY = dict(spread=(27, 0), color_full=[], two_up=list(range(1, 22)), full=[22, 23, 25], grown=[24, 26])
+PLAY = dict(spread=(15, 0), color_full=[], two_up=[2], full=[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], grown=[1, 14])
+# Monthly issues (ages 4-10): pages are text-dense, so they stay full size; the comic and story print in color.
+CLASSIC = dict(spread=(19, 0), color_full=[2, 3], two_up=[], full=[1] + list(range(4, 19)), grown=[])
+EXPECT = {'story': 28, 'play': 16, 'classic': 20}
 
 
 def two_up(a, b, gray=False):
@@ -58,9 +60,10 @@ def main():
     if len(files) != EXPECT[kind]:
         sys.exit(f'saver.py: expected {EXPECT[kind]} pages for a {kind} book, got {len(files)}')
     pages = [Image.open(f).convert('RGB') for f in files]
-    role = STORY if kind == 'story' else PLAY
+    role = {'story': STORY, 'play': PLAY, 'classic': CLASSIC}[kind]
 
     color = [two_up(pages[role['spread'][0]], pages[role['spread'][1]])]
+    color += [full(pages[i]) for i in role['color_full']]
     t = role['two_up']
     for i in range(0, len(t), 2):
         color.append(two_up(pages[t[i]], pages[t[i + 1]] if i + 1 < len(t) else None))

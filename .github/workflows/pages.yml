@@ -29,10 +29,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Guardrails: deploy only if every eval passes (safety, dates, privacy, layout, print, facts).
       - run: npm test
-      # Saver-pack PDFs for every Glow book, linked from each book's print view.
+      # Saver-pack PDFs for every Glow book and monthly issue, linked from each book's print view.
       - run: pip install pypdf pillow
-      - run: node tools/build-print.js glow
-      - run: mkdir -p www/print && cp print/glow-*/firefly-glow-*-saver-*.pdf www/print/
+      - run: node tools/build-print.js all
+      - run: mkdir -p www/print && cp print/*/firefly-*-saver-*.pdf www/print/
       - uses: actions/upload-artifact@v4
         if: always()
         with:

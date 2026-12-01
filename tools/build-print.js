@@ -73,17 +73,21 @@ async function printShopFiles(page, dir, base) {
 // faster (nothing to compute), and the ink-saver version uses white covers and pale skies.
 const { execFileSync } = require('child_process');
 const shots = path.join(outDir, '.home-shots'); // page pictures, overwritten on each build
-async function homePrint(browser, file, id, dir) {
+// hash: the print view to open; base: output file name; kind: story | play | classic.
+async function homePrint(browser, file, hash, base, dir, kind) {
   const ctx = await browser.newContext({ viewport: { width: 900, height: 1100 }, deviceScaleFactor: 150 / 96 });
   const p = await ctx.newPage();
   await p.emulateMedia({ colorScheme: 'light' });
   await p.goto('file://' + file + '?preview');
   await p.evaluate(() => document.fonts.ready);
   fs.mkdirSync(shots, { recursive: true });
-  const kind = await p.evaluate(id => bookById(id).kind, id);
   let saverFiles = [];
   for (const [name, saver] of [['home-print', false], ['ink-saver', true]]) {
-    await p.evaluate(([h, sv]) => { inkSave = sv; nav(h); document.querySelector('.pv').style.transform = ''; }, ['#print-' + id, saver]);
+    await p.evaluate(([h, sv]) => {
+      inkSave = sv;
+      if (typeof nav === 'function') nav(h); else { location.hash = h; route(); }
+      const pv = document.querySelector('.pv'); pv.style.transform = ''; pv.style.zoom = '';
+    }, [hash, saver]);
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(200);
     const pgs = await p.$$('.pg');
@@ -93,13 +97,13 @@ async function homePrint(browser, file, id, dir) {
       await pgs[i].screenshot({ path: f, type: 'jpeg', quality: 82 });
       files.push(f);
     }
-    const out = path.join(dir, `firefly-glow-${id}-${name}.pdf`);
+    const out = path.join(dir, `${base}-${name}.pdf`);
     execFileSync('python3', ['-c', 'import sys\nfrom PIL import Image\nims=[Image.open(f).convert("RGB") for f in sys.argv[2:]]\nims[0].save(sys.argv[1], save_all=True, append_images=ims[1:], resolution=150)', out, ...files]);
     console.log('wrote', path.relative(root, out));
     if (saver) saverFiles = files;
   }
   // Paper and ink saver pack: one file to print in color, one in black and white.
-  console.log(execFileSync('python3', [path.join(__dirname, 'saver.py'), kind, path.join(dir, `firefly-glow-${id}`), ...saverFiles]).toString().trim());
+  console.log(execFileSync('python3', [path.join(__dirname, 'saver.py'), kind, path.join(dir, base), ...saverFiles]).toString().trim());
   await ctx.close();
 }
 const only = process.argv[2];
@@ -113,7 +117,7 @@ const only = process.argv[2];
   const issues = await page.evaluate(() => ISSUES.map(i => i.id));
   let problems = 0;
 
-  for (const id of issues.filter(i => !only || i === only)) {
+  for (const id of issues.filter(i => !only || only === 'all' || i === only)) {
     const dir = path.join(outDir, id);
     fs.mkdirSync(dir, { recursive: true });
     for (const age of AGES) {
@@ -132,6 +136,9 @@ const only = process.argv[2];
       await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true });
       console.log('wrote', path.relative(root, file));
       await printShopFiles(page, path.join(dir, 'print-shop'), `firefly-${id}-${age}`);
+      await homePrint(browser, wrapper, `#print-${id}-${age}`, `firefly-${id}-${age}`, dir, 'classic');
+      await page.goto('file://' + wrapper); // printShopFiles rearranged the page; reload it
+      await page.evaluate(() => document.fonts.ready);
     }
   }
 
@@ -141,7 +148,7 @@ const only = process.argv[2];
   await page.goto('file://' + gw + '?preview'); // preview: build upcoming books too
   await page.evaluate(() => document.fonts.ready);
   const books = await page.evaluate(() => LIBRARY.map(b => b.id));
-  for (const id of books.filter(i => !only || only === 'glow' || i === only)) {
+  for (const id of books.filter(i => !only || only === 'all' || only === 'glow' || i === only)) {
     const dir = path.join(outDir, `glow-${id}`);
     fs.mkdirSync(dir, { recursive: true });
     await page.evaluate(h => { location.hash = h; route(); }, `print-${id}`);
@@ -156,7 +163,7 @@ const only = process.argv[2];
     await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true });
     console.log('wrote', path.relative(root, file));
     await printShopFiles(page, path.join(dir, 'print-shop'), `firefly-glow-${id}`);
-    await homePrint(browser, gw, id, dir);
+    await homePrint(browser, gw, '#print-' + id, `firefly-glow-${id}`, dir, await page.evaluate(id => bookById(id).kind, id));
   }
   fs.unlinkSync(gw);
 

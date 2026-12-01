@@ -29,7 +29,7 @@ pages, books to read, make-your-own comic, sketch page, answer key and back cove
 | `…-booklet-mini.pdf` | A 5½ × 8½ in digest on letter paper | At home: double-sided, **flip on short edge**, **actual size**. Fold the stack in half and staple twice on the fold. |
 | `…-booklet-tabloid.pdf` | Full-size magazine on 11 × 17 in sheets | At a print shop (FedEx Office, Staples, a local printer): double-sided, folded and saddle-stitched. |
 
-**Firefly Glow books** (`print/glow-<id>/`) also come in faster home-printer versions:
+**Every Glow book and monthly issue** also comes in faster home-printer versions (monthly issues keep every page full size, so their saver pack mostly saves ink):
 
 | File | What it is | When to use it |
 |---|---|---|
