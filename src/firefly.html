@@ -471,8 +471,8 @@ body.inksave .bk-in [style*="#FFE14D"], body.inksave .bk-in [style*="#F4B400"]{c
 body.inksave .pg .ph{background:#fff!important;color:#16233F!important;box-shadow:inset 0 0 0 2.5px #16233F}
 body.inksave .pg .ph .k{background:#EEF2F7!important}
 body.inksave .pg .ph h2, body.inksave .pg .ph h1, body.inksave .pg .ph span{color:#16233F!important}
-body.inksave .pv [fill="#1B2550"]{fill:#DCE3F3}
-body.inksave .pv [fill="#26364F"]{fill:#B9C4D8}
+body.inksave .pv [fill="#1B2550"]{fill:#fff}
+body.inksave .pv [fill="#26364F"]{fill:#E3E8F0}
 body.inksave .pv [fill="#2A1F45"]{fill:#C9C1DE}
 body.inksave .pv [fill="#9DB2C6"]{fill:#E4EBF2}
 body.inksave .pv [fill="#6E7F93"]{fill:#C9D3DE}
@@ -480,6 +480,11 @@ body.inksave .pv [stop-color="#2E2459"]{stop-color:#D9D2F0}
 body.inksave .pv [stop-color="#C2577A"]{stop-color:#F4C9D6}
 body.inksave .pv [fill="#2B2440"]{fill:#8E879F}
 body.inksave .pv [fill="rgba(8,12,36,.62)"]{fill-opacity:.25}
+/* no background washes: white skies and text panels (characters, ground and objects keep their color) */
+body.inksave .pg{--chip:#fff;--paper:#fff;--sheet:#fff}
+body.inksave .pv rect[width="400"][height="300"]:not([fill^="rgba"]){fill:#fff}
+body.inksave .pg .ptext, body.inksave .pg .ptitle{background:#fff!important;box-shadow:inset 0 0 0 2px #E1E8F1}
+body.inksave .pg .ptable th, body.inksave .pg .phunt.grow{background:#fff!important}
 .pvsaver{color:#E6ECF5}.pvsaver a{color:#FFE14D;font-weight:700}
 .bk-art svg{display:block;width:100%;height:520px}
 .bk-in{flex:1;padding:30px 46px;display:grid;gap:18px;align-content:start}
