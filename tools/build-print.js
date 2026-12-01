@@ -85,6 +85,7 @@ async function homePrint(browser, file, hash, base, dir, kind) {
   for (const [name, saver] of [['home-print', false], ['ink-saver', true]]) {
     await p.evaluate(([h, sv]) => {
       inkSave = sv;
+      if (typeof compact !== 'undefined') compact = false; // PDFs keep one page per sheet
       if (typeof nav === 'function') nav(h); else { location.hash = h; route(); }
       const pv = document.querySelector('.pv'); pv.style.transform = ''; pv.style.zoom = '';
     }, [hash, saver]);
@@ -151,7 +152,7 @@ const only = process.argv[2];
   for (const id of books.filter(i => !only || only === 'all' || only === 'glow' || i === only)) {
     const dir = path.join(outDir, `glow-${id}`);
     fs.mkdirSync(dir, { recursive: true });
-    await page.evaluate(h => { location.hash = h; route(); }, `print-${id}`);
+    await page.evaluate(h => { compact = false; location.hash = h; route(); }, `print-${id}`); // booklets need one page per sheet
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(250);
     await page.evaluate(() => { const pv = document.querySelector('.pv'); pv.style.transform = ''; });

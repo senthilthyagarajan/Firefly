@@ -19,7 +19,7 @@ const BANNED = /\b(kill(s|ed|ing)?|dead|death|die[ds]?|dying|blood(y)?|guns?|wea
 const ALLOWED_PHRASES = [/pumps blood/gi];
 const MAX_SENTENCE_WORDS = 30;   // longest single sentence on a story page (read-aloud)
 const MAX_AVG_SENTENCE = 14;     // average words per sentence across a book's story pages
-const ALLOWED_STORAGE = ['glow-pos', 'glow-preview', 'glow-inksave'];
+const ALLOWED_STORAGE = ['glow-pos', 'glow-preview', 'glow-inksave', 'glow-compact'];
 const KIDS = ['pari', 'bablu', 'gajju'];
 
 const results = []; // {book, check, ok, detail}
@@ -168,7 +168,7 @@ function serve() {
     add(B, 'No broken template text (undefined, NaN, ${…})', templ.length === 0, templ.join(', '));
 
     // Book picks are on the verified list (screen and print)
-    await phone.evaluate(id => nav('#print-' + id), id);
+    await phone.evaluate(id => { compact = false; nav('#print-' + id); }, id);
     await phone.waitForTimeout(150);
     const picks = await phone.evaluate(() => [...document.querySelectorAll('.pv .book')].map(b => ({ t: b.querySelector('h3').innerText.trim(), by: b.querySelector('.by').innerText.trim() })));
     const wrong = picks.filter(p => { const v = VERIFIED.find(v => v.title === p.t); return !v || !p.by.includes(v.author) || !p.by.includes(String(v.year)); });
@@ -179,6 +179,11 @@ function serve() {
     await phone.evaluate(() => { const pv = document.querySelector('.pv'); pv.style.transform = ''; });
     const over = await phone.evaluate(() => [...document.querySelectorAll('.pg')].map((pg, i) => { const pb = pg.querySelector('.pb') || pg; const o = pb.scrollHeight - pb.clientHeight; return o > 1 ? `page ${i + 1}: ${o}px` : null; }).filter(Boolean));
     add(B, 'Print: every page fits on US Letter', over.length === 0, over.join('; '));
+    // "Fewer sheets" layout (the default for the Print button) must also fit, and save paper on Storybooks
+    await phone.evaluate(() => { compact = true; render(); document.querySelector('.pv').style.transform = ''; });
+    const comp = await phone.evaluate(() => ({ n: document.querySelectorAll('.pv .pg').length, over: [...document.querySelectorAll('.pv .pg .pb, .pv .half')].map((el, i) => { const o = el.scrollHeight - el.clientHeight; return o > 1 ? `${el.className} ${i}: ${o}px` : null; }).filter(Boolean) }));
+    add(B, 'Print, fewer-sheets layout: every page fits' + (meta.kind === 'story' ? ' and uses fewer sheets' : ''), comp.over.length === 0 && (meta.kind !== 'story' || comp.n < meta.np), `${comp.n} sheets${comp.over.length ? '; ' + comp.over.join('; ') : ''}`);
+    await phone.evaluate(() => { compact = false; });
     await phone.setViewportSize({ width: 390, height: 844 });
     console.log(`checked ${B}`);
   }

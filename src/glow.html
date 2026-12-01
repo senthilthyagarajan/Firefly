@@ -290,6 +290,14 @@ a.pill{text-decoration:none}
 .pg .ptitle{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;background:#F2F7FD;border-radius:18px;padding:22px 30px}
 .pg .ptitle h2{font-size:52px;font-weight:800}
 .pg .ptitle p{font-size:20px;margin:0;color:#56637D}
+.pg.compact .pb{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.pg.compact .half{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;min-height:0;overflow:hidden;align-items:center}
+.pg.compact .half + .half{border-top:2px dashed #D5E0EC;padding-top:14px}
+.pg.compact .half .partt{align-self:center}
+.pg.compact .half .ptext{font-size:18px;line-height:1.42;padding:14px 16px;align-self:stretch;margin-block:22px}
+.pg.compact .half .ptitle{padding:14px 16px;gap:8px;align-self:stretch;margin-block:22px}
+.pg.compact .half .ptitle h2{font-size:30px}
+.pg.compact .half .ptitle p{font-size:15px}
 .pg .plede{font-size:19px;margin:0}
 .pg .pbox{border:2px solid #D5E0EC;border-radius:16px;padding:12px 16px;flex:none}
 .pg .pbox h3{font-size:19px;margin-bottom:6px}
@@ -359,6 +367,7 @@ body.inksave .bk-in .own{background:#F4F7FB}
 body.inksave .bk-in [style*="#FFE14D"], body.inksave .bk-in [style*="#F4B400"]{color:#16233F!important}
 body.inksave .pg .ph{background:#fff!important;color:#16233F!important;box-shadow:inset 0 0 0 2.5px #16233F}
 body.inksave .pg .ph .k{background:#EEF2F7!important}
+body.inksave .pg .ph h2, body.inksave .pg .ph h1, body.inksave .pg .ph span{color:#16233F!important}
 body.inksave .pv [fill="#1B2550"]{fill:#DCE3F3}
 body.inksave .pv [fill="#26364F"]{fill:#B9C4D8}
 body.inksave .pv [fill="#2A1F45"]{fill:#C9C1DE}
@@ -1571,9 +1580,31 @@ function viewReader(b){
 }
 // Ink saver is on unless the reader turns it off (remembered on this device).
 let inkSave = (()=>{ try{ return localStorage.getItem('glow-inksave')!=='0'; }catch(e){ return true; } })();
+// "Fewer sheets" (on by default): story pages print two to a sheet, and the reading tips share a sheet with the answer key.
+let compact = (()=>{ try{ return localStorage.getItem('glow-compact')!=='0'; }catch(e){ return true; } })();
+function compactPrint(){
+  const pv=document.querySelector('.pv'); if(!pv) return;
+  const pgs=[...pv.querySelectorAll(':scope > .pg')], out=[];
+  for(let i=0;i<pgs.length;){
+    if(!pgs[i].classList.contains('storypg')){ out.push(pgs[i++]); continue; }
+    const group=[]; while(i<pgs.length && pgs[i].classList.contains('storypg')) group.push(pgs[i++]);
+    for(let k=0;k<group.length;k+=2){
+      const sheet=document.createElement('section'); sheet.className='pg compact';
+      const pb=document.createElement('div'); pb.className='pb';
+      group.slice(k,k+2).forEach(g=>{ const h=document.createElement('div'); h.className='half'; h.append(...g.querySelector('.pb').children); pb.appendChild(h); });
+      sheet.append(pb, group[k].querySelector('.pf')); out.push(sheet);
+    }
+  }
+  const head=(pg,t)=>{ const h=pg.querySelector('.ph h2'); return h && h.textContent.trim()===t; };
+  const tips=out.find(pg=>head(pg,'Reading tips for this book')), key=out.find(pg=>head(pg,'Answer key'));
+  if(tips && key){ const d=tips.querySelector('.pdraw'); if(d) d.remove(); tips.querySelector('.pb').append(...key.querySelector('.pb').children); out.splice(out.indexOf(key),1); }
+  pv.replaceChildren(...out);
+  let n=0; pv.querySelectorAll(':scope > .pg').forEach(pg=>{ n++; const f=pg.querySelector('.pf span:last-child'); if(f) f.textContent=n; });
+  const c=document.querySelector('.pvcount'); if(c) c.textContent=n;
+}
 function viewPrint(b){
   const pages=b.print(b);
-  return `<div class="pvbar"><a href="#library">← Library</a><a href="#read-${b.id}">Back to the book</a><span>${b.title} · print edition · ${pages.length} US Letter pages</span><span class="pvsaver">Saver pack: <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-1-color.pdf" target="_blank" rel="noopener">print in color</a> + <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-2-black-and-white.pdf" target="_blank" rel="noopener">print in black &amp; white</a> · ${b.kind==='story'?'16 sheets instead of 28':'14 sheets instead of 16'}</span><button class="pill small ghost" data-inksave="1" aria-pressed="${inkSave}" title="Pale skies and white covers: much less ink, faster printing">Ink saver: ${inkSave?'on':'off'}</button>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
+  return `<div class="pvbar"><a href="#library">← Library</a><a href="#read-${b.id}">Back to the book</a><span>${b.title} · print edition · <span class="pvcount">${pages.length}</span> US Letter sheets</span>${b.kind==='story'?`<button class="pill small ghost" data-compact="1" aria-pressed="${compact}" title="Two story pages on each sheet">Fewer sheets: ${compact?'on':'off'}</button>`:''}<span class="pvsaver">Saver pack: <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-1-color.pdf" target="_blank" rel="noopener">print in color</a> + <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-2-black-and-white.pdf" target="_blank" rel="noopener">print in black &amp; white</a> · ${b.kind==='story'?'16 sheets instead of 28':'14 sheets instead of 16'}</span><button class="pill small ghost" data-inksave="1" aria-pressed="${inkSave}" title="Pale skies and white covers: much less ink, faster printing">Ink saver: ${inkSave?'on':'off'}</button>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
 }
 function fitPrint(){ const pv=document.querySelector('.pv'), w=document.querySelector('.pvwrap'); if(!pv||!w) return; pv.style.transform=''; w.style.height=''; w.style.width='';
   const s=Math.min(1,(document.documentElement.clientWidth-24)/816); w.style.width=(816*s)+'px'; if(s<1){ pv.style.transform=`scale(${s})`; w.style.height=(pv.offsetHeight*s)+'px'; } }
@@ -1598,7 +1629,7 @@ function render(){
   const nav=document.querySelector('.nav');
   if(state.view==='library'){ $s.innerHTML=viewLibrary(); nav.hidden=true; return; }
   const b=bookById(state.book);
-  if(state.view==='print'){ $s.innerHTML=viewPrint(b); nav.hidden=true; fitPrint(); document.fonts && document.fonts.ready.then(fitPrint); return; }
+  if(state.view==='print'){ $s.innerHTML=viewPrint(b); if(compact && b.kind==='story') compactPrint(); nav.hidden=true; fitPrint(); document.fonts && document.fonts.ready.then(fitPrint); return; }
   const pages=b.pages(); const p=pages[state.page];
   $s.innerHTML=viewReader(b); nav.hidden=false;
   $('#dots').innerHTML = pages.map((q,i)=>`<button aria-label="Page ${i+1}: ${esc(q.label)}" aria-current="${i===state.page}" data-dot="${i}"></button>`).join('');
@@ -1629,6 +1660,7 @@ document.addEventListener('click', e=>{
   if(t.closest('a.ext')) return;
   const ln=t.closest('a[href^="#"]'); if(ln){ e.preventDefault(); nav(ln.getAttribute('href')); return; }
   if(t.closest('[data-print]')){ doPrint(); return; }
+  if(t.closest('[data-compact]')){ compact=!compact; try{ compact ? localStorage.removeItem('glow-compact') : localStorage.setItem('glow-compact','0'); }catch(e){} render(); return; }
   if(t.closest('[data-inksave]')){ inkSave=!inkSave; try{ inkSave ? localStorage.removeItem('glow-inksave') : localStorage.setItem('glow-inksave','0'); }catch(e){} render(); return; }
   const dt=t.closest('[data-dot]'); if(dt){ stopSpeech(); state.page=Number(dt.dataset.dot); render(); return; }
   const gb=t.closest('[data-gobook]'); if(gb){ const cur=bookById(state.book); const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook && x.month===(cur&&cur.month)) || LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; nav('#read-'+b.id); return; }
