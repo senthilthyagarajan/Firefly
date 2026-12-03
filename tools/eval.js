@@ -72,17 +72,21 @@ function serve() {
     await page.clock.setFixedTime(new Date('2026-12-02T12:00:00'));
     await page.goto(base);
     await page.waitForTimeout(500);
-    const lib = await page.evaluate(() => ({
-      links: [...document.querySelectorAll('a.bcard')].map(a => a.getAttribute('href')),
-      future: LIBRARY.filter(b => b.date > '2026-12-02').map(b => b.id),
-      now: [...document.querySelectorAll('.lib-now a.bcard')].map(a => a.getAttribute('href'))
-    }));
-    const leaked = lib.links.filter(h => lib.future.some(id => h === '#read-' + id));
-    add('App', 'Dates: unreleased books are not in the library', leaked.length === 0, leaked.join(', '));
-    add('App', 'Dates: "This month" shows the newest released book', lib.now.includes('#read-2026-12a') && !lib.now.includes('#read-2026-12b'), lib.now.join(', '));
-    await page.evaluate(() => nav('#read-2027-02a'));
-    const blocked = await page.evaluate(() => state.view === 'library');
+    const lib = await page.evaluate(() => {
+      const home = [...document.querySelectorAll('a.cv2')].map(a => a.getAttribute('href'));
+      const now = [...document.querySelectorAll('.shelf.now a.cv2')].map(a => a.getAttribute('href'));
+      nav('#books');
+      const all = [...document.querySelectorAll('a.cv2')].map(a => a.getAttribute('href'));
+      return { links: [...home, ...all], now, future: LIBRARY.filter(b => b.date > '2026-12-02').map(b => b.id) };
+    });
+    const leaked = lib.links.filter(h => lib.future.some(id => h === '#book-' + id));
+    add('App', 'Dates: unreleased books are not on the home page or in All books', leaked.length === 0, leaked.join(', '));
+    add('App', 'Dates: "This month" shows the newest released book', lib.now.includes('#book-2026-12a') && !lib.now.includes('#book-2026-12b'), lib.now.join(', '));
+    const blocked = await page.evaluate(() => ['#read-2027-02a', '#book-2027-02a', '#print-2027-02a'].every(h => { nav(h); return state.view === 'library'; }));
     add('App', 'Dates: opening an unreleased book by link is blocked', blocked);
+    // Site structure: a book opens its book page first, and Start reading opens the story
+    const flow = await page.evaluate(() => { nav('#library'); document.querySelector('.shelf.now a.cv2').click(); const onBook = state.view === 'book' && !!document.querySelector('.toc button'); document.querySelector('.bookpage [data-jump]').click(); return onBook && state.view === 'read' && state.page > 0; });
+    add('App', 'Structure: a book opens its book page, and Start reading opens the story', flow);
     await ctx.close();
   }
 

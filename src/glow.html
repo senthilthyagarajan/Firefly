@@ -78,7 +78,60 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,246,216,.35);padding:0}
 .dots button[aria-current="true"]{background:var(--glow);transform:scale(1.35)}
 .navlabel{font:600 13px var(--f-read);white-space:nowrap;min-width:0}
-@media (max-width:480px){.navlabel{display:none}}
+.navmid{display:grid;gap:6px;min-width:150px;max-width:46vw;text-align:center}
+.navlabel{overflow:hidden;text-overflow:ellipsis}
+.navbar{display:block;height:5px;border-radius:9px;background:rgba(255,246,216,.25);overflow:hidden}
+.navbar i{display:block;height:100%;width:0;background:var(--glow);border-radius:9px;transition:width .2s}
+/* ---- site structure: home, all books, book page ---- */
+.topnav a[aria-current="page"]{background:var(--glow);color:#16233F}
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding-block:10px 4px}
+.home-hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;letter-spacing:-1px;margin:6px 0 10px;line-height:1.05}
+.home-hero p{font-size:17px;margin:0;max-width:46ch;line-height:1.55}
+.steps3{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.steps3 span{background:var(--paper);color:#16233F;border-radius:999px;padding:6px 12px;font:600 14px var(--f-read);box-shadow:var(--shadow)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 16px}
+.shelf.now{grid-template-columns:repeat(auto-fit,minmax(170px,230px));justify-content:end}
+.cv2{display:grid;gap:8px;text-decoration:none;color:var(--ink)}
+.cv2 .bk{border-radius:10px 14px 14px 10px;overflow:hidden;background:#16233F;box-shadow:var(--shadow),inset 6px 0 0 rgba(0,0,0,.18);transition:transform .15s;display:grid}
+.cv2:hover .bk{transform:translateY(-3px) rotate(-.5deg)}
+.cv2 .bk.play{background:#E4572E}
+.cv2 .bk-top{display:flex;justify-content:space-between;align-items:baseline;padding:8px 10px 6px;color:#FFF6D8;font:800 16px var(--f-display)}
+.cv2 .bk-top em{font-style:normal;color:var(--glow)}
+.cv2 .bk.play .bk-top em{color:#FFE14D}
+.cv2 .bk-top small{font:700 9px var(--f-read);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.cv2 .bk-top span{white-space:nowrap}
+.shelf .cv2 .bk-top small{display:none}
+.pill.primary{background:var(--glow);border-color:var(--glow);color:#16233F}
+.cv2 .bk svg{display:block;width:100%;height:auto}
+.cv2 .bk-title{padding:8px 10px 12px;color:#FFF6D8;font:800 17px/1.1 var(--f-display);min-height:2.3em}
+.cv2 .meta{font:600 13px var(--f-read);color:var(--ink-soft)}
+.cv2 .meta b{display:block;color:var(--ink);font:700 15px var(--f-display)}
+.cv2.locked{opacity:.55;pointer-events:none}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 14px}
+.sec-h h2{font-size:26px;font-weight:800;margin:0}
+.sec-h a{font-weight:700;color:var(--ink)}
+.nextbook.slim{margin-top:22px}
+.mini-issues{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.mini-issues .ccard{padding:12px 14px}
+.mini-issues .ccard b{font-size:18px}
+.bookpage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:34px;align-items:start;padding-top:6px}
+.bookpage .cv2{pointer-events:none}
+.bookpage h1{font-size:clamp(30px,4vw,44px);font-weight:800;margin:4px 0 8px;letter-spacing:-.5px;line-height:1.08}
+.bookpage .blurb{font-size:17px;line-height:1.55;margin:0 0 18px;max-width:52ch}
+.bookpage .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.pill.big{font-size:17px;padding:12px 22px}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:560px}
+.toc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--paper);color:#16233F;border:0;border-radius:14px;padding:12px 16px;font:600 16px var(--f-read);text-align:left;box-shadow:var(--shadow);cursor:pointer}
+.toc button span{font:500 13px var(--f-read);color:#56637D;white-space:nowrap}
+.toc button:hover{outline:2px solid var(--glow)}
+.bookpage .also{margin-top:22px;font-size:15px}
+@media (max-width:720px){
+  .home-hero{grid-template-columns:1fr}
+  .shelf.now{grid-template-columns:repeat(auto-fit,minmax(150px,230px));justify-content:start}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bookpage{grid-template-columns:1fr;gap:18px}
+  .bookpage > .cv2{max-width:230px;margin:0 auto}
+}
 
 /* covers */
 .cover{grid-template-columns:1fr;background:#16233F;color:#FFF6D8}
@@ -412,15 +465,14 @@ body.inksave .pg .ptable th, body.inksave .pg .phunt.grow{background:#fff!import
 
 <header class="bar"><div class="in">
   <a class="brand" href="#library">firefly <em>glow</em> <small>Ages 4–6</small></a>
-  <nav class="topnav" aria-label="Main"><a href="#library">Library</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="#library" data-tab="home">This month</a><a href="#books" data-tab="books">All books</a></nav>
 </div></header>
 
 <main class="stage" id="stage"></main>
 
 <nav class="nav" aria-label="Turn the page"><div class="in">
   <button class="go" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="dots" id="dots"></div>
-  <span class="navlabel" id="navlabel"></span>
+  <div class="navmid"><span class="navlabel" id="navlabel"></span><span class="navbar"><i id="navfill"></i></span></div>
   <button class="go" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </div></nav>
 
@@ -1559,29 +1611,52 @@ function speak(text, btn){
     if(btn){ btn.setAttribute('aria-pressed','true'); u.onend=u.onerror=()=>btn.setAttribute('aria-pressed','false'); } speechSynthesis.speak(u);
   }catch(e){ if(btn) btn.textContent='Read-aloud isn’t available in this browser'; }
 }
-function bookCard(b, big){
-  const out=isOut(b);
-  return `<a class="bcard ${big?'big':''}" href="#read-${b.id}"><div class="bcover ${b.kind}"><div class="bc-top"><span>firefly <em>glow</em></span><span>${b.kind==='story'?'Storybook':'Playbook'}</span></div>${art(b.cover)}<div class="bc-title">${b.title}</div></div><div class="bmeta"><div class="bdate">${b.dateLabel}${out?'':' · <span class="soonpill">Preview</span>'}</div>${big?`<p>${b.blurb}</p>`:''}<div class="bactions"><span class="pill small">Read</span>${canPrint()||true?`<span class="pill small ghost" data-printlink="${b.id}">Print edition</span>`:''}</div></div></a>`;
+// A book shown as a small portrait cover. Opens the book's page (not the reader).
+function shelfCover(b, opts={}){
+  return `<a class="cv2" href="#book-${b.id}" aria-label="${esc(b.title)}, ${b.dateLabel}"><div class="bk ${b.kind}"><div class="bk-top"><span>firefly <em>glow</em></span><small>${b.kind==='story'?'Storybook':'Playbook'}</small></div>${art(b.cover)}<div class="bk-title">${b.title}</div></div>${opts.noMeta?'':`<div class="meta"><b>${b.kind==='story'?'Storybook':'Playbook'}</b>${b.dateLabel}</div>`}</a>`;
 }
-function viewLibrary(){
-  const sorted=[...LIBRARY].sort((a,b)=>b.date.localeCompare(a.date));
-  const released=sorted.filter(isOut);
-  const newest = released.filter(b=>b.month===(released[0]||{}).month).sort((a,b)=>a.date.localeCompare(b.date));
-  const older=released.filter(b=>!newest.includes(b));
-  const months=[...new Set(older.map(b=>b.month))];
+const released = () => [...LIBRARY].filter(isOut).sort((a,b)=>b.date.localeCompare(a.date));
+function nextInfo(){
   const nb = upcoming()[0];
   const next = nb ? {date:nb.date, dateLabel:nb.dateLabel, title:nb.title, blurb:nb.blurb} : NEXT_BOOK;
-  const days=Math.max(0,Math.ceil((Date.parse(next.date+'T00:00:00')-Date.now())/864e5));
-  return `<section class="lib-hero"><div><div class="kicker">Firefly Glow · Ages 4–6 · Pre-K to 1st grade</div><h1>Two new books every month</h1><p>A <b>Storybook</b> on the 1st to read together, and a <b>Playbook</b> on the 15th full of things to make and play. Read on screen with read-aloud, or print at home.</p></div><div class="editions" aria-label="Editions"><span class="ed on">Glow <small>Ages 4–6</small></span><span class="ed">Spark <small>Ages 7–8 · coming 2027</small></span><span class="ed">Blaze <small>Ages 9–10 · coming 2027</small></span></div></section>
-  <h2 class="lib-h">This month</h2><div class="lib-now">${newest.map(b=>bookCard(b,true)).join('')}</div>
-  <div class="nextbook"><div class="days">${days}</div><div><b>${days===1?'day':'days'} until ${next.title}</b><br>${next.dateLabel}. ${next.blurb}</div></div>${PREVIEW?'<p class="lib-note">Preview mode: upcoming books are open. <a href="#nopreview">Turn off preview</a></p>':''}
-  <h2 class="lib-h">Archive</h2>${months.map(m=>`<h3 class="lib-m">${m}</h3><div class="lib-grid">${older.filter(b=>b.month===m).sort((a,b)=>a.date.localeCompare(b.date)).map(b=>bookCard(b,false)).join('')}</div>`).join('')}
-  <h3 class="lib-m">Monthly issues for ages 4–10</h3><p class="lib-note">From August to November 2026, Firefly also came out once a month for all ages, with three reading levels. These issues are still free to read and print.</p><div class="lib-grid classic">${CLASSIC.map(([id,m,t,c])=>`<a class="ccard" href="${EMBEDDED?SITE:''}classic/#issue-${id}" ${EMBEDDED?'target="_blank" rel="noopener"':''} style="--c:${c}"><b>${t}</b><span>${m}</span></a>`).join('')}</div>
-  <section class="lib-print"><h2 class="lib-h">Print it</h2><p>Every book has a print edition: full-size US Letter pages laid out like a real magazine, with an answer key at the back. Open a book’s <b>Print edition</b>, then use your browser’s Print (or the Print button in the app). For a stapled magazine, the same files work with home booklet printing or online printers like Lulu.</p></section>`;
+  return {...next, days: Math.max(0,Math.ceil((Date.parse(next.date+'T00:00:00')-Date.now())/864e5))};
+}
+function viewLibrary(){
+  const rel = released();
+  const month = (rel[0]||{}).month;
+  const now = rel.filter(b=>b.month===month).sort((a,b)=>a.date.localeCompare(b.date));
+  const recent = rel.filter(b=>!now.includes(b)).slice(0,4);
+  const n = nextInfo();
+  return `<section class="home-hero"><div><div class="kicker">Firefly Glow · Ages 4–6 · Pre-K to 1st grade</div><h1>Two picture books a month</h1><p>A <b>Storybook</b> on the 1st to read together, and a <b>Playbook</b> on the 15th full of things to make and play.</p><div class="steps3"><span>📖 Read on screen, with read-aloud</span><span>🖨️ Or print at home</span><span>🔒 No ads, no accounts</span></div></div>
+  <div><div class="kicker" style="margin-bottom:8px">This month · ${month||''}</div><div class="shelf now">${now.map(b=>shelfCover(b)).join('')}</div></div></section>
+  <div class="nextbook slim"><div class="days">${n.days}</div><div><b>${n.days===1?'day':'days'} until ${n.title}</b><br>${n.dateLabel}. ${n.blurb}</div></div>${PREVIEW?'<p class="lib-note">Preview mode: upcoming books are open. <a href="#nopreview">Turn off preview</a></p>':''}
+  ${recent.length?`<div class="sec-h"><h2>Earlier books</h2><a href="#books">See all ${rel.length} books →</a></div><div class="shelf">${recent.map(b=>shelfCover(b)).join('')}</div>`:''}
+  <div class="sec-h"><h2>Monthly issues, ages 4–10</h2></div><p class="lib-note">August to November 2026: one magazine a month with three reading levels. Still free to read and print.</p><div class="mini-issues">${CLASSIC.map(([id,m,t,c])=>`<a class="ccard" href="${EMBEDDED?SITE:''}classic/#issue-${id}" ${EMBEDDED?'target="_blank" rel="noopener"':''} style="--c:${c}"><b>${t}</b><span>${m}</span></a>`).join('')}</div>`;
+}
+function viewBooks(){
+  const rel = released();
+  const months = [...new Set(rel.map(b=>b.month))];
+  return `<div class="sec-h" style="margin-top:6px"><h2>All books</h2><span class="lib-note" style="margin:0">${rel.length} books · newest first</span></div>${months.map(m=>`<h3 class="lib-m">${m}</h3><div class="shelf">${rel.filter(b=>b.month===m).sort((a,b)=>a.date.localeCompare(b.date)).map(b=>shelfCover(b)).join('')}</div>`).join('')}`;
+}
+// The sections of a book, for its contents list: consecutive pages with the same label form one section.
+function sections(b){
+  const pages=b.pages(), out=[];
+  pages.forEach((p,i)=>{ const last=out[out.length-1]; if(last && last.label===p.label) last.n++; else out.push({label:p.label, start:i, n:1}); });
+  for(let k=out.length-2;k>=0;k--){ if(['Story','A world story'].includes(out[k].label) && out[k].n===1){ out[k+1].start=out[k].start; out[k+1].n++; out.splice(k,1); } }
+  return out.filter(x=>x.label!=='Cover');
+}
+function viewBook(b){
+  const sib = LIBRARY.find(x=>x.month===b.month && x.id!==b.id && isOut(x));
+  const started = (pos[b.id]||0) > 0;
+  return `<div class="readbar"><a class="pill small" href="#library">← This month</a><a class="pill small ghost" href="#books">All books</a></div>
+  <section class="bookpage">${shelfCover(b,{noMeta:true})}<div><div class="kicker">${b.kind==='story'?'Storybook':'Playbook'} · ${b.dateLabel}</div><h1>${b.title}</h1><p class="blurb">${b.blurb}</p>
+  <div class="acts"><button class="pill big primary" data-jump="${started?pos[b.id]:(sections(b)[0]||{start:0}).start}">${started?'Keep reading':'Start reading'}</button><a class="pill big ghost" href="#print-${b.id}">Print it</a></div>
+  <h3 style="margin:0 0 10px">Inside this book</h3><ol class="toc">${sections(b).map(x=>`<li><button data-jump="${x.start}">${esc(x.label)}<span>${x.n} ${x.n===1?'page':'pages'}</span></button></li>`).join('')}</ol>
+  ${sib?`<p class="also">Also this month: <a href="#book-${sib.id}">${sib.title}</a></p>`:''}</div></section>`;
 }
 function viewReader(b){
   const pages=b.pages(); const p=pages[state.page];
-  return `<div class="readbar"><a class="pill small" href="#library">← Library</a><span class="rb-title">${b.title} <small>${b.dateLabel}</small></span><a class="pill small ghost" href="#print-${b.id}">Print edition</a></div>${p.html}`;
+  return `<div class="readbar"><a class="pill small" href="#book-${b.id}">← ${esc(b.title)}</a><span class="rb-title"></span><a class="pill small ghost" href="#print-${b.id}">Print</a></div>${p.html}`;
 }
 // Ink saver is on unless the reader turns it off (remembered on this device).
 let inkSave = (()=>{ try{ return localStorage.getItem('glow-inksave')!=='0'; }catch(e){ return true; } })();
@@ -1609,7 +1684,7 @@ function compactPrint(){
 }
 function viewPrint(b){
   const pages=b.print(b);
-  return `<div class="pvbar"><a href="#library">← Library</a><a href="#read-${b.id}">Back to the book</a><span>${b.title} · print edition · <span class="pvcount">${pages.length}</span> US Letter sheets</span>${b.kind==='story'?`<button class="pill small ghost" data-compact="1" aria-pressed="${compact}" title="Two story pages on each sheet">Fewer sheets: ${compact?'on':'off'}</button>`:''}<span class="pvsaver">Saver pack: <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-1-color.pdf" target="_blank" rel="noopener">print in color</a> + <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-2-black-and-white.pdf" target="_blank" rel="noopener">print in black &amp; white</a> · ${b.kind==='story'?'16 sheets instead of 28':'14 sheets instead of 16'}</span><button class="pill small ghost" data-inksave="1" aria-pressed="${inkSave}" title="Pale skies and white covers: much less ink, faster printing">Ink saver: ${inkSave?'on':'off'}</button>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
+  return `<div class="pvbar"><a href="#book-${b.id}">← Back to the book</a><span>${b.title} · print edition · <span class="pvcount">${pages.length}</span> US Letter sheets</span>${b.kind==='story'?`<button class="pill small ghost" data-compact="1" aria-pressed="${compact}" title="Two story pages on each sheet">Fewer sheets: ${compact?'on':'off'}</button>`:''}<span class="pvsaver">Saver pack: <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-1-color.pdf" target="_blank" rel="noopener">print in color</a> + <a class="ext" href="${(EMBEDDED||NATIVE)?SITE:''}print/firefly-glow-${b.id}-saver-2-black-and-white.pdf" target="_blank" rel="noopener">print in black &amp; white</a> · ${b.kind==='story'?'16 sheets instead of 28':'14 sheets instead of 16'}</span><button class="pill small ghost" data-inksave="1" aria-pressed="${inkSave}" title="Pale skies and white covers: much less ink, faster printing">Ink saver: ${inkSave?'on':'off'}</button>${canPrint()?`<button class="pill small" data-print="1">Print</button>`:`<span class="pvnote">Open this page in Safari or Chrome to print.</span>`}</div><div class="pvwrap"><div class="pv">${pages.join('')}</div></div>`;
 }
 function fitPrint(){ const pv=document.querySelector('.pv'), w=document.querySelector('.pvwrap'); if(!pv||!w) return; pv.style.transform=''; w.style.height=''; w.style.width='';
   const s=Math.min(1,(document.documentElement.clientWidth-24)/816); w.style.width=(816*s)+'px'; if(s<1){ pv.style.transform=`scale(${s})`; w.style.height=(pv.offsetHeight*s)+'px'; } }
@@ -1618,10 +1693,12 @@ function route(){
   stopSpeech();
   let m;
   if(h==='preview' || h==='nopreview'){ try{ h==='preview' ? localStorage.setItem('glow-preview','1') : localStorage.removeItem('glow-preview'); }catch(e){} location.replace(location.pathname+location.search); return; }
-  if((m=h.match(/^(?:read|print)-(.+)$/)) && bookById(m[1]) && !isOut(bookById(m[1]))){ state.view='library'; state.book=null; render(); return; }
+  if((m=h.match(/^(?:read|print|book)-(.+)$/)) && bookById(m[1]) && !isOut(bookById(m[1]))){ state.view='library'; state.book=null; render(); return; }
   if((m=h.match(/^read-(.+)$/)) && bookById(m[1])){ const b=bookById(m[1]); if(state.book!==b.id){ state.book=b.id; state.page=Math.min(pos[b.id]||0, b.pages().length-1); } state.view='read'; }
   else if((m=h.match(/^print-(.+)$/)) && bookById(m[1])){ state.book=m[1]; state.view='print'; }
-  else if(h==='storybook' || h==='playbook'){ const b=[...LIBRARY].filter(isOut).sort((a,b)=>b.date.localeCompare(a.date)).find(x=>x.kind===(h==='storybook'?'story':'play')); location.replace('#read-'+b.id); return; }
+  else if((m=h.match(/^book-(.+)$/)) && bookById(m[1])){ state.book=m[1]; state.view='book'; }
+  else if(h==='books'){ state.view='books'; state.book=null; }
+  else if(h==='storybook' || h==='playbook'){ const b=[...LIBRARY].filter(isOut).sort((a,b)=>b.date.localeCompare(a.date)).find(x=>x.kind===(h==='storybook'?'story':'play')); location.replace('#book-'+b.id); return; }
   else { state.view='library'; state.book=null; }
   render();
 }
@@ -1632,13 +1709,16 @@ function render(){
   let pm=document.getElementById('pm'); if(!pm){ pm=document.createElement('style'); pm.id='pm'; document.head.appendChild(pm); }
   pm.textContent = state.view==='print' ? '@page{size:letter;margin:0}' : '';
   const nav=document.querySelector('.nav');
+  document.querySelectorAll('.topnav a').forEach(a=>{ const on=(a.dataset.tab==='home'&&state.view==='library')||(a.dataset.tab==='books'&&state.view==='books'); on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'); });
   if(state.view==='library'){ $s.innerHTML=viewLibrary(); nav.hidden=true; return; }
+  if(state.view==='books'){ $s.innerHTML=viewBooks(); nav.hidden=true; return; }
+  if(state.view==='book'){ $s.innerHTML=viewBook(bookById(state.book)); nav.hidden=true; return; }
   const b=bookById(state.book);
   if(state.view==='print'){ $s.innerHTML=viewPrint(b); if(compact && b.kind==='story') compactPrint(); nav.hidden=true; fitPrint(); document.fonts && document.fonts.ready.then(fitPrint); return; }
   const pages=b.pages(); const p=pages[state.page];
   $s.innerHTML=viewReader(b); nav.hidden=false;
-  $('#dots').innerHTML = pages.map((q,i)=>`<button aria-label="Page ${i+1}: ${esc(q.label)}" aria-current="${i===state.page}" data-dot="${i}"></button>`).join('');
-  $('#navlabel').textContent = `${p.label} · ${state.page+1} of ${pages.length}`;
+  $('#navlabel').textContent = `Page ${state.page+1} of ${pages.length} · ${p.label}`;
+  $('#navfill').style.width = ((state.page+1)/pages.length*100)+'%';
   $('#prev').disabled = state.page===0; $('#next').disabled = state.page===pages.length-1;
   if(p.html.includes('page cover')) addSnow();
   setupPads();
@@ -1668,6 +1748,7 @@ document.addEventListener('click', e=>{
   if(t.closest('[data-compact]')){ compact=!compact; try{ compact ? localStorage.removeItem('glow-compact') : localStorage.setItem('glow-compact','0'); }catch(e){} render(); return; }
   if(t.closest('[data-inksave]')){ inkSave=!inkSave; try{ inkSave ? localStorage.removeItem('glow-inksave') : localStorage.setItem('glow-inksave','0'); }catch(e){} render(); return; }
   const dt=t.closest('[data-dot]'); if(dt){ stopSpeech(); state.page=Number(dt.dataset.dot); render(); return; }
+  const jp=t.closest('[data-jump]'); if(jp && state.book){ const id=state.book; state.page=Number(jp.dataset.jump); nav('#read-'+id); return; }
   const gb=t.closest('[data-gobook]'); if(gb){ const cur=bookById(state.book); const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook && x.month===(cur&&cur.month)) || LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; nav('#read-'+b.id); return; }
   const gi=t.closest('[data-goid]'); if(gi){ const b=bookById(gi.dataset.goid); if(b && isOut(b)){ state.book=null; nav('#read-'+b.id); } else if(b){ gi.textContent='Opens '+b.dateLabel; } return; }
   const rd=t.closest('[data-read]'); if(rd){ if(rd.getAttribute('aria-pressed')==='true'){ stopSpeech(); return; } speak(bookById(state.book).pages()[state.page].say, rd); return; }
