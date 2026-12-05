@@ -90,7 +90,7 @@ function serve() {
     const flow = await page.evaluate(() => {
       nav('#library'); document.querySelector('.shelf.now a.cv2').click();
       const b = bookById(state.book);
-      const all = state.view === 'book' && document.querySelectorAll('.scrollbook > .sbpage').length === b.pages().length && !!document.querySelector('.jump [data-jump]');
+      const all = state.view === 'book' && document.querySelectorAll('.scrollbook > .sbpage').length === b.pages().length && !!document.querySelector('.readbar [href^="#print-"]');
       nav('#read-' + b.id);
       return all && state.view === 'book' && document.querySelector('.nav').hidden;
     });
