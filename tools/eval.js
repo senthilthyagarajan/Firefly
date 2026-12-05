@@ -119,6 +119,12 @@ function serve() {
     const okSched = ((d.getDate() === 1 && id.endsWith('a')) || (d.getDate() === 15 && id.endsWith('b') && meta.kind === 'play')) && id.startsWith(meta.date.slice(0, 7));
     add(B, 'Schedule: books on the 1st and 15th, id matches date', okSched, meta.date);
     add(B, 'Schedule: date label and month match the date', meta.dateLabel === label && meta.month === d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), `${meta.dateLabel} / ${meta.month}`);
+    // Puzzles: every word in a word search must be in the grid exactly where the answer key says
+    if (meta.data) { const dd = JSON.parse(meta.data); if (dd.wordsearch) { const ws = dd.wordsearch;
+      const miss = ws.words.filter(([w, r, c, dir]) => [...w].some((ch, k) => (dir === 'a' ? (ws.rows[r] || '')[c + k] : (ws.rows[r + k] || '')[c]) !== ch));
+      add(B, 'Puzzles: every word-search word is where the answer key says', miss.length === 0, miss.map(x => x[0]).join(', ')); } }
+    if (meta.data) { const dd = JSON.parse(meta.data); if (dd.math && dd.math.add) { const [, ans, ch, , x, y] = dd.math.add;
+      add(B, 'Math: the addition picture adds up to the answer, and the answer is a choice', (x == null || x + y === ans) && ch.filter(c => c === ans).length === 1, `${x}+${y}=${ans}`); } }
     add(B, 'Has title and blurb', meta.title && meta.blurb && meta.blurb.length > 30);
     const wantP = meta.fmt === 'wonder' ? 24 : meta.kind === 'story' ? 28 : 16;
     add(B, `Print: ${wantP} pages, a multiple of 4 for booklets`, meta.np === wantP, `${meta.np} pages`);
