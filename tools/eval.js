@@ -120,7 +120,7 @@ function serve() {
     add(B, 'Schedule: books on the 1st and 15th, id matches date', okSched, meta.date);
     add(B, 'Schedule: date label and month match the date', meta.dateLabel === label && meta.month === d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), `${meta.dateLabel} / ${meta.month}`);
     add(B, 'Has title and blurb', meta.title && meta.blurb && meta.blurb.length > 30);
-    const wantP = meta.fmt === 'wonder' ? 20 : meta.kind === 'story' ? 28 : 16;
+    const wantP = meta.fmt === 'wonder' ? 24 : meta.kind === 'story' ? 28 : 16;
     add(B, `Print: ${wantP} pages, a multiple of 4 for booklets`, meta.np === wantP, `${meta.np} pages`);
     if (meta.data && meta.kind === 'story') {
       const cast = KIDS.filter(k => meta.data.includes(`"w":"${k}"`));

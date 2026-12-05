@@ -27,8 +27,8 @@ PLAY = dict(spread=(15, 0), color_full=[], two_up=[2], full=[3, 4, 5, 6, 7, 8, 9
 # Monthly issues (ages 4-10): pages are text-dense, so they stay full size; the comic and story print in color.
 CLASSIC = dict(spread=(19, 0), color_full=[2, 3], two_up=[], full=[1] + list(range(4, 19)), grown=[])
 # Wonder Playbooks (from 2027): cover spread; Big Question + comic in color two to a sheet; the rest black and white.
-WONDER = dict(spread=(19, 0), color_full=[], two_up=[1, 5], full=list(range(2, 5)) + list(range(6, 17)), grown=[17, 18])
-EXPECT = {'story': 28, 'play': 16, 'classic': 20, 'wonder': 20}
+WONDER = dict(spread=(23, 0), color_full=[], two_up=[1, 6], full=[2, 3, 4, 5] + list(range(7, 20)) + [22], grown=[20, 21])
+EXPECT = {'story': 28, 'play': 16, 'classic': 20, 'wonder': 24}
 
 
 def two_up(a, b, gray=False):
