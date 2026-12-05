@@ -16,7 +16,7 @@ const quick = process.argv.includes('--quick'); // phone only, skips iPad pass
 // Words that should never appear in a book for 4–6 year olds.
 const BANNED = /\b(kill(s|ed|ing)?|dead|death|die[ds]?|dying|blood(y)?|guns?|weapons?|knife|stupid|dumb|idiot|hate[ds]?|shut up|ugly|loser|beer|wine|drunk|cigarette|devil|hell|damn|crap|sexy|gambl\w*)\b/i;
 // Reviewed exceptions: phrases where a banned word is fine (science facts).
-const ALLOWED_PHRASES = [/pumps blood/gi];
+const ALLOWED_PHRASES = [/pumps blood/gi, /been drunk by a dinosaur/gi, /dies in indiana/gi]; // heart science; water cycle; Johnny Appleseed timeline
 // Firefly is festival-free and non-religious: no holidays or faith content in the books.
 const FESTIVAL = /\b(christmas|xmas|santa|easter|halloween|trick-or-treat\w*|jack-o'?-lantern|diwali|deepavali|holi|hanukkah|chanukah|kwanzaa|ramadan|eid|thanksgiving|valentines?|lunar new year|god|gods|goddess|prayers?|pray(ed|ing)?|worship|church|temple|mosque|synagogue|bible|quran|scripture|heaven|angels?|saints?)\b/i;
 const MAX_SENTENCE_WORDS = 30;   // longest single sentence on a story page (read-aloud)
@@ -196,6 +196,27 @@ function serve() {
     console.log(`checked ${B}`);
   }
   add('App', 'No script errors while reading every page', errors.length === 0, [...new Set(errors)].slice(0, 3).join(' | '));
+
+  // ---- 4. Monthly issues (/classic/): every issue and age opens and prints cleanly, festival-free --
+  {
+    const page = await browser.newPage({ viewport: { width: 900, height: 1100 } });
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    await page.goto(base + 'classic/');
+    await page.waitForTimeout(500);
+    const views = await page.evaluate(() => ISSUES.flatMap(i => Object.keys(AGES).flatMap(a => [`#issue-${i.id}`, `#print-${i.id}-${a}`])));
+    let text = '';
+    for (const v of views) {
+      await page.evaluate(h => { location.hash = h; route(); }, v);
+      text += await page.evaluate(() => document.getElementById('app').innerText);
+    }
+    add('Monthly issues', `All ${views.length} issue and print views open without script errors`, errs.length === 0, [...new Set(errs)].slice(0, 3).join(' | '));
+    const fest = text.match(new RegExp(FESTIVAL.source, 'gi'));
+    add('Monthly issues', 'Festival-free: no holidays or religious content', !fest, fest ? [...new Set(fest.map(w => w.toLowerCase()))].join(', ') : '');
+    const bad = ALLOWED_PHRASES.reduce((t, re) => t.replace(re, ''), text).match(new RegExp(BANNED.source, 'gi'));
+    add('Monthly issues', 'Safety: no banned words', !bad, bad ? [...new Set(bad)].join(', ') : '');
+    await page.close();
+  }
 
   await browser.close();
   srv.close();
