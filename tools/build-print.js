@@ -164,7 +164,7 @@ const only = process.argv[2];
     await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true });
     console.log('wrote', path.relative(root, file));
     await printShopFiles(page, path.join(dir, 'print-shop'), `firefly-glow-${id}`);
-    await homePrint(browser, gw, '#print-' + id, `firefly-glow-${id}`, dir, await page.evaluate(id => bookById(id).kind, id));
+    await homePrint(browser, gw, '#print-' + id, `firefly-glow-${id}`, dir, await page.evaluate(id => bookById(id).fmt || bookById(id).kind, id));
   }
   fs.unlinkSync(gw);
 

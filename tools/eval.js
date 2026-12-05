@@ -109,7 +109,7 @@ function serve() {
   if (ipad) { await ipad.goto(base + '?preview'); await ipad.waitForTimeout(600); }
 
   for (const id of IDS) {
-    const meta = await phone.evaluate(id => { const b = bookById(id); return { id: b.id, kind: b.kind, date: b.date, month: b.month, dateLabel: b.dateLabel, title: b.title, blurb: b.blurb, data: b.data ? JSON.stringify(b.data) : null, n: b.pages().length, np: b.print(b).length }; }, id);
+    const meta = await phone.evaluate(id => { const b = bookById(id); return { id: b.id, kind: b.kind, fmt: b.fmt || '', date: b.date, month: b.month, dateLabel: b.dateLabel, title: b.title, blurb: b.blurb, data: b.data ? JSON.stringify(b.data) : null, n: b.pages().length, np: b.print(b).length }; }, id);
     const B = `${id} ${meta.title}`;
 
     // Schema and schedule
@@ -120,7 +120,8 @@ function serve() {
     add(B, 'Schedule: books on the 1st and 15th, id matches date', okSched, meta.date);
     add(B, 'Schedule: date label and month match the date', meta.dateLabel === label && meta.month === d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), `${meta.dateLabel} / ${meta.month}`);
     add(B, 'Has title and blurb', meta.title && meta.blurb && meta.blurb.length > 30);
-    add(B, `Print: ${meta.kind === 'story' ? 28 : 16} pages, a multiple of 4 for booklets`, meta.np === (meta.kind === 'story' ? 28 : 16), `${meta.np} pages`);
+    const wantP = meta.fmt === 'wonder' ? 20 : meta.kind === 'story' ? 28 : 16;
+    add(B, `Print: ${wantP} pages, a multiple of 4 for booklets`, meta.np === wantP, `${meta.np} pages`);
     if (meta.data && meta.kind === 'story') {
       const cast = KIDS.filter(k => meta.data.includes(`"w":"${k}"`));
       add(B, 'Cast: Pia, Ben and Gus all appear (diverse cast)', cast.length === 3, cast.join(', '));
