@@ -1616,7 +1616,7 @@ function syncChrome(){ document.querySelectorAll('.brand-name').forEach(e=>e.tex
   const h=document.querySelector('.top'); if(h) document.documentElement.style.setProperty('--toph', h.offsetHeight+'px'); }
 window.addEventListener('resize', syncChrome);
 /* ---------- app platform: native iOS (Capacitor), installed PWA, or browser ---------- */
-// Ink saver is on unless the reader turns it off (shared with Firefly Glow on this device).
+// Ink saver is on unless the reader turns it off (shared with Firefly Wonder on this device).
 var inkSave = (()=>{ try{ return localStorage.getItem('glow-inksave')!=='0'; }catch(e){ return true; } })();
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const EMBEDDED = (()=>{ try{ return window.top!==window; }catch(e){ return true; } })();
@@ -1648,7 +1648,7 @@ if('serviceWorker' in navigator && !NATIVE && !EMBEDDED && /^https?:$/.test(loca
 document.addEventListener('click', e=>{ if(e.target.closest('[data-print]')){ e.preventDefault(); doPrint(); }
   if(e.target.closest('[data-inksave]')){ e.preventDefault(); inkSave=!inkSave; try{ inkSave ? localStorage.removeItem('glow-inksave') : localStorage.setItem('glow-inksave','0'); }catch(_){} route(); } });
 document.addEventListener('click', e=>{ const p=e.target.closest('.pick'); if(!p||p.closest('.pg')) return; p.classList.remove('yes','no'); void p.offsetWidth; p.classList.add(p.dataset.ok==='1'?'yes':'no'); });
-if(location.pathname.includes('/classic/')){ const bn=document.createElement('a'); bn.href='../'; bn.className='classic-banner'; bn.innerHTML='<b>New:</b> Firefly Glow brings two picture books a month for ages 4–6. Open the library →'; document.body.insertBefore(bn, document.querySelector('main')); }
+if(location.pathname.includes('/classic/')){ const bn=document.createElement('a'); bn.href='../'; bn.className='classic-banner'; bn.innerHTML='<b>New:</b> Firefly Wonder brings two picture books a month for ages 4–6. Open the library →'; document.body.insertBefore(bn, document.querySelector('main')); }
 syncChrome();
 route();
 </script>

@@ -1,4 +1,4 @@
-<title>Firefly Glow</title>
+<title>Firefly Wonder</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
   --paper:#FFFFFF;        /* book pages stay paper-white in both themes */
   --ink:#16233F;          /* night-blue ink */
   --ink-soft:#56637D;
-  --glow:#F4B400;         /* firefly glow, the one accent */
+  --glow:#F4B400;         /* firefly wonder, the one accent */
   --berry:#E4572E;        /* refrains and alerts */
   --pine:#2E8B57;
   --line:#D5E0EC;
@@ -131,6 +131,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .scrollbook{display:grid;gap:22px}
 .sbpage{scroll-margin-top:76px}
 .sbpage .pageno{display:none}
+.sortgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sortcard{display:grid;gap:4px;justify-items:center;background:#fff;border:2px solid #D5E0EC;border-radius:16px;padding:10px;font:600 15px var(--f-read);color:#16233F;cursor:pointer}
+.sortcard svg{width:100%;height:auto;border-radius:10px;background:#F2F7FD}
+.sortcard .ans{visibility:hidden;background:#FFE14D;border-radius:999px;padding:2px 10px;font-weight:700}
+.sortcard.shown .ans{visibility:visible}
+.lablist,.howlist,.talklist{font-size:18px;line-height:1.55;margin:0;padding-left:1.3em}
+.howgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.howart svg{width:100%;height:auto}
+.factcard{display:grid;grid-template-columns:1fr 1fr;max-width:520px;border:3px dashed #A9BCDD;border-radius:16px;overflow:hidden}
+.fc-front{display:grid;justify-items:center;gap:4px;padding:14px;background:#FFF6D8;font:700 22px var(--f-display);color:#16233F}
+.fc-front svg{width:70%;height:auto}.fc-front span{font:600 11px var(--f-read);color:#56637D}
+.fc-back{display:flex;align-items:center;padding:16px;background:#fff;font-size:17px;line-height:1.45;color:#16233F;border-left:2px dashed #A9BCDD}
+.fc-back p{margin:0}
+.pg .psort{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:none}
+.pg .psort div{display:grid;gap:4px;justify-items:center;border:2px solid #D5E0EC;border-radius:14px;padding:8px}
+.pg .psort svg{width:100%;height:110px;border-radius:8px}
+.pg .psort b{font-size:16px}.pg .psort span{font-size:14px;color:#56637D;letter-spacing:.04em}
+.pg .plab,.pg .phow{font-size:18px;line-height:1.5;margin:0;padding-left:1.3em}
+.pg .phowart svg{display:block;width:70%;height:auto;margin:0 auto}
+.pg .pfact{display:grid;grid-template-columns:1fr 1fr;border:3px dashed #16233F;border-radius:14px;overflow:hidden;flex:none;height:300px}
+.pg .pfact .fc-front svg{width:60%}
+.pg .pjournal{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pg .pjournal div{border:2px dashed #A9BCDD;border-radius:14px;padding:10px;font-size:16px}
+@media (max-width:600px){.sortgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.howgrid,.factcard{grid-template-columns:1fr}.fc-back{border-left:0;border-top:2px dashed #A9BCDD}}
 .bookend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 10px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{color:#EAF0FA}:root:not([data-theme="light"]) .pill.ghost{color:#EAF0FA;border-color:#EAF0FA}:root:not([data-theme="light"]) .kicker{color:#9FB2CF}:root:not([data-theme="light"]) .page .kicker, :root:not([data-theme="light"]) .pg .kicker{color:#56637D}:root:not([data-theme="light"]) .cv2 .meta, :root:not([data-theme="light"]) .cv2 .meta b, :root:not([data-theme="light"]) .sec-h a{color:#EAF0FA}}
 :root[data-theme="dark"] body{color:#EAF0FA}:root[data-theme="dark"] .pill.ghost{color:#EAF0FA;border-color:#EAF0FA}
@@ -445,7 +469,7 @@ body.inksave .pv rect[width="400"][height="300"]:not([fill^="rgba"]){fill:#fff}
 body.inksave .pg .ptext, body.inksave .pg .ptitle{background:#fff!important;box-shadow:inset 0 0 0 2px #E1E8F1}
 body.inksave .pg .ptable th, body.inksave .pg .phunt.grow{background:#fff!important}
 .cv-top{display:flex;justify-content:space-between;align-items:flex-end;padding:30px 40px 16px}
-.cv-name{font:800 96px/.8 var(--f-display);letter-spacing:-4px;color:#FFF6D8;text-shadow:5px 5px 0 #0A1226}
+.cv-name{font:800 80px/.85 var(--f-display);letter-spacing:-3px;color:#FFF6D8;text-shadow:5px 5px 0 #0A1226;white-space:nowrap}
 .cv-name em{font-style:normal;color:#F4B400}
 .cv-meta{text-align:right;font:700 15px/1.35 var(--f-read);text-transform:uppercase;letter-spacing:.08em}
 .cv-art{border-block:4px solid #0A1226;flex:none}
@@ -473,7 +497,7 @@ body.inksave .pg .ptable th, body.inksave .pg .phunt.grow{background:#fff!import
 </style>
 
 <header class="bar"><div class="in">
-  <a class="brand" href="#library">firefly <em>glow</em> <small>Ages 4–6</small></a>
+  <a class="brand" href="#library">firefly <em>wonder</em> <small>Ages 4–6</small></a>
   <nav class="topnav" aria-label="Main"><a href="#library" data-tab="home">This month</a><a href="#books" data-tab="books">Archive</a></nav>
 </div></header>
 
@@ -852,7 +876,7 @@ function storyPage(pg, label, n){
 }
 const coverArt = (cfg) => art(cfg);
 const SB = [];
-SB.push({label:'Cover', say:'Firefly Glow. The Snowflake Storybook. December 2026.', html:`<article class="page cover"><div class="art">${coverArt({bg:'snowday', seed:21, house:1, ch:[{w:'pari',x:70,m:'laugh',a:'up',scarf:1},{w:'gajju',x:180,m:'happy',a:'up',scarf:1},{w:'bablu',x:300,m:'laugh',a:'wave',f:1,scarf:1}], top:[['flake',243,166,.45]], alt:'Firefly Glow cover: Gus catches a snowflake'})}<div class="badge">Ages 4–6<small>Read aloud</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Glow · Storybook · December 1, 2026</div><h1>The <em>Snowflake</em> Storybook</h1><p class="sub">A new story about Gus, a winter tale from Ukraine, and a counting rhyme to say together.</p><div class="chips"><span>Gus and the Snowflake</span><span>The Mitten</span><span>Snow Day Counting</span></div></div></article>`});
+SB.push({label:'Cover', say:'Firefly Wonder. The Snowflake Storybook. December 2026.', html:`<article class="page cover"><div class="art">${coverArt({bg:'snowday', seed:21, house:1, ch:[{w:'pari',x:70,m:'laugh',a:'up',scarf:1},{w:'gajju',x:180,m:'happy',a:'up',scarf:1},{w:'bablu',x:300,m:'laugh',a:'wave',f:1,scarf:1}], top:[['flake',243,166,.45]], alt:'Firefly Wonder cover: Gus catches a snowflake'})}<div class="badge">Ages 4–6<small>Read aloud</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Wonder · Storybook · December 1, 2026</div><h1>The <em>Snowflake</em> Storybook</h1><p class="sub">A new story about Gus, a winter tale from Ukraine, and a counting rhyme to say together.</p><div class="chips"><span>Gus and the Snowflake</span><span>The Mitten</span><span>Snow Day Counting</span></div></div></article>`});
 SB.push({label:'Story', say:'Gus and the Snowflake.', html:`<article class="page title-page"><div class="art">${art({bg:'close',seed:30,top:[['flake',200,150,2.2]],alt:'A big snowflake'})}</div><div class="words"><div class="kicker">Story · 12 pages</div><h2>Gus and the Snowflake</h2><p class="note">Join in when you see the red words: <span class="join">Plip! Gone.</span></p></div></article>`});
 STORY.forEach((pg,i)=>SB.push(storyPage(pg,'Gus and the Snowflake',i+1)));
 SB.push({label:'A world story', say:'The Mitten. A story from Ukraine. People in Ukraine have told this story for hundreds of years.', html:`<article class="page title-page"><div class="art">${art({bg:'forest',seed:40,props:[['mitten',200,262,1.6,{heads:['mouse','rabbit','bear']}]],alt:'The Mitten'})}</div><div class="words"><div class="kicker">A story from Ukraine · 6 pages</div><h2>The Mitten</h2><p class="note">People in Ukraine have told this story for hundreds of years. Say the knock-knock question together every time.</p></div></article>`});
@@ -872,7 +896,7 @@ SB.push({label:'For grown-ups', say:'', html:`<article class="page act"><div cla
    THE PLAYBOOK (December 15)
    ===================================================================== */
 const PB = [];
-PB.push({label:'Cover', say:'Firefly Glow. The Snowflake Playbook. December 15.', html:`<article class="page cover"><div class="art">${art({bg:'snowday',seed:61,ch:[{w:'gajju',x:150,m:'laugh',a:'up',scarf:1},{w:'pari',x:300,m:'happy',a:'wave',f:1,scarf:1}],props:[['snowman',232,286,1,'nose']],alt:'Gus and Pia build a snowman'})}<div class="badge">Ages 4–6<small>Make &amp; play</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Glow · Playbook · December 15, 2026</div><h1>The <em>Snowflake</em> Playbook</h1><p class="sub">Things to make, test and play, all from the Storybook.</p><div class="chips"><span>Comic</span><span>Melting race</span><span>Paper snowflake</span><span>Bird feeder</span><span>Games</span><span>Coloring</span></div></div></article>`});
+PB.push({label:'Cover', say:'Firefly Wonder. The Snowflake Playbook. December 15.', html:`<article class="page cover"><div class="art">${art({bg:'snowday',seed:61,ch:[{w:'gajju',x:150,m:'laugh',a:'up',scarf:1},{w:'pari',x:300,m:'happy',a:'wave',f:1,scarf:1}],props:[['snowman',232,286,1,'nose']],alt:'Gus and Pia build a snowman'})}<div class="badge">Ages 4–6<small>Make &amp; play</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Wonder · Playbook · December 15, 2026</div><h1>The <em>Snowflake</em> Playbook</h1><p class="sub">Things to make, test and play, all from the Storybook.</p><div class="chips"><span>Comic</span><span>Melting race</span><span>Paper snowflake</span><span>Bird feeder</span><span>Games</span><span>Coloring</span></div></div></article>`});
 PB.push({label:'Comic', say:'Gus builds a snowman. Roll! Perfect! Uh oh. Ah-choo!', html:`<article class="page act"><div class="words"><div class="kicker">Comic</div><h2>Gus Builds a Snowman</h2><div class="strip">${[
   {bg:'snowday',seed:71,ch:[{w:'gajju',x:150,m:'happy'}],props:[['snowman',270,286,1,'base']],b:[['Roll, roll, roll!',46,8,'l']]},
   {bg:'snowday',seed:72,ch:[{w:'gajju',x:130,m:'laugh',a:'up'}],props:[['snowman',270,286,1,'nose']],b:[['Perfect!',10,8,'r']]},
@@ -917,16 +941,16 @@ const COLOR_PAGE = () => `<rect class="c" x="2" y="2" width="396" height="396"/>
 PB.push({label:'Coloring', say:'Color Grandma’s sunny window. Pick a color, then tap a shape.', html:`<article class="page act"><div class="words"><div class="kicker">Coloring</div><h2>Grandma’s sunny window</h2><p class="lede">Pick a color, then tap a shape. White works as an eraser.</p><div class="drawtools" id="cpal">${['#F4B400','#FFE14D','#E4572E','#F28C38','#2E8B57','#8CCB6A','#2F6DB5','#7FB2E5','#9B6BC9','#8B5A3C','#FFFFFF'].map((c,i)=>`<button class="swatch" data-fill="${c}" style="background:${c}" aria-label="Color" aria-pressed="${i===0}"></button>`).join('')}<button class="pill small" data-clearcolor="1">Start again</button></div><div class="cpage" style="max-width:640px;width:100%;margin:0 auto"><svg viewBox="0 0 400 400" role="img" aria-label="Coloring page">${COLOR_PAGE()}</svg></div></div></article>`});
 const BOOKPICKS = [['The Snowy Day','Ezra Jack Keats',1962,'Picture book','Peter explores his neighborhood after the first big snow. A Caldecott Medal winner.','#E4572E'],['The Mitten','Jan Brett',1989,'Picture book','The Ukrainian folktale you just read, with detailed borders that show what happens next.','#2F6DB5']];
 PB.push({label:'Books', say:'Two books to read this month: The Snowy Day by Ezra Jack Keats, and The Mitten by Jan Brett.', html:`<article class="page act"><div class="words"><div class="kicker">Books to read</div><h2>Two books for snowy days</h2><p class="lede">Free to borrow with a library card, or find them at a bookstore.</p><div class="bookcards">${BOOKPICKS.map(([t,a,y,k,w,c])=>`<div class="book">${bookCover(t,c)}<div><span class="tag">${k}</span><h3 style="margin-top:6px">${t}</h3><div class="by">${a} · ${y}</div><p>${w}</p></div></div>`).join('')}</div><div class="how"><b>Library tip</b> If your branch doesn’t have it, ask a librarian to place a hold. Many libraries lend e-books through the Libby app.</div></div></article>`});
-PB.push({label:'You did it', say:'You finished the Snowflake Playbook! The next Storybook arrives on January 1.', html:`<article class="page act"><div class="words fin"><div class="kicker">The end</div>${art({bg:'snowday',seed:99,ch:[{w:'pari',x:90,m:'laugh',a:'up',scarf:1},{w:'gajju',x:200,m:'laugh',a:'up',scarf:1},{w:'bablu',x:310,m:'laugh',a:'wave',f:1,scarf:1}],alt:'Everyone celebrating'}).replace('<svg ','<svg style="max-width:720px;width:100%;border-radius:18px;display:block;margin:0 auto" ')}<h2>You finished the Playbook!</h2><p class="lede">How did you like it?</p>${FACES('play')}<div class="how"><b>Coming January 1</b> A new Storybook with Gus, Pia, Ben and Professor Hoot.</div></div></article>`});
+PB.push({label:'You did it', say:'You finished the Snowflake Playbook! The next Playbook arrives on January 1.', html:`<article class="page act"><div class="words fin"><div class="kicker">The end</div>${art({bg:'snowday',seed:99,ch:[{w:'pari',x:90,m:'laugh',a:'up',scarf:1},{w:'gajju',x:200,m:'laugh',a:'up',scarf:1},{w:'bablu',x:310,m:'laugh',a:'wave',f:1,scarf:1}],alt:'Everyone celebrating'}).replace('<svg ','<svg style="max-width:720px;width:100%;border-radius:18px;display:block;margin:0 auto" ')}<h2>You finished the Playbook!</h2><p class="lede">How did you like it?</p>${FACES('play')}<div class="how"><b>Coming January 1</b> A new Storybook with Gus, Pia, Ben and Professor Hoot.</div></div></article>`});
 
 /* =====================================================================
    PRINT EDITION: fixed US Letter pages (816 x 1056) for each book
    ===================================================================== */
-const P_FOOT = (book, n) => `<div class="pf"><span>firefly glow · ${book.title} · ages 4–6</span><span>${n}</span></div>`;
+const P_FOOT = (book, n) => `<div class="pf"><span>firefly wonder · ${book.title} · ages 4–6</span><span>${n}</span></div>`;
 const pPage = (book, n, inner, cls='') => `<section class="pg ${cls}"><div class="pb">${inner}</div>${P_FOOT(book,n)}</section>`;
 const pHead = (kicker, title) => `<div class="ph"><span class="k">${kicker}</span><h2>${title}</h2></div>`;
-const pCover = (book, artCfg, chips) => `<section class="pg cv"><div class="cv-top"><div class="cv-name">firefly <em>glow</em></div><div class="cv-meta">${book.kind==='story'?'Storybook':'Playbook'}<br>${book.dateLabel}</div></div><div class="cv-art">${art(artCfg)}</div><div class="cv-bot"><div><div class="eyb">Ages 4–6 · Pre-K–1st</div><div class="th">${book.title}</div><div class="cv-in">${chips.map(c=>`<span>${c}</span>`).join('')}</div></div><div class="cv-age">Ages<br>4–6</div></div></section>`;
-const pBack = (artCfg, next) => `<section class="pg bk"><div class="bk-art">${art(artCfg).replace('<svg ','<svg preserveAspectRatio="xMidYMax slice" ')}</div><div class="bk-in"><div class="eyb" style="color:#FFE14D">Coming next</div><h2>${next}</h2><p style="margin:0;font-size:17px;max-width:52ch">Firefly Glow arrives twice a month: a Storybook on the 1st and a Playbook on the 15th.</p><div class="own"><div>This book belongs to:</div><div>My favorite page was:</div></div><div style="font:800 46px var(--f-display);color:#FFE14D;letter-spacing:-1px">firefly glow</div></div></section>`;
+const pCover = (book, artCfg, chips) => `<section class="pg cv"><div class="cv-top"><div class="cv-name">firefly <em>wonder</em></div><div class="cv-meta">${book.kind==='story'?'Storybook':'Playbook'}<br>${book.dateLabel}</div></div><div class="cv-art">${art(artCfg)}</div><div class="cv-bot"><div><div class="eyb">Ages 4–6 · Pre-K–1st</div><div class="th">${book.title}</div><div class="cv-in">${chips.map(c=>`<span>${c}</span>`).join('')}</div></div><div class="cv-age">Ages<br>4–6</div></div></section>`;
+const pBack = (artCfg, next) => `<section class="pg bk"><div class="bk-art">${art(artCfg).replace('<svg ','<svg preserveAspectRatio="xMidYMax slice" ')}</div><div class="bk-in"><div class="eyb" style="color:#FFE14D">Coming next</div><h2>${next}</h2><p style="margin:0;font-size:17px;max-width:52ch">Firefly Wonder arrives twice a month, on the 1st and the 15th.</p><div class="own"><div>This book belongs to:</div><div>My favorite page was:</div></div><div style="font:800 46px var(--f-display);color:#FFE14D;letter-spacing:-1px">firefly wonder</div></div></section>`;
 const pStory = (book, n, pg) => pPage(book, n, `<div class="partt">${pg.split ? splitArt(pg.split[0], pg.split[1]) : art(pg.art)}</div><div class="ptext">${sp(pg.text)}</div>`, 'storypg');
 const pTitle = (book, n, artCfg, kicker, title, note) => pPage(book, n, `<div class="partt">${art(artCfg)}</div><div class="ptitle"><div class="kicker">${kicker}</div><h2>${title}</h2><p>${note}</p></div>`, 'storypg');
 const pLines = (k) => Array.from({length:k},()=>'<div class="wl"></div>').join('');
@@ -970,7 +994,7 @@ function playbookPrint(book){
   P.push(pPage(book, n++, pHead('Design','Design your own snowflakes') + `<p class="plede">Every snowflake has 6 arms. Draw your own snowflake in each circle. Which one would you send to Grandma?</p><div class="pflakes">${Array.from({length:6},()=>`<svg viewBox="-60 -60 120 120"><circle r="56" fill="#fff" stroke="#A9BCDD" stroke-width="2"/>${[0,60,120,180,240,300].map(a=>`<path d="M0 0V-50" transform="rotate(${a})" stroke="#E1E8F1" stroke-width="1.5" stroke-dasharray="3 3"/>`).join('')}</svg>`).join('')}</div>`));
   P.push(pPage(book, n++, pHead('Books','Two books for snowy days') + `<div class="pbooks">${BOOKPICKS.map(([t,a,y,k,w,c])=>`<div class="book">${bookCover(t,c)}<div><span class="tag">${k}</span><h3 style="margin-top:6px">${t}</h3><div class="by">${a} · ${y}</div><p>${w}</p><p class="note">☐ We read it!</p></div></div>`).join('')}</div><div class="pbox"><h3>Library tip</h3><p>Free to borrow with a library card. If your branch doesn’t have it, ask a librarian to place a hold. Many libraries lend e-books through the Libby app.</p></div>${pDraw('Draw your favorite page from a book you read')}`));
   P.push(pPage(book, n++, pHead('Grown-ups','Answer key') + `<div class="pkey"><div class="pbox"><h3>Math</h3><p>Snowballs: 5 and 8. Mittens: red dots, blue stripes and green zigzags make three pairs.</p></div><div class="pbox"><h3>Maze</h3><div class="pmaze key">${maze({id:'glow-dec-maze',goal:'mailbox',start:'gus'},'little')}</div></div><div class="pbox" style="grid-column:1/-1"><h3>Hidden mittens</h3><div class="phunt">${huntSvg(true)}</div></div></div>`));
-  P.push(pBack({bg:'snowday',seed:98,ch:[{w:'pari',x:90,m:'laugh',a:'up',scarf:1},{w:'gajju',x:200,m:'laugh',a:'up',scarf:1},{w:'bablu',x:310,m:'laugh',a:'wave',f:1,scarf:1}]}, 'A new Storybook · January 1'));
+  P.push(pBack({bg:'snowday',seed:98,ch:[{w:'pari',x:90,m:'laugh',a:'up',scarf:1},{w:'gajju',x:200,m:'laugh',a:'up',scarf:1},{w:'bablu',x:310,m:'laugh',a:'wave',f:1,scarf:1}]}, 'The Winter Sleepers Playbook · January 1'));
   return P;
 }
 
@@ -1039,7 +1063,7 @@ const designShape = (shape) => shape==='heart' ? `<svg viewBox="-50 -50 100 84">
    ===================================================================== */
 function makeStorybook(B){
   const P=[];
-  P.push({label:'Cover', say:`Firefly Glow. ${B.title}. ${B.dateLabel}.`, html:`<article class="page cover"><div class="art">${art(B.cover)}<div class="badge">Ages 4–6<small>Read aloud</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Glow · Storybook · ${B.dateLabel}</div><h1>${B.coverTitle}</h1><p class="sub">${B.sub}</p><div class="chips">${B.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`});
+  P.push({label:'Cover', say:`Firefly Wonder. ${B.title}. ${B.dateLabel}.`, html:`<article class="page cover"><div class="art">${art(B.cover)}<div class="badge">Ages 4–6<small>Read aloud</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Wonder · Storybook · ${B.dateLabel}</div><h1>${B.coverTitle}</h1><p class="sub">${B.sub}</p><div class="chips">${B.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`});
   P.push({label:'Story', say:B.story.title, html:titlePage(B.story.titleArt, `Story · ${B.story.pages.length} pages`, B.story.title, B.story.intro)});
   B.story.pages.forEach((pg,i)=>P.push(storyPage(pg,B.story.title,i+1)));
   P.push({label:'A world story', say:`${B.tale.title}. ${B.tale.origin}.`, html:titlePage(B.tale.titleArt, `${B.tale.origin} · ${B.tale.pages.length} pages`, B.tale.title, B.tale.note)});
@@ -1068,7 +1092,7 @@ function storyPrintFrom(B){
 }
 function makePlaybook(B){
   const P=[];
-  P.push({label:'Cover', say:`Firefly Glow. ${B.title}. ${B.dateLabel}.`, html:`<article class="page cover"><div class="art">${art(B.cover)}<div class="badge">Ages 4–6<small>Make &amp; play</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Glow · Playbook · ${B.dateLabel}</div><h1>${B.coverTitle}</h1><p class="sub">${B.sub}</p><div class="chips">${B.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`});
+  P.push({label:'Cover', say:`Firefly Wonder. ${B.title}. ${B.dateLabel}.`, html:`<article class="page cover"><div class="art">${art(B.cover)}<div class="badge">Ages 4–6<small>Make &amp; play</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Wonder · Playbook · ${B.dateLabel}</div><h1>${B.coverTitle}</h1><p class="sub">${B.sub}</p><div class="chips">${B.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`});
   P.push({label:'Comic', say:B.comic.say, html:`<article class="page act"><div class="words"><div class="kicker">Comic</div><h2>${B.comic.title}</h2><div class="strip">${B.comic.panels.map(panel).join('')}</div><p class="lede">${B.comic.prompt}</p></div></article>`});
   const sc=B.science;
   P.push({label:'Science', say:`${sc.title}. ${plain([sc.lede])}`, html:`<article class="page act"><div class="words"><div class="kicker">Science · try it at home</div><h2>${sc.title}</h2><p class="lede">${sc.lede}</p><div class="grid2" style="grid-template-columns:repeat(${sc.choices.length},minmax(0,1fr))">${sc.choices.map(([k,l,svg])=>`<button class="place" data-guess="${k}" aria-pressed="false">${svg}<span>${l}</span></button>`).join('')}</div><div class="status" id="guess-status">Your guess: none yet</div><div class="card"><h3>${sc.resultQ}</h3><div class="picks">${sc.choices.map(([k,l,svg])=>`<button class="pick" data-melt="${k}" aria-label="${esc(l)}" style="width:120px;height:90px">${svg}</button>`).join('')}</div><div class="status" id="melt-status"></div></div><div class="how"><b>Hoot says</b> ${sc.hoot}</div><div class="how" style="background:#EAF3FB"><b>You need</b> ${sc.need}</div></div></article>`});
@@ -1255,7 +1279,7 @@ const FEB_B = {
   color:{title:'A heart card for someone special', svg:`<rect class="c" x="2" y="2" width="396" height="396"/><rect class="c" x="40" y="40" width="320" height="320" rx="16"/><path class="c" d="M200 320C110 260 84 210 104 170C124 132 176 136 200 176C224 136 276 132 296 170C316 210 290 260 200 320Z"/><path class="c" d="M200 268C164 244 152 222 160 206C168 190 190 192 200 208C210 192 232 190 240 206C248 222 236 244 200 268Z"/>${[[80,80],[320,80],[80,320],[320,320]].map(([x,y])=>[0,72,144,216,288].map(a=>`<ellipse class="c" cx="${x}" cy="${y-14}" rx="8" ry="13" transform="rotate(${a} ${x} ${y})"/>`).join('')+`<circle class="c" cx="${x}" cy="${y}" r="8"/>`).join('')}<path class="c" d="M150 90H250V120H150Z"/>`},
   comicPrompt:'Draw a story about a time you were kind.', design:{title:'Design your own kindness cards', lede:'Draw a picture inside each heart, then cut them out and give them to someone.', shape:'heart'},
   booksTitle:'Two books about kindness', books:[['The Lion & the Mouse','Jerry Pinkney',2009,'Wordless picture book','The fable you just read, told only in pictures. A Caldecott Medal winner.','#E9A23B'],['Last Stop on Market Street','Matt de la Peña, illustrated by Christian Robinson',2015,'Picture book','CJ and his grandma ride the bus across town and find beauty everywhere.','#2F6DB5']],
-  nextNote:'A new Storybook arrives March 1. Gus, Pia, Ben and Professor Hoot will be back!', nextPrint:'A new Storybook · March 1',
+  nextNote:'A new Playbook arrives March 1.', nextPrint:'A new Playbook · March 1',
   back:{bg:'park',seed:260,ch:[{w:'pari',x:90,m:'laugh',a:'up'},{w:'bablu',x:200,m:'laugh',a:'up'},{w:'gajju',x:310,m:'laugh',a:'up',f:1}],top:[['heart',200,90,.7]]}
 };
 /* =====================================================================
@@ -1558,8 +1582,118 @@ const BOOKS_2026 = [
   ['2026-11b','play','2026-11-15','November 2026',NOV_B,'A shadow-puppet comic, shadow tracing, stick puppets, a flashlight show, games and coloring.']
 ].map(([id,kind,date,month,data,blurb])=>({id,kind,date,month,data,blurb}));
 
+/* =====================================================================
+   FIREFLY WONDER · the 1st-of-the-month Playbook (Big Question layout)
+   Big Question · Sleep/Go/Stay · Wonder Lab · How It Works · comic ·
+   Look & Find · craft · Talk Together · coloring · fact card · grown-ups
+   ===================================================================== */
+Object.assign(PROP, {
+  goose:()=>`<path d="M-26 0Q-10 -6 0 -2Q10 -10 26 -6Q12 0 2 4Q-12 6 -26 0Z" fill="#8A8F99" stroke="${K}" stroke-width="1.6"/><path d="M-6 -2Q-14 -26 -4 -34Q4 -30 0 -26Q-6 -18 0 -4Z" fill="#2B2B2B" stroke="${K}" stroke-width="1.4"/><path d="M-4 -30l-7 1" stroke="#E9A23B" stroke-width="3" stroke-linecap="round"/><path d="M-10 -1Q4 -22 22 -16Q10 -6 -4 2Z" fill="#B7BDC7" stroke="${K}" stroke-width="1.4"/>`,
+  bat:()=>`<path d="M0 -6Q-10 -18 -28 -14Q-22 -6 -26 4Q-14 0 -8 8Q-4 2 0 6Q4 2 8 8Q14 0 26 4Q22 -6 28 -14Q10 -18 0 -6Z" fill="#4A3F5E" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/><circle cy="-4" r="7" fill="#5B4E73" stroke="${K}" stroke-width="1.4"/><path d="M-5 -10l-2 -6l5 3M5 -10l2 -6l-5 3" fill="#5B4E73" stroke="${K}" stroke-width="1.2"/><path d="M-3 -4h1M2 -4h1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
+  squirrel:()=>`<path d="M14 -6Q40 -20 30 -46Q22 -58 10 -48Q24 -40 18 -24Q14 -14 8 -10Z" fill="#B5651D" stroke="${K}" stroke-width="1.6"/><ellipse cy="-8" rx="13" ry="11" fill="#C97A34" stroke="${K}" stroke-width="1.6"/><circle cx="-10" cy="-20" r="9" fill="#C97A34" stroke="${K}" stroke-width="1.6"/><path d="M-14 -28l-2 -6l5 3" fill="#C97A34" stroke="${K}" stroke-width="1.2"/>${E(-12,-21)}<g transform="translate(-14 -6) scale(.55)">${PROP.acorn()}</g>`,
+  leafpile:()=>[[-30,0,'#C0392B'],[-14,-6,'#E9A23B'],[2,-2,'#B5651D'],[18,-6,'#D35400'],[30,0,'#E9A23B'],[-6,4,'#8B5A3C'],[12,4,'#C0392B']].map(([x,y,c],i)=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="6" fill="${c}" stroke="${K}" stroke-width="1" transform="rotate(${i*23-40} ${x} ${y})"/>`).join(''),
+  icecube:()=>`<path d="M-14 -10L0 -18L14 -10V8L0 16L-14 8Z" fill="#CFE8F6" stroke="${K}" stroke-width="1.6"/><path d="M-14 -10L0 -2L14 -10M0 -2V16" stroke="#7FB2E5" stroke-width="1.4" fill="none"/>`,
+  mittenwrap:()=>`<path d="M-26 6V-22Q-26 -38 -8 -38Q10 -38 10 -22V-14Q16 -22 24 -18Q32 -12 24 -2L12 8V6Z" fill="#E4572E" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><rect x="-28" y="0" width="42" height="10" rx="3" fill="#fff" stroke="${K}" stroke-width="1.6"/>`,
+  housecut:()=>`<path d="M-120 0V-120L0 -190L120 -120V0Z" fill="#FFF3DF" stroke="${K}" stroke-width="3"/><path d="M-132 -112L0 -200L132 -112" fill="none" stroke="#8B5A3C" stroke-width="12" stroke-linecap="round"/><path d="M-120 -120V0M120 -120V0" stroke="#F4B400" stroke-width="10" stroke-dasharray="6 5"/><rect x="-90" y="-40" width="56" height="40" rx="4" fill="#B5502E" stroke="${K}" stroke-width="2"/><path d="M-80 -40q6 -20 0 -34M-62 -40q6 -24 0 -40" stroke="#F28C38" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><rect x="40" y="-100" width="48" height="40" fill="#BDE4FF" stroke="${K}" stroke-width="2"/><path d="M64 -100v40M40 -80h48" stroke="${K}" stroke-width="1.6"/>`
+});
+const card = (inner, vb='-60 -70 120 90') => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+const WONDER_JAN = {
+  title:'The Winter Sleepers Playbook', dateLabel:'January 1, 2027', coverTitle:'The <em>Winter Sleepers</em> Playbook',
+  bigQuestion:'Where do animals go in winter?',
+  sub:'This month’s Big Question: where do animals go in winter? Find out, test it, make it and talk about it.',
+  chips:['The Big Question','Sleep, go or stay?','Mitten test','How a house stays warm','Comic','Look & find','Fact card'],
+  cover:{bg:'forest', seed:801, props:[['den',260,266,1,'bear']], ch:[{w:'ullu',x:96,y:150,s:1.1,m:'happy'},{w:'gajju',x:140,m:'think',scarf:1}], top:[['zzz',304,170,1],['branch',96,152,.9]]},
+  // Hidden Gus: tiny Gus peeks out behind the right-hand tree on the Big Question picture
+  hiddenGus:'On the Big Question page, peeking out from behind the tree on the right.',
+  bq:{ art:{bg:'forest', seed:802, props:[['den',150,268,.9,'bear']], ch:[{w:'gajju',x:356,y:206,s:.22,m:'laugh'}], top:[['zzz',190,176,.9]]},
+    text:['When the snow comes, the park gets very quiet. Where did all the animals go?',
+      '<span class="say">“Hoo! They didn’t disappear,”</span> says Professor Hoot. <span class="say">“Animals have three big plans for winter.”</span>',
+      '<b>Some sleep.</b> They find a safe, cozy spot and rest until spring. <b>Some go.</b> They travel to warmer places. <b>Some stay awake.</b> They grow thick fur or eat food they saved.'],
+    didYouKnow:'A sleeping bear’s heart beats much more slowly than usual. Slowing down helps it save energy all winter.' },
+  sort:[ // [name, plan, svg, say]
+    ['Black bear','Sleeps',card(`<g transform="translate(0 6) scale(.42)">${PROP.den('bear')}</g>`),'Black bears sleep in a den all winter.'],
+    ['Bat','Sleeps',card(`<rect x="-60" y="-70" width="120" height="90" fill="#3A3150"/><g transform="translate(0 -20) rotate(180) scale(1.2)">${PROP.bat()}</g>`),'Many bats sleep in caves, hanging upside down.'],
+    ['Wood frog','Sleeps',card(`<g transform="translate(0 4) scale(1.6)">${ANIMAL.frog().replace(/#5BBF6A/g,'#A8C3D9')}</g><g transform="translate(0 16)">${PROP.leafpile()}</g>`),'A wood frog freezes almost solid under the leaves, and thaws out in spring.'],
+    ['Canada goose','Goes',card(`<g transform="translate(-10 -10) scale(1.2)">${PROP.goose()}</g><g transform="translate(30 -36) scale(.6)">${PROP.goose()}</g>`),'Many geese fly south to warmer places.'],
+    ['Gray squirrel','Stays',card(`<g transform="translate(0 14) scale(1.5)">${PROP.squirrel()}</g>`),'Squirrels stay awake and eat the nuts they hid in the fall.'],
+    ['Red fox','Stays',card(`<g transform="translate(8 16) scale(.9)">${CH.fox()}</g>`),'Foxes stay awake, with a thick winter coat to keep warm.']],
+  lab:{ title:'The Mitten Mystery', lede:'Put one ice cube in a mitten and one on a plate. Which ice cube will melt first?',
+    choices:[['plate','On the plate',`<svg viewBox="0 0 120 80"><ellipse cx="60" cy="62" rx="44" ry="10" fill="#fff" stroke="#16233F" stroke-width="2"/><g transform="translate(60 48) scale(1.2)">${PROP.icecube()}</g></svg>`],['mitten','In the mitten',`<svg viewBox="0 0 120 80"><g transform="translate(62 62) scale(1.2)">${PROP.mittenwrap()}</g></svg>`]],
+    resultQ:'Which ice cube melted first?', answer:'plate',
+    hoot:'Surprise! A mitten doesn’t make heat. It slows heat down. On your hand, it keeps your warmth in. Around an ice cube, it keeps the room’s warmth out, so the ice melts more slowly. A bear’s den and thick fur work the same way.',
+    need:'2 ice cubes, a mitten, a plate, and a clock.',
+    steps:['Put one ice cube on a plate.','Put one ice cube inside a mitten. Lay it next to the plate.','Wait 20 minutes.','Peek! Which one is smaller?'],
+    rows:['After 10 minutes','After 20 minutes','After 30 minutes'] },
+  how:{ title:'How Does a House Stay Warm?', lede:'People don’t hibernate. So how do we stay warm all winter?',
+    points:[['Make heat','A furnace or heater warms the air. Some homes use a fireplace or a stove.'],['Move it around','Warm air flows through vents or pipes into every room.'],['Keep it in','The walls and roof are stuffed with fluffy insulation, like a giant mitten for the house.'],['Close the gaps','Shut doors and windows keep the warm air from sneaking out.']],
+    art:`<svg viewBox="-150 -210 300 220" aria-hidden="true">${PROP.housecut()}</svg>` },
+  comic:{ title:'Gus Tries to Hibernate', say:'Gus wants to sleep all winter like Bear. He curls up. Then his tummy rumbles. Pia says it is lunchtime. Gus decides to hibernate tomorrow.', prompt:'Why can’t Gus sleep all winter?', panels:[
+    {bg:'room',ch:[{w:'gajju',x:150,m:'laugh',a:'up'}],b:[['I’ll sleep ALL winter, like Bear!',30,8,'l','say',56]]},
+    {bg:'room',props:[['fort',220,280,.9]],ch:[{w:'gajju',x:110,s:.8,m:'happy'}],top:[['zzz',260,150,1]],b:[['Good night, everyone.',4,8,'l']]},
+    {bg:'room',props:[['fort',230,280,.9]],ch:[{w:'gajju',x:110,s:.8,m:'surprised'},{w:'pari',x:330,m:'laugh',f:1}],b:[['GRRRUMBLE',4,10,'l','shout'],['Gus, it’s lunchtime!',54,30,'r']]},
+    {bg:'room',ch:[{w:'gajju',x:140,m:'laugh'},{w:'pari',x:290,m:'laugh',f:1}],b:[['Maybe I’ll hibernate tomorrow.',20,8,'l','say',56]]}]},
+  find:{ title:'Find the Winter Sleepers', lede:'Two bears, two frogs and two beetles are hiding in the winter woods. Tap each one you find.',
+    bg:{bg:'forest',seed:810}, item:k=>ANIMAL[k](),
+    items:[[70,252,.7,-10,'bear'],[318,226,.65,12,'bear'],[160,140,.6,18,'frog'],[248,262,.7,-6,'frog'],[34,172,.6,20,'beetle'],[372,120,.6,-14,'beetle']] },
+  craft:{ title:'Lift-the-Flap Winter Hideout', lede:'Make a card with a secret: open the flap to find who is sleeping inside.', minutes:15,
+    steps:[['<rect x="40" y="16" width="80" height="80" fill="#fff" stroke="#16233F" stroke-width="2"/><path d="M80 16v80" stroke="#A9BCDD" stroke-width="2" stroke-dasharray="4 3"/>','Fold a piece of paper in half.'],
+      ['<rect x="60" y="16" width="60" height="80" fill="#fff" stroke="#16233F" stroke-width="2"/><path d="M66 96Q70 40 90 36Q110 40 114 96Z" fill="#9AA9BE" stroke="#16233F" stroke-width="2"/><path d="M78 96Q80 70 90 68Q100 70 102 96Z" fill="#2B2440"/>','On the front, draw a snowy cave, a log or a pile of leaves.'],
+      ['<rect x="40" y="16" width="80" height="80" fill="#fff" stroke="#16233F" stroke-width="2"/><g transform="translate(100 66) scale(1.1)">'+ANIMAL.bear()+'</g><path d="M80 16v80" stroke="#A9BCDD" stroke-width="2"/>','Open it. Inside, draw the animal that sleeps there.'],
+      ['<rect x="60" y="16" width="60" height="80" fill="#fff" stroke="#16233F" stroke-width="2"/><path d="M66 96Q70 40 90 36Q110 40 114 96Z" fill="#9AA9BE" stroke="#16233F" stroke-width="2"/><path d="M74 30l8 -12M106 30l-8 -12" stroke="#7FB2E5" stroke-width="3"/>','Add snow on the front. Ask someone: who’s sleeping in here?']],
+    tip:'Make one for each animal from Sleep, go or stay, then play a guessing game.' },
+  talk:['If you could sleep all winter, where would you make your bed?','Would you rather sleep, fly south or grow thick fur? Why?','What do you do to stay warm when it’s cold outside?'],
+  color:{ title:'A fox on a winter night', svg:`<rect class="c" x="2" y="2" width="396" height="396"/><circle class="c" cx="320" cy="78" r="40"/><path class="c" d="M2 300Q120 250 220 286T398 270V398H2Z"/>${[[60,240],[110,226],[350,250]].map(([x,y])=>`<path class="c" d="M${x} ${y-110}L${x-34} ${y-40}H${x+34}Z"/><path class="c" d="M${x} ${y-70}L${x-40} ${y}H${x+40}Z"/>`).join('')}<path class="c" d="M250 330Q330 330 320 270Q300 300 260 300Z"/><ellipse class="c" cx="200" cy="320" rx="56" ry="30"/><circle class="c" cx="150" cy="292" r="26"/><path class="c" d="M132 274L128 246L146 266Z"/><path class="c" d="M166 270L172 244L156 262Z"/><path class="c" d="M150 300l-10 10h20z"/>${[[60,80],[150,50],[230,110],[90,150]].map(([x,y])=>`<path class="c" d="M${x} ${y-10}l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>`).join('')}` },
+  card:{ front:'Wood frog', back:'In winter, a wood frog can freeze almost solid under the leaves. Its heart stops. In spring it thaws out and hops away!', art:`<svg viewBox="-50 -40 100 70" aria-hidden="true"><g transform="scale(2)">${ANIMAL.frog().replace(/#5BBF6A/g,'#B98B5B')}</g></svg>`, number:1 },
+  grown:{ exploring:'How animals survive winter (hibernate, migrate or stay active), how insulation slows heat, and how our homes stay warm.',
+    skills:'Sorting and classifying, making a prediction and testing it, and explaining cause and effect in their own words.',
+    activity:'Go on a winter walk and look for clues: tracks in snow or mud, a squirrel’s leafy nest high in a tree, or geese flying in a V.' },
+  sortKey:'Sleeps: black bear, bat, wood frog. Goes: Canada goose. Stays awake: gray squirrel, red fox.',
+  labKey:'The ice cube on the plate melts first. The mitten slows the room’s warmth from reaching the ice.',
+  nextPrint:'The Sleepy Bear Playbook · January 15',
+  back:{bg:'forest',seed:820,props:[['den',280,270,.9,'bear']],ch:[{w:'pari',x:80,m:'laugh',a:'up',scarf:1},{w:'gajju',x:180,m:'laugh',a:'up',scarf:1},{w:'bablu',x:120,m:'happy',f:1,scarf:1,s:.9}],top:[['zzz',320,170,1]]}
+};
+function makeWonderPlaybook(B){
+  const P=[]; const words=(inner,kicker,title)=>`<article class="page act"><div class="words"><div class="kicker">${kicker}</div><h2>${title}</h2>${inner}</div></article>`;
+  P.push({label:'Cover', say:`Firefly Wonder. ${B.title}. ${B.dateLabel}. This month’s Big Question: ${B.bigQuestion}`, html:`<article class="page cover"><div class="art">${art(B.cover)}<div class="badge">Ages 4–6<small>Playbook</small></div></div><div class="words"><div class="kicker" style="color:#9FB2CF">Firefly Wonder · Playbook · ${B.dateLabel}</div><h1>${B.coverTitle}</h1><p class="sub">${B.sub}</p><div class="chips">${B.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`});
+  P.push({label:'The Big Question', say:`${B.bigQuestion} ${plain(B.bq.text)} Did you know? ${B.bq.didYouKnow}`, html:`<article class="page"><div class="art">${art(B.bq.art)}</div><div class="words"><div class="kicker">The Big Question</div><h2 style="font-size:32px">${B.bigQuestion}</h2><div class="read" style="font-size:clamp(19px,2.1vw,24px)">${sp(B.bq.text)}</div><div class="how"><b>Did you know?</b> ${B.bq.didYouKnow}</div><div class="tools"><button class="pill" data-read="1" aria-pressed="false">${speakerIcon}Read to me</button></div></div></article>`});
+  P.push({label:'Sleep, go or stay?', say:'Sleep, go or stay? Guess each animal’s winter plan, then tap to find out.', html:words(`<p class="lede">Guess each animal’s winter plan. Then tap the card to find out.</p><div class="sortgrid">${B.sort.map(([n,plan,svg,say])=>`<button class="sortcard" data-reveal="1" data-say="${esc(n)}. ${esc(say)}" aria-label="${esc(n)}: tap to find out">${svg}<b>${n}</b><span class="ans">${plan}</span></button>`).join('')}</div>`,'Sleep, go or stay?','Guess the winter plan')});
+  const L=B.lab;
+  P.push({label:'Wonder Lab', say:`${L.title}. ${L.lede}`, html:words(`<p class="lede">${L.lede}</p><div class="grid2">${L.choices.map(([k,l,svg])=>`<button class="place" data-guess="${k}" aria-pressed="false">${svg}<span>${l}</span></button>`).join('')}</div><div class="status" id="guess-status">Your guess: none yet</div><ol class="lablist">${L.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="card"><h3>${L.resultQ}</h3><div class="picks">${L.choices.map(([k,l,svg])=>`<button class="pick" data-melt="${k}" aria-label="${esc(l)}" style="width:120px;height:90px">${svg}</button>`).join('')}</div><div class="status" id="melt-status"></div></div><div class="how"><b>Hoot explains</b> ${L.hoot}</div><div class="how" style="background:#EAF3FB"><b>You need</b> ${L.need}</div>`,'Wonder Lab · try it at home',L.title)});
+  const H=B.how;
+  P.push({label:'How It Works', say:`${H.title} ${H.lede} `+H.points.map(([t,d],i)=>`${i+1}. ${t}. ${d}`).join(' '), html:words(`<p class="lede">${H.lede}</p><div class="howgrid"><div class="howart">${H.art}</div><ol class="howlist">${H.points.map(([t,d])=>`<li><b>${t}</b> ${d}</li>`).join('')}</ol></div>`,'How It Works',H.title)});
+  P.push({label:'Comic', say:B.comic.say, html:words(`<div class="strip">${B.comic.panels.map(panel).join('')}</div><p class="lede">${B.comic.prompt}</p>`,'Comic',B.comic.title)});
+  P.push({label:'Look & Find', say:B.find.lede, html:words(`<p class="lede">${B.find.lede}</p><div class="hunt">${huntScene(B.find.bg,B.find.items,B.find.item,false)}</div><div class="status" id="hunt-status">0 of ${B.find.items.length} found</div>`,'Look & Find',B.find.title)});
+  P.push({label:'Make It', say:`${B.craft.title}. `+B.craft.steps.map((s,i)=>`${i+1}: ${s[1]}`).join(' '), html:words(`<p class="lede">${B.craft.lede}</p><ol class="steps">${B.craft.steps.map(([svg,t])=>`<li>${S(svg)}<p>${t}</p></li>`).join('')}</ol><div class="how"><b>Try this</b> ${B.craft.tip}</div>`,`Make It · ${B.craft.minutes} minutes`,B.craft.title)});
+  P.push({label:'Talk Together', say:'Talk together. '+B.talk.join(' '), html:words(`<ul class="talklist">${B.talk.map(t=>`<li>${t}</li>`).join('')}</ul><p class="lede">Draw your answer to the first question.</p>${drawPad('free','<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#F7FAFE"/></svg>',{label:'Drawing area'})}`,'Talk Together','Let’s talk about it')});
+  P.push({label:'Coloring', say:`${B.color.title}. Pick a color, then tap a shape.`, html:words(`<p class="lede">Pick a color, then tap a shape. White works as an eraser.</p><div class="drawtools">${['#F4B400','#FFE14D','#E4572E','#F28C38','#D6457A','#2E8B57','#8CCB6A','#2F6DB5','#7FB2E5','#9B6BC9','#8B5A3C','#FFFFFF'].map((c,i)=>`<button class="swatch" data-fill="${c}" style="background:${c}" aria-label="Color" aria-pressed="${i===0}"></button>`).join('')}<button class="pill small" data-clearcolor="1">Start again</button></div><div class="cpage" style="max-width:640px;width:100%;margin:0 auto"><svg viewBox="0 0 400 400" role="img" aria-label="Coloring page">${B.color.svg}</svg></div>`,'Coloring',B.color.title)});
+  P.push({label:'Fact card', say:`Fact card number ${B.card.number}: ${B.card.front}. ${B.card.back}`, html:words(`<div class="factcard"><div class="fc-front">${B.card.art}<b>${B.card.front}</b><span>Firefly Wonder · card ${B.card.number}</span></div><div class="fc-back"><p>${B.card.back}</p></div></div><p class="lede">Print it, cut it out and start your collection. There’s a new card in every Playbook.</p>`,'Collect it','Fact card')});
+  P.push({label:'For grown-ups', say:'', html:words(`<div class="card"><h3>What your child is exploring</h3><p style="margin:0">${B.grown.exploring}</p></div><div class="card"><h3>Skills</h3><p style="margin:0">${B.grown.skills}</p></div><div class="card"><h3>Family activity</h3><p style="margin:0">${B.grown.activity}</p></div><div class="card"><h3>Answers</h3><p style="margin:0"><b>Sleep, go or stay:</b> ${B.sortKey}<br><b>Mitten Mystery:</b> ${B.labKey}<br><b>Hidden Gus:</b> ${B.hiddenGus}</p></div>`,'For grown-ups','About this Playbook')});
+  P.push({label:'You did it', say:`You finished the Playbook! Next: ${B.nextPrint}.`, html:`<article class="page act"><div class="words fin"><div class="kicker">The end</div>${art(B.back).replace('<svg ','<svg style="max-width:720px;width:100%;border-radius:18px;display:block;margin:0 auto" ')}<h2>You finished the Playbook!</h2><p class="lede">Did you find Gus hiding somewhere in this Playbook?</p>${FACES('wonder')}<div class="how"><b>Coming next</b> ${B.nextPrint}</div></div></article>`});
+  return P;
+}
+function wonderPrintFrom(B){
+  return (book) => { const P=[]; let n=1; const L=B.lab, H=B.how;
+    P.push(pCover(book, B.cover, B.chips.slice(0,5))); n++;
+    P.push(pPage(book, n++, pHead('The Big Question', B.bigQuestion) + `<div class="partt">${art(B.bq.art)}</div><div class="ptext" style="font-size:22px">${sp(B.bq.text)}</div><div class="pbox"><h3>Did you know?</h3><p>${B.bq.didYouKnow}</p></div>`, 'storypg'));
+    P.push(pPage(book, n++, pHead('Sleep, go or stay?','Guess the winter plan') + `<p class="plede">Circle each animal’s winter plan: does it <b>sleep</b>, <b>go</b> somewhere warmer, or <b>stay</b> awake?</p><div class="psort">${B.sort.map(([nm,,svg])=>`<div>${svg}<b>${nm}</b><span>sleep · go · stay</span></div>`).join('')}</div>${pDraw('Draw an animal you might see in winter')}`));
+    P.push(pPage(book, n++, pHead('Wonder Lab', L.title) + `<p class="plede">${L.lede} <b>Circle your guess.</b></p><div class="pplaces" style="grid-template-columns:repeat(2,1fr)">${L.choices.map(([k,l,svg])=>`<div>${svg}<span>${l}</span></div>`).join('')}</div><ol class="plab">${L.steps.map(s=>`<li>${s}</li>`).join('')}</ol><table class="ptable"><thead><tr><th>How big is it?</th>${L.choices.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${L.rows.map(r=>`<tr><td>${r}</td>${L.choices.map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table><p class="note">Write B for big, S for small, or G for gone. You need: ${L.need}</p>${pDraw('Draw what happened')}`));
+    P.push(pPage(book, n++, pHead('Wonder Lab','What happened?') + `<div class="pbox"><h3>Hoot explains</h3><p style="font-size:19px">${L.hoot}</p></div><div class="pbox"><h3>Think about it</h3><p>Why do bears sleep in a den instead of out in the snow?</p></div>${pDraw('Draw a cozy den that keeps the cold out')}`));
+    P.push(pPage(book, n++, pHead('How It Works', H.title) + `<p class="plede">${H.lede}</p><div class="phowart">${H.art}</div><ol class="phow">${H.points.map(([t,d])=>`<li><b>${t}</b> ${d}</li>`).join('')}</ol>`));
+    P.push(pPage(book, n++, pHead('Comic', B.comic.title) + `<div class="strip" style="flex:none">${B.comic.panels.map(panel).join('')}</div><p class="plede">${B.comic.prompt}</p>${pDraw('Draw what Gus does next')}`));
+    P.push(pPage(book, n++, pHead('Look & Find', B.find.title) + `<p class="plede">Circle each one you find, then color a box below.</p><div class="phunt grow">${huntScene(B.find.bg,B.find.items,B.find.item,false)}</div><div class="pchecks">${B.find.items.map(()=>'<span></span>').join('')}</div>`));
+    P.push(pPage(book, n++, pHead(`Make It · ${B.craft.minutes} minutes`, B.craft.title) + `<p class="plede">${B.craft.lede}</p><ol class="steps">${B.craft.steps.map(([svg,t])=>`<li>${S(svg)}<p>${t}</p></li>`).join('')}</ol><div class="pbox"><h3>Try this</h3><p>${B.craft.tip}</p></div>${pDraw('Draw who is sleeping in your hideout')}`));
+    P.push(pPage(book, n++, pHead('Talk Together','Let’s talk about it') + `<ul class="ptips" style="font-size:20px">${B.talk.map(t=>`<li>${t}</li>`).join('')}</ul>${pDraw('Draw your winter bed')}`));
+    P.push(pPage(book, n++, pHead('Coloring', B.color.title) + `<div class="pcolor"><svg viewBox="0 0 400 400">${B.color.svg}</svg></div>`));
+    P.push(pPage(book, n++, pHead('Collect it','Fact card') + `<p class="plede">Cut along the dashed line and fold in half. Start your collection: there’s a new card in every Playbook.</p><div class="pfact"><div class="fc-front">${B.card.art}<b>${B.card.front}</b><span>Firefly Wonder · card ${B.card.number}</span></div><div class="fc-back"><p>${B.card.back}</p></div></div>${pDraw('Draw a wood frog in its winter hiding place')}`));
+    P.push(pPage(book, n++, pHead('My notebook','Winter animal spotting') + `<p class="plede">Look out the window or go for a walk. Draw one animal or animal track you spot each day.</p><div class="pjournal">${['Day 1','Day 2','Day 3','Day 4'].map(d=>`<div><b>${d}</b></div>`).join('')}</div>`));
+    P.push(pPage(book, n++, pHead('For grown-ups','About this Playbook') + `<div class="pbox"><h3>What your child is exploring</h3><p>${B.grown.exploring}</p></div><div class="pbox"><h3>Skills</h3><p>${B.grown.skills}</p></div><div class="pbox"><h3>Talk about it</h3>${B.talk.map(t=>`<p>• ${t}</p>`).join('')}</div><div class="pbox"><h3>Family activity</h3><p>${B.grown.activity}</p></div>${pDraw('Notes')}`));
+    P.push(pPage(book, n++, pHead('Grown-ups','Answer key') + `<div class="pbox"><p><b>Sleep, go or stay?</b> ${B.sortKey}</p><p><b>Mitten Mystery:</b> ${B.labKey}</p><p><b>Hidden Gus:</b> ${B.hiddenGus}</p></div><div class="pbox"><h3>${B.find.title}</h3><div class="phunt" style="max-width:600px;margin:0 auto">${huntScene(B.find.bg,B.find.items,B.find.item,true)}</div></div>`));
+    P.push(pBack(B.back, B.nextPrint));
+    return P; };
+}
+
 const BOOKS_2027 = [
-  {id:'2027-01a', kind:'story', date:'2027-01-01', month:'January 2027', data:JAN_A, blurb:'Gus finds a bear who won’t wake up, a tricky tale from Norway, and a sleepy rhyme.'},
+  {id:'2027-01a', kind:'play', fmt:'wonder', date:'2027-01-01', month:'January 2027', data:WONDER_JAN, blurb:'Where do animals go in winter? Sleep, go or stay, the mitten mystery, how a house stays warm, and a fact card to collect.'},
   {id:'2027-01b', kind:'play', date:'2027-01-15', month:'January 2027', data:JAN_B, blurb:'A tiptoe comic, a blubber-glove experiment, a bear puppet, a cozy den, games and coloring.'},
   {id:'2027-02a', kind:'story', date:'2027-02-01', month:'February 2027', data:FEB_A, blurb:'Ben makes paper hearts for everyone, a fable from ancient Greece, and a rhyme for kind hands.'},
   {id:'2027-02b', kind:'play', date:'2027-02-15', month:'February 2027', data:FEB_B, blurb:'A hug comic, heartbeat science, folded paper hearts, a kindness jar, games and coloring.'}
@@ -1567,8 +1701,8 @@ const BOOKS_2027 = [
 
 /* every data-built book becomes a LIBRARY entry */
 const glowBook = b => { let cache=null; return {...b, title:b.data.title, dateLabel:b.data.dateLabel, cover:b.data.cover,
-  pages:()=> cache || (cache = b.kind==='story' ? makeStorybook(b.data) : makePlaybook(b.data)),
-  print: b.kind==='story' ? storyPrintFrom(b.data) : playPrintFrom(b.data)}; };
+  pages:()=> cache || (cache = b.fmt==='wonder' ? makeWonderPlaybook(b.data) : b.kind==='story' ? makeStorybook(b.data) : makePlaybook(b.data)),
+  print: b.fmt==='wonder' ? wonderPrintFrom(b.data) : b.kind==='story' ? storyPrintFrom(b.data) : playPrintFrom(b.data)}; };
 const DATA_BOOKS = [...BOOKS_2026, ...BOOKS_2027].map(glowBook);
 
 /* =====================================================================
@@ -1580,7 +1714,7 @@ const LIBRARY = [
   {id:'2026-12b', kind:'play', date:'2026-12-15', dateLabel:'December 15, 2026', month:'December 2026', title:'The Snowflake Playbook', blurb:'A snowman comic, a melting race, Gus’s paper snowflake, a bird feeder, games and coloring.', cover:{bg:'snowday',seed:61,ch:[{w:'gajju',x:150,m:'laugh',a:'up',scarf:1},{w:'pari',x:300,m:'happy',a:'wave',f:1,scarf:1}],props:[['snowman',232,286,1,'nose']]}, pages:()=>PB, print:playbookPrint}
 ];
 // Shown as "coming next" once every book in LIBRARY is out.
-const NEXT_BOOK = {date:'2027-03-01', dateLabel:'March 1, 2027', title:'A new Storybook', blurb:'Gus, Pia, Ben and Professor Hoot are back with a new story.'};
+const NEXT_BOOK = {date:'2027-03-01', dateLabel:'March 1, 2027', title:'A new Playbook', blurb:'A new Big Question to explore with Gus, Pia, Ben and Professor Hoot.'};
 const CLASSIC = [['2026-11','November 2026','Lights & Shadows','#D96A2B'],['2026-10','October 2026','Moon & Stars','#3B3F93'],['2026-09','September 2026','Seeds & Sprouts','#3E9B54'],['2026-08','August 2026','Rain & Rivers','#3E84C7']];
 const SITE = 'https://senthilthyagarajan.github.io/Firefly/';
 
@@ -1622,7 +1756,7 @@ function speak(text, btn){
 }
 // A book shown as a small portrait cover. Opens the book's page (not the reader).
 function shelfCover(b, opts={}){
-  return `<a class="cv2" href="#book-${b.id}" aria-label="${esc(b.title)}, ${b.dateLabel}"><div class="bk ${b.kind}"><div class="bk-top"><span>firefly <em>glow</em></span><small>${b.kind==='story'?'Storybook':'Playbook'}</small></div>${art(b.cover)}<div class="bk-title">${b.title}</div></div>${opts.noMeta?'':`<div class="meta"><b>${b.kind==='story'?'Storybook':'Playbook'}</b>${b.dateLabel}</div>`}</a>`;
+  return `<a class="cv2" href="#book-${b.id}" aria-label="${esc(b.title)}, ${b.dateLabel}"><div class="bk ${b.kind}"><div class="bk-top"><span>firefly <em>wonder</em></span><small>${b.kind==='story'?'Storybook':'Playbook'}</small></div>${art(b.cover)}<div class="bk-title">${b.title}</div></div>${opts.noMeta?'':`<div class="meta"><b>${b.kind==='story'?'Storybook':'Playbook'}</b>${b.dateLabel}</div>`}</a>`;
 }
 const released = () => [...LIBRARY].filter(isOut).sort((a,b)=>b.date.localeCompare(a.date));
 function nextInfo(){
@@ -1762,6 +1896,7 @@ document.addEventListener('click', e=>{
   const gb=t.closest('[data-gobook]'); if(gb){ const cur=bookById(state.book); const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook && x.month===(cur&&cur.month)) || LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; nav('#book-'+b.id); return; }
   const gi=t.closest('[data-goid]'); if(gi){ const b=bookById(gi.dataset.goid); if(b && isOut(b)){ state.book=null; nav('#book-'+b.id); } else if(b){ gi.textContent='Opens '+b.dateLabel; } return; }
   const rd=t.closest('[data-read]'); if(rd){ if(rd.getAttribute('aria-pressed')==='true'){ stopSpeech(); return; } const sec=rd.closest('[data-pg]'); speak(bookById(state.book).pages()[sec?Number(sec.dataset.pg):state.page].say, rd); return; }
+  const rv=t.closest('[data-reveal]'); if(rv){ rv.classList.add('shown'); speak(rv.dataset.say); return; }
   const sy=t.closest('[data-say]'); if(sy){ speak(sy.dataset.say); return; }
   const pk=t.closest('.pick[data-ok]'); if(pk){ pk.classList.remove('yes','no'); void pk.offsetWidth; pk.classList.add(pk.dataset.ok==='1'?'yes':'no'); if(pk.dataset.ok==='1') speak('Yes!'); return; }
   const fc=t.closest('[data-face]'); if(fc){ fc.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b===fc)); return; }

@@ -86,7 +86,7 @@ and Python with `pypdf`.
 
 ## How Firefly is organized now
 
-- **Home (`/`) is Firefly Glow** for ages 4–6 (`src/glow.html`), September 2026 to February 2027 so far: two books a month, a **Storybook** on the 1st and a **Playbook** on the 15th. The library shows this month's books, a countdown to the next one, and the archive.
+- **Home (`/`) is Firefly Wonder** for ages 4–6 (`src/glow.html`), September 2026 to February 2027 so far: two books a month, a **Storybook** on the 1st and a **Playbook** on the 15th. The library shows this month's books, a countdown to the next one, and the archive.
 - **Earlier monthly issues** (August to November 2026, all ages) live at **`/classic/`** (`src/firefly.html`) and are linked from the archive.
 - Every book has a **print edition** (`#print-<book id>`): designed US Letter pages, an answer key, and the same booklet and print-shop files as before.
 

@@ -1,4 +1,4 @@
-// Builds the installable web app (PWA) into www/. Home = src/glow.html (Firefly Glow);
+// Builds the installable web app (PWA) into www/. Home = src/glow.html (Firefly Wonder);
 // the earlier monthly issues (src/firefly.html) live at /classic/.
 //   node tools/build-web.mjs
 // www/ is what GitHub Pages serves and what Capacitor copies into the iOS app.
@@ -19,7 +19,7 @@ headBits = headBits
   .replace(/<link rel="preconnect"[^>]*>\s*/g, '')
   .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\s*/g, '<link rel="stylesheet" href="fonts/fonts.css">\n');
 
-const description = 'Firefly Glow: two new picture books a month for kids ages 4–6. A Storybook to read together and a Playbook full of science, crafts, puzzles and coloring. Read aloud on screen or print at home.';
+const description = 'Firefly Wonder: two new picture books a month for kids ages 4–6. A Storybook to read together and a Playbook full of science, crafts, puzzles and coloring. Read aloud on screen or print at home.';
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -78,9 +78,9 @@ for (const [file, folder] of Object.entries(EXTRA)) {
   fs.writeFileSync(path.join(www, folder, 'index.html'), page);
 }
 
-// /glow/ was the first address of Firefly Glow; send it home.
+// /glow/ was the first address of Firefly Wonder; send it home.
 fs.mkdirSync(path.join(www, 'glow'), { recursive: true });
-fs.writeFileSync(path.join(www, 'glow', 'index.html'), '<!doctype html><meta charset="utf-8"><title>Firefly Glow</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"><a href="../">Firefly Glow has moved. Open it here.</a>');
+fs.writeFileSync(path.join(www, 'glow', 'index.html'), '<!doctype html><meta charset="utf-8"><title>Firefly Wonder</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"><a href="../">Firefly Wonder has moved. Open it here.</a>');
 
 // Service worker: precache the whole app so it works offline; version = content hash.
 const files = [];

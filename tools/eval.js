@@ -115,8 +115,9 @@ function serve() {
     // Schema and schedule
     const d = new Date(meta.date + 'T12:00:00');
     const label = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-    const okSched = (meta.kind === 'story' ? d.getDate() === 1 && id.endsWith('a') : d.getDate() === 15 && id.endsWith('b')) && id.startsWith(meta.date.slice(0, 7));
-    add(B, 'Schedule: Storybook on the 1st, Playbook on the 15th, id matches date', okSched, meta.date);
+    // Two books a month: the 1st (id "a", a Storybook until 2026, a Playbook from 2027) and the 15th (id "b", always a Playbook)
+    const okSched = ((d.getDate() === 1 && id.endsWith('a')) || (d.getDate() === 15 && id.endsWith('b') && meta.kind === 'play')) && id.startsWith(meta.date.slice(0, 7));
+    add(B, 'Schedule: books on the 1st and 15th, id matches date', okSched, meta.date);
     add(B, 'Schedule: date label and month match the date', meta.dateLabel === label && meta.month === d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), `${meta.dateLabel} / ${meta.month}`);
     add(B, 'Has title and blurb', meta.title && meta.blurb && meta.blurb.length > 30);
     add(B, `Print: ${meta.kind === 'story' ? 28 : 16} pages, a multiple of 4 for booklets`, meta.np === (meta.kind === 'story' ? 28 : 16), `${meta.np} pages`);
@@ -186,7 +187,8 @@ function serve() {
     await phone.waitForTimeout(150);
     const picks = await phone.evaluate(() => [...document.querySelectorAll('.pv .book')].map(b => ({ t: b.querySelector('h3').innerText.trim(), by: b.querySelector('.by').innerText.trim() })));
     const wrong = picks.filter(p => { const v = VERIFIED.find(v => v.title === p.t); return !v || !p.by.includes(v.author) || !p.by.includes(String(v.year)); });
-    if (meta.kind === 'play') add(B, 'Facts: book picks match the verified list (title, author, year)', picks.length >= 2 && wrong.length === 0, wrong.map(w => `${w.t} (${w.by})`).join('; ') || `${picks.length} picks`);
+    // The 15th's Playbook carries the month's two book picks; any book named anywhere must be verified
+    if (picks.length || id.endsWith('b')) add(B, 'Facts: book picks match the verified list (title, author, year)', (id.endsWith('b') ? picks.length >= 2 : true) && wrong.length === 0, wrong.map(w => `${w.t} (${w.by})`).join('; ') || `${picks.length} picks`);
 
     // Print pages fit
     await phone.setViewportSize({ width: 900, height: 1100 });
