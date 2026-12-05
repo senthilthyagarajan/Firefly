@@ -6,8 +6,8 @@
 <style>
 /* Layout: a picture-book reader. One page at a time on phones; art beside text on wide screens. Paper pages sit on a winter-sky table. */
 :root{
-  --sky:#DDEBF7;          /* winter sky behind the book */
-  --sky-2:#C9DCEF;
+  --sky:#FBF1DC;          /* Wonder cream behind the book */
+  --sky-2:#F7E6C4;
   --paper:#FFFFFF;        /* book pages stay paper-white in both themes */
   --ink:#16233F;          /* night-blue ink */
   --ink-soft:#56637D;
@@ -27,7 +27,7 @@
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{background:linear-gradient(180deg,var(--sky) 0%,var(--sky-2) 100%) fixed;background-color:var(--sky);color:var(--ink);font-family:var(--f-read);margin:0;min-height:100%}
+body{background:radial-gradient(circle,rgba(22,35,63,.06) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,var(--sky) 0%,var(--sky-2) 100%) fixed;background-color:var(--sky);color:var(--ink);font-family:var(--f-read);margin:0;min-height:100%}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance}
@@ -155,6 +155,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pg .pjournal{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .pg .pjournal div{border:2px dashed #A9BCDD;border-radius:14px;padding:10px;font-size:16px}
 @media (max-width:600px){.sortgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.howgrid,.factcard{grid-template-columns:1fr}.fc-back{border-left:0;border-top:2px dashed #A9BCDD}}
+.mag-hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:30px;align-items:start;margin:4px 0 26px}
+.mag-cover .cv2{pointer-events:none}
+.mag-intro h1{font-size:clamp(32px,4.4vw,54px);font-weight:800;letter-spacing:-1px;line-height:1.04;margin:6px 0 12px}
+.mag-intro .lede{font-size:18px;line-height:1.55;margin:0 0 18px;max-width:58ch}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles button{width:100%;display:flex;align-items:center;gap:12px;background:#fff;color:#16233F;border:2.5px solid #16233F;border-radius:14px;padding:10px 12px;font:700 17px var(--f-display);text-align:left;cursor:pointer;box-shadow:0 3px 0 #16233F}
+.tiles button:hover{transform:translateY(-1px)}
+.tiles .dot{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--tc);color:#fff;font:800 15px var(--f-display)}
+.mag-parents{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin:28px 0 8px;padding:20px 24px;border:2.5px dashed #16233F;border-radius:22px;background:#FFFDF7;color:#16233F}
+.mag-parents h2{font-size:26px;margin:0 0 6px}.mag-parents p{margin:.3em 0 .8em;line-height:1.5}.mag-parents ul{margin:.3em 0 0;padding-left:1.2em;line-height:1.55}
+.mag-tools{display:grid;gap:10px;align-content:start}.mag-tools .pill{justify-content:center}
+.pill.ghost-dark{background:transparent;color:#16233F;border-color:#16233F}
+.mag-tools .note{font-size:14px;color:#56637D;margin:0}
+@media (max-width:760px){.mag-hero,.mag-parents{grid-template-columns:1fr}.mag-cover{max-width:260px}.tiles{grid-template-columns:1fr 1fr}.tiles button{font-size:15px;padding:8px 10px}}
 .bookend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 10px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{color:#EAF0FA}:root:not([data-theme="light"]) .pill.ghost{color:#EAF0FA;border-color:#EAF0FA}:root:not([data-theme="light"]) .kicker{color:#9FB2CF}:root:not([data-theme="light"]) .page .kicker, :root:not([data-theme="light"]) .pg .kicker{color:#56637D}:root:not([data-theme="light"]) .cv2 .meta, :root:not([data-theme="light"]) .cv2 .meta b, :root:not([data-theme="light"]) .sec-h a{color:#EAF0FA}}
 :root[data-theme="dark"] body{color:#EAF0FA}:root[data-theme="dark"] .pill.ghost{color:#EAF0FA;border-color:#EAF0FA}
@@ -1790,12 +1804,27 @@ function sections(b){
 }
 // A book is one scrolling page: every section top to bottom, like a magazine. No page turning.
 const isThisMonth = b => (released()[0]||{}).month === b.month;
+// Magazine layout (like the monthly issues): cover + intro + section tiles, the Playbook scrolling, then a grown-ups box.
+const TILE_COLORS = ['#E4572E','#2E8B57','#7B5EA7','#E0A100','#1F8A7E','#1FA3B5','#B5651D','#2F6DB5','#D6457A','#5B5BD6','#3E9B54','#C0392B','#8E6CC9'];
 function viewBook(b){
-  const pages = b.pages();
-  const sib = LIBRARY.find(x=>x.month===b.month && x.id!==b.id && isOut(x));
-  return `<div class="readbar"><a class="pill small" href="${isThisMonth(b)?'#library':'#books'}">← ${isThisMonth(b)?'This month':'Archive'}</a><span class="rb-title"></span><a class="pill small ghost" href="#print-${b.id}">Print it</a></div>
-  <div class="scrollbook">${pages.map((p,i)=>`<section class="sbpage" id="pg-${i}" data-pg="${i}">${p.html}</section>`).join('')}</div>
-  <div class="bookend"><button class="pill" data-top="1">↑ Back to the top</button><a class="pill ghost" href="#print-${b.id}">Print it</a></div>`;
+  const pages = b.pages(), d = b.data || {};
+  const secs = sections(b).filter(x=>!['For grown-ups','You did it'].includes(x.label));
+  const cur = isThisMonth(b);
+  const lede = d.sub || b.blurb;
+  const talk = d.talk || [];
+  const exploring = d.grown ? d.grown.exploring : '';
+  return `<div class="readbar"><a class="pill small" href="${cur?'#library':'#books'}">← ${cur?'This month':'Archive'}</a><span class="rb-title"></span><a class="pill small ghost" href="#print-${b.id}">Print it</a></div>
+  <section class="mag-hero">
+    <div class="mag-cover">${shelfCover(b,{noMeta:true})}</div>
+    <div class="mag-intro"><div class="kicker">${cur?'This month’s':'From the archive'} · ${b.kind==='story'?'Storybook':'Playbook'} · ${b.dateLabel}</div>
+      <h1>${b.title}</h1><p class="lede">${lede}</p>
+      <ul class="tiles">${secs.map((x,k)=>`<li><button data-jump="${x.start}" style="--tc:${TILE_COLORS[k%TILE_COLORS.length]}"><span class="dot">${k+1}</span><span>${esc(x.label)}</span></button></li>`).join('')}</ul>
+    </div>
+  </section>
+  <div class="scrollbook">${pages.map((p,k)=> k===0 ? '' : `<section class="sbpage" id="pg-${k}" data-pg="${k}">${p.html}</section>`).join('')}</div>
+  <aside class="mag-parents" aria-label="For grown-ups"><div><h2>For grown-ups</h2>${exploring?`<p>${exploring}</p>`:`<p>${b.blurb}</p>`}${talk.length?`<b>Talk about it together</b><ul>${talk.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}</div>
+    <div class="mag-tools"><a class="pill" href="#print-${b.id}">See the print edition</a><a class="pill ghost-dark" href="#books">Past issues</a><button class="pill ghost-dark" data-top="1">↑ Back to the top</button><p class="note">Every book prints on US Letter paper at home, with Ink saver on and a two-file saver pack to save paper and ink.</p></div>
+  </aside>`;
 }
 function viewReader(b){
   const pages=b.pages(); const p=pages[state.page];

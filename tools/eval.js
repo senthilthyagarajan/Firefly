@@ -90,11 +90,11 @@ function serve() {
     const flow = await page.evaluate(() => {
       nav('#library'); document.querySelector('.shelf.now a.cv2').click();
       const b = bookById(state.book);
-      const all = state.view === 'book' && document.querySelectorAll('.scrollbook > .sbpage').length === b.pages().length && !!document.querySelector('.readbar [href^="#print-"]');
+      const all = state.view === 'book' && document.querySelectorAll('.scrollbook > .sbpage').length === b.pages().length - 1 && !!document.querySelector('.mag-hero .tiles [data-jump]') && !!document.querySelector('.readbar [href^="#print-"]');
       nav('#read-' + b.id);
       return all && state.view === 'book' && document.querySelector('.nav').hidden;
     });
-    add('App', 'Structure: a book is one scrolling page with every section (no page turning)', flow);
+    add('App', 'Structure: magazine layout (cover, intro, section tiles) and every section on one scrolling page', flow);
     await ctx.close();
   }
 
@@ -136,7 +136,7 @@ function serve() {
     for (let i = 0; i < meta.n; i++) {
       const info = await phone.evaluate(([id, i]) => {
         const p = bookById(id).pages()[i];
-        const st = document.getElementById('pg-' + i);
+        const st = document.getElementById('pg-' + i) || document.querySelector('.mag-hero'); // the cover is shown in the top section
         return {
           label: p.label, say: p.say, html: p.html, story: !!st.querySelector('.page:not(.act):not(.cover):not(.title-page) .read'),
           text: st.querySelector('article') ? st.querySelector('article').innerText : '',
