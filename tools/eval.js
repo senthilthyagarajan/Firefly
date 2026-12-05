@@ -17,6 +17,8 @@ const quick = process.argv.includes('--quick'); // phone only, skips iPad pass
 const BANNED = /\b(kill(s|ed|ing)?|dead|death|die[ds]?|dying|blood(y)?|guns?|weapons?|knife|stupid|dumb|idiot|hate[ds]?|shut up|ugly|loser|beer|wine|drunk|cigarette|devil|hell|damn|crap|sexy|gambl\w*)\b/i;
 // Reviewed exceptions: phrases where a banned word is fine (science facts).
 const ALLOWED_PHRASES = [/pumps blood/gi];
+// Firefly is festival-free and non-religious: no holidays or faith content in the books.
+const FESTIVAL = /\b(christmas|xmas|santa|easter|halloween|trick-or-treat\w*|jack-o'?-lantern|diwali|deepavali|holi|hanukkah|chanukah|kwanzaa|ramadan|eid|thanksgiving|valentines?|lunar new year|god|gods|goddess|prayers?|pray(ed|ing)?|worship|church|temple|mosque|synagogue|bible|quran|scripture|heaven|angels?|saints?)\b/i;
 const MAX_SENTENCE_WORDS = 30;   // longest single sentence on a story page (read-aloud)
 const MAX_AVG_SENTENCE = 14;     // average words per sentence across a book's story pages
 const ALLOWED_STORAGE = ['glow-pos', 'glow-preview', 'glow-inksave', 'glow-compact'];
@@ -156,6 +158,8 @@ function serve() {
     const all = ALLOWED_PHRASES.reduce((t, re) => t.replace(re, ''), text.join('\n'));
     const m = all.match(new RegExp(BANNED.source, 'gi'));
     add(B, 'Safety: no banned words', !m, m ? [...new Set(m)].join(', ') : '');
+    const fest = all.match(new RegExp(FESTIVAL.source, 'gi'));
+    add(B, 'Festival-free: no holidays or religious content', !fest, fest ? [...new Set(fest.map(w => w.toLowerCase()))].join(', ') : '');
     const urls = (all.match(/https?:\/\/\S+|www\.\S+/g) || []);
     add(B, 'Safety: no web links in kids’ pages', urls.length === 0, urls.join(' '));
     if (storySentences.length) {

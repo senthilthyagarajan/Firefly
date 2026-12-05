@@ -955,7 +955,7 @@ const ISSUES = [
       text:['Pip was a little tea light in a glass jar.','The tall candles were big and shiny. “I am too small,” said Pip.','At the harvest party, the wind blew. Whoosh! The tall candles went out.','But Pip sat low, safe inside his jar. His little flame kept dancing.','Everyone sat around him. “Small lights shine too,” said Grandma.'],
       qs:[['Where did Pip sit?','In a glass jar.',['boat','jar','rocket'],[1]],['What blew out the tall candles?','The wind.',['wind','fish','star'],[0]],['Which light kept dancing?','Pip, the little tea light.',['lamp','sun','candle'],[2]]]},
     big:{title:'The Night the Lights Went Out', art:{bg:'room', dark:1, ch:[{w:'bablu',x:110,m:'laugh',a:'hold'}], props:[['flashlight',140,198]]},
-      text:['The power went out at seven o’clock on the night before Thanksgiving, just as Mom took the pumpkin pie out of the oven. The furnace clicked off. The whole street went dark.','“Flashlight,” said Kai’s sister Ivy, already digging in the kitchen drawer.','She switched it on and pointed it at the wall. Then she held up her hand, two fingers bent like ears, and a shadow rabbit hopped across the white paint.','Kai tried a bird, linking his thumbs and flapping his fingers. It was a very strange bird. Ivy laughed so hard she nearly dropped the flashlight.','“Move your hand closer to the flashlight,” she said. Kai did, and the bird grew huge, swallowing half the wall. When he moved it back toward the wall, it shrank and its edges grew sharp.','By the time the lights came back on, three kids from next door were sitting on the living-room floor, and the show had a dragon, two elephants and a dancing pumpkin pie.','“Turn them off again!” said everyone at once.'],
+      text:['The power went out at seven o’clock on a cold November night, just as Mom took the apple pie out of the oven. The furnace clicked off. The whole street went dark.','“Flashlight,” said Kai’s sister Ivy, already digging in the kitchen drawer.','She switched it on and pointed it at the wall. Then she held up her hand, two fingers bent like ears, and a shadow rabbit hopped across the white paint.','Kai tried a bird, linking his thumbs and flapping his fingers. It was a very strange bird. Ivy laughed so hard she nearly dropped the flashlight.','“Move your hand closer to the flashlight,” she said. Kai did, and the bird grew huge, swallowing half the wall. When he moved it back toward the wall, it shrank and its edges grew sharp.','By the time the lights came back on, three kids from next door were sitting on the living-room floor, and the show had a dragon, two elephants and a dancing pumpkin pie.','“Turn them off again!” said everyone at once.'],
       qs:[['What did Ivy use to make the shadows?','A flashlight and her hands.'],['What happened when Kai moved his hand closer to the flashlight?','The shadow got bigger.'],['Why did everyone want the lights turned off again?','They were enjoying the shadow puppet show.']],
       challenge:['Explain in your own words why a hand close to the flashlight makes a bigger shadow.','The hand blocks more of the spreading light, so a bigger patch of the wall is left dark.'],
       vocab:[['shadow','a dark shape made when something blocks light'],['linking','joining together'],['sharp','with clear, crisp edges']]}
@@ -983,10 +983,10 @@ const ISSUES = [
   wp:{
     mid:[r=>{const a=ri(r,12,36),b=ri(r,8,27);return [`Kai put ${a} candles on the table and ${b} lanterns on the porch. How many lights is that in all?`, a+b]},
          r=>{const k=ri(r,3,8);return [`A box of cookies has ${k} rows with 6 cookies in each row. How many cookies are in the box?`, 6*k]}],
-    big:[r=>{const n=ri(r,80,150),k=ri(r,4,9);return [`A string of holiday lights has ${n} bulbs. Every ${k}th bulb is red. How many red bulbs are there?`, Math.floor(n/k)]},
+    big:[r=>{const n=ri(r,80,150),k=ri(r,4,9);return [`A string of lights has ${n} bulbs. Every ${k}th bulb is red. How many red bulbs are there?`, Math.floor(n/k)]},
          r=>{const p=ri(r,4,9),d=12*ri(r,2,6);return [`Tea lights cost $${p} for a dozen. How much do ${d} tea lights cost?`, `$${p*d/12}`]}]
   },
-  art:'diya'
+  art:'candle'
 }
 ];
 /* The next issue is announced in the archive until its content is added above. */
