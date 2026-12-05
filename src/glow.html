@@ -125,6 +125,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toc button span{font:500 13px var(--f-read);color:#56637D;white-space:nowrap}
 .toc button:hover{outline:2px solid var(--glow)}
 .bookpage .also{margin-top:22px;font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.jump button{border:2px solid var(--line);background:var(--paper);color:#16233F;border-radius:999px;padding:6px 12px;font:600 14px var(--f-read);cursor:pointer}
+.scrollbook{display:grid;gap:22px}
+.sbpage{scroll-margin-top:76px}
+.sbpage .pageno{display:none}
+.bookend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 10px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{color:#EAF0FA}:root:not([data-theme="light"]) .pill.ghost{color:#EAF0FA;border-color:#EAF0FA}:root:not([data-theme="light"]) .kicker{color:#9FB2CF}:root:not([data-theme="light"]) .page .kicker, :root:not([data-theme="light"]) .pg .kicker{color:#56637D}:root:not([data-theme="light"]) .cv2 .meta, :root:not([data-theme="light"]) .cv2 .meta b, :root:not([data-theme="light"]) .sec-h a{color:#EAF0FA}}
+:root[data-theme="dark"] body{color:#EAF0FA}:root[data-theme="dark"] .pill.ghost{color:#EAF0FA;border-color:#EAF0FA}
 @media (max-width:720px){
   .home-hero{grid-template-columns:1fr}
   .shelf.now{grid-template-columns:repeat(auto-fit,minmax(150px,230px));justify-content:start}
@@ -1645,14 +1653,14 @@ function sections(b){
   for(let k=out.length-2;k>=0;k--){ if(['Story','A world story'].includes(out[k].label) && out[k].n===1){ out[k+1].start=out[k].start; out[k+1].n++; out.splice(k,1); } }
   return out.filter(x=>x.label!=='Cover');
 }
+// A book is one scrolling page: every section top to bottom, like a magazine. No page turning.
 function viewBook(b){
+  const pages = b.pages();
   const sib = LIBRARY.find(x=>x.month===b.month && x.id!==b.id && isOut(x));
-  const started = (pos[b.id]||0) > 0;
-  return `<div class="readbar"><a class="pill small" href="#library">← This month</a><a class="pill small ghost" href="#books">All books</a></div>
-  <section class="bookpage">${shelfCover(b,{noMeta:true})}<div><div class="kicker">${b.kind==='story'?'Storybook':'Playbook'} · ${b.dateLabel}</div><h1>${b.title}</h1><p class="blurb">${b.blurb}</p>
-  <div class="acts"><button class="pill big primary" data-jump="${started?pos[b.id]:(sections(b)[0]||{start:0}).start}">${started?'Keep reading':'Start reading'}</button><a class="pill big ghost" href="#print-${b.id}">Print it</a></div>
-  <h3 style="margin:0 0 10px">Inside this book</h3><ol class="toc">${sections(b).map(x=>`<li><button data-jump="${x.start}">${esc(x.label)}<span>${x.n} ${x.n===1?'page':'pages'}</span></button></li>`).join('')}</ol>
-  ${sib?`<p class="also">Also this month: <a href="#book-${sib.id}">${sib.title}</a></p>`:''}</div></section>`;
+  return `<div class="readbar"><a class="pill small" href="#library">← This month</a><span class="rb-title"></span><a class="pill small ghost" href="#print-${b.id}">Print it</a></div>
+  <nav class="jump" aria-label="Inside this book">${sections(b).map(x=>`<button data-jump="${x.start}">${esc(x.label)}</button>`).join('')}</nav>
+  <div class="scrollbook">${pages.map((p,i)=>`<section class="sbpage" id="pg-${i}" data-pg="${i}">${p.html}</section>`).join('')}</div>
+  <div class="bookend"><button class="pill" data-top="1">↑ Back to the top</button><a class="pill ghost" href="#print-${b.id}">Print it</a>${sib?`<a class="pill ghost" href="#book-${sib.id}">Also this month: ${sib.title}</a>`:''}</div>`;
 }
 function viewReader(b){
   const pages=b.pages(); const p=pages[state.page];
@@ -1694,7 +1702,7 @@ function route(){
   let m;
   if(h==='preview' || h==='nopreview'){ try{ h==='preview' ? localStorage.setItem('glow-preview','1') : localStorage.removeItem('glow-preview'); }catch(e){} location.replace(location.pathname+location.search); return; }
   if((m=h.match(/^(?:read|print|book)-(.+)$/)) && bookById(m[1]) && !isOut(bookById(m[1]))){ state.view='library'; state.book=null; render(); return; }
-  if((m=h.match(/^read-(.+)$/)) && bookById(m[1])){ const b=bookById(m[1]); if(state.book!==b.id){ state.book=b.id; state.page=Math.min(pos[b.id]||0, b.pages().length-1); } state.view='read'; }
+  if((m=h.match(/^read-(.+)$/)) && bookById(m[1])){ location.replace('#book-'+m[1]); return; }
   else if((m=h.match(/^print-(.+)$/)) && bookById(m[1])){ state.book=m[1]; state.view='print'; }
   else if((m=h.match(/^book-(.+)$/)) && bookById(m[1])){ state.book=m[1]; state.view='book'; }
   else if(h==='books'){ state.view='books'; state.book=null; }
@@ -1712,7 +1720,7 @@ function render(){
   document.querySelectorAll('.topnav a').forEach(a=>{ const on=(a.dataset.tab==='home'&&state.view==='library')||(a.dataset.tab==='books'&&state.view==='books'); on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'); });
   if(state.view==='library'){ $s.innerHTML=viewLibrary(); nav.hidden=true; return; }
   if(state.view==='books'){ $s.innerHTML=viewBooks(); nav.hidden=true; return; }
-  if(state.view==='book'){ $s.innerHTML=viewBook(bookById(state.book)); nav.hidden=true; return; }
+  if(state.view==='book'){ $s.innerHTML=viewBook(bookById(state.book)); nav.hidden=true; if($s.querySelector('.page.cover')) addSnow(); setupPads(); firstMitt=null; pairs=0; found=new Set(); guess=null; return; }
   const b=bookById(state.book);
   if(state.view==='print'){ $s.innerHTML=viewPrint(b); if(compact && b.kind==='story') compactPrint(); nav.hidden=true; fitPrint(); document.fonts && document.fonts.ready.then(fitPrint); return; }
   const pages=b.pages(); const p=pages[state.page];
@@ -1748,10 +1756,11 @@ document.addEventListener('click', e=>{
   if(t.closest('[data-compact]')){ compact=!compact; try{ compact ? localStorage.removeItem('glow-compact') : localStorage.setItem('glow-compact','0'); }catch(e){} render(); return; }
   if(t.closest('[data-inksave]')){ inkSave=!inkSave; try{ inkSave ? localStorage.removeItem('glow-inksave') : localStorage.setItem('glow-inksave','0'); }catch(e){} render(); return; }
   const dt=t.closest('[data-dot]'); if(dt){ stopSpeech(); state.page=Number(dt.dataset.dot); render(); return; }
-  const jp=t.closest('[data-jump]'); if(jp && state.book){ const id=state.book; state.page=Number(jp.dataset.jump); nav('#read-'+id); return; }
-  const gb=t.closest('[data-gobook]'); if(gb){ const cur=bookById(state.book); const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook && x.month===(cur&&cur.month)) || LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; nav('#read-'+b.id); return; }
-  const gi=t.closest('[data-goid]'); if(gi){ const b=bookById(gi.dataset.goid); if(b && isOut(b)){ state.book=null; nav('#read-'+b.id); } else if(b){ gi.textContent='Opens '+b.dateLabel; } return; }
-  const rd=t.closest('[data-read]'); if(rd){ if(rd.getAttribute('aria-pressed')==='true'){ stopSpeech(); return; } speak(bookById(state.book).pages()[state.page].say, rd); return; }
+  const jp=t.closest('[data-jump]'); if(jp){ const el=document.getElementById('pg-'+jp.dataset.jump); if(el) el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); return; }
+  if(t.closest('[data-top]')){ scrollTo({top:0, behavior:'smooth'}); return; }
+  const gb=t.closest('[data-gobook]'); if(gb){ const cur=bookById(state.book); const b=LIBRARY.find(x=>x.kind===gb.dataset.gobook && x.month===(cur&&cur.month)) || LIBRARY.find(x=>x.kind===gb.dataset.gobook); state.book=null; nav('#book-'+b.id); return; }
+  const gi=t.closest('[data-goid]'); if(gi){ const b=bookById(gi.dataset.goid); if(b && isOut(b)){ state.book=null; nav('#book-'+b.id); } else if(b){ gi.textContent='Opens '+b.dateLabel; } return; }
+  const rd=t.closest('[data-read]'); if(rd){ if(rd.getAttribute('aria-pressed')==='true'){ stopSpeech(); return; } const sec=rd.closest('[data-pg]'); speak(bookById(state.book).pages()[sec?Number(sec.dataset.pg):state.page].say, rd); return; }
   const sy=t.closest('[data-say]'); if(sy){ speak(sy.dataset.say); return; }
   const pk=t.closest('.pick[data-ok]'); if(pk){ pk.classList.remove('yes','no'); void pk.offsetWidth; pk.classList.add(pk.dataset.ok==='1'?'yes':'no'); if(pk.dataset.ok==='1') speak('Yes!'); return; }
   const fc=t.closest('[data-face]'); if(fc){ fc.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b===fc)); return; }

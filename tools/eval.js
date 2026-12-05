@@ -86,9 +86,15 @@ function serve() {
     add('App', 'Dates: "This month" shows the newest released book', lib.now.includes('#book-2026-12a') && !lib.now.includes('#book-2026-12b'), lib.now.join(', '));
     const blocked = await page.evaluate(() => ['#read-2027-02a', '#book-2027-02a', '#print-2027-02a'].every(h => { nav(h); return state.view === 'library'; }));
     add('App', 'Dates: opening an unreleased book by link is blocked', blocked);
-    // Site structure: a book opens its book page first, and Start reading opens the story
-    const flow = await page.evaluate(() => { nav('#library'); document.querySelector('.shelf.now a.cv2').click(); const onBook = state.view === 'book' && !!document.querySelector('.toc button'); document.querySelector('.bookpage [data-jump]').click(); return onBook && state.view === 'read' && state.page > 0; });
-    add('App', 'Structure: a book opens its book page, and Start reading opens the story', flow);
+    // Site structure: a book opens as one scrolling page with every section, and old reader links still work
+    const flow = await page.evaluate(() => {
+      nav('#library'); document.querySelector('.shelf.now a.cv2').click();
+      const b = bookById(state.book);
+      const all = state.view === 'book' && document.querySelectorAll('.scrollbook > .sbpage').length === b.pages().length && !!document.querySelector('.jump [data-jump]');
+      nav('#read-' + b.id);
+      return all && state.view === 'book' && document.querySelector('.nav').hidden;
+    });
+    add('App', 'Structure: a book is one scrolling page with every section (no page turning)', flow);
     await ctx.close();
   }
 
@@ -121,15 +127,15 @@ function serve() {
 
     // Walk every screen page
     let text = [], storySentences = [], bad = [], a11y = [], quiz = [], layout = [], templ = [], says = [];
+    for (const pg of [phone, ipad].filter(Boolean)) {
+      await pg.evaluate(id => nav('#book-' + id), id);
+      const over = await pg.evaluate(() => { const w = document.documentElement.clientWidth; const wide = [...document.querySelectorAll('#stage *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > w + 2 && !el.closest('.drawwrap,svg'); }); return wide.map(el => { const s = el.closest('[data-pg]'); return `p${s ? Number(s.dataset.pg) + 1 : '?'}: ${el.tagName.toLowerCase()}.${el.className}`; }).slice(0, 2).join(', '); });
+      if (over) layout.push(`${pg === phone ? 'phone' : 'iPad'}: ${over}`);
+    }
     for (let i = 0; i < meta.n; i++) {
-      for (const pg of [phone, ipad].filter(Boolean)) {
-        await pg.evaluate(([id, i]) => { if (state.book !== id || state.view !== 'read') nav('#read-' + id); state.page = i; render(); }, [id, i]);
-        const over = await pg.evaluate(() => { const w = document.documentElement.clientWidth; const wide = [...document.querySelectorAll('#stage *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > w + 2 && !el.closest('.drawwrap,svg'); }); return wide.length ? `${wide[0].tagName.toLowerCase()}.${wide[0].className}` : ''; });
-        if (over) layout.push(`p${i + 1} ${pg === phone ? 'phone' : 'iPad'}: ${over}`);
-      }
       const info = await phone.evaluate(([id, i]) => {
         const p = bookById(id).pages()[i];
-        const st = document.getElementById('stage');
+        const st = document.getElementById('pg-' + i);
         return {
           label: p.label, say: p.say, html: p.html, story: !!st.querySelector('.page:not(.act):not(.cover):not(.title-page) .read'),
           text: st.querySelector('article') ? st.querySelector('article').innerText : '',
